@@ -48,8 +48,6 @@ pub enum Outcome {
 
 impl Outcome {
     /// False only when the returned body is the untouched input.
-    // Used by the proxy forwarder (Task 8).
-    #[allow(dead_code)]
     pub fn body_changed(&self) -> bool {
         !matches!(self, Outcome::NotApplicable | Outcome::Passthrough)
     }
@@ -209,8 +207,6 @@ impl HeadroomRuntime {
 
     /// Replay the known prefix from the ledger and compress only the new tail.
     /// Never fails: any problem returns the body without compression.
-    // Called by the proxy forwarder (Task 8).
-    #[allow(dead_code)]
     pub async fn process_request(
         &self,
         app: &AppType,

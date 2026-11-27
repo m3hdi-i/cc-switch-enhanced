@@ -209,6 +209,8 @@ pub struct RequestForwarder {
     last_outbound_model: std::sync::Mutex<Option<String>>,
     /// 隐私过滤配置。在 [`Self::forward`] 里对定稿的上游请求体执行，每次尝试都会执行。
     privacy_filter: PrivacyFilterConfig,
+    /// Headroom 回放 / 压缩运行时：每个请求在故障转移循环之前执行一次。
+    headroom: Option<&'static crate::headroom::runtime::HeadroomRuntime>,
     #[cfg(test)]
     test_copilot_auth: Option<Arc<RwLock<CopilotAuthManager>>>,
     pub(crate) copilot_auto_sessions: Arc<super::copilot_auto_session::AutoSessionManager>,
@@ -373,6 +375,7 @@ impl RequestForwarder {
             failover_chain: false,
             last_outbound_model: std::sync::Mutex::new(None),
             privacy_filter: PrivacyFilterConfig::default(),
+            headroom: None,
             #[cfg(test)]
             test_copilot_auth: None,
             copilot_auto_sessions: Arc::new(
@@ -405,6 +408,12 @@ impl RequestForwarder {
     /// 设置隐私过滤配置
     pub fn privacy_filter(mut self, config: PrivacyFilterConfig) -> Self {
         self.privacy_filter = config;
+        self
+    }
+
+    /// Run Headroom replay/compression once per request (see `forward_with_retry_inner`).
+    pub fn headroom(mut self, rt: &'static crate::headroom::runtime::HeadroomRuntime) -> Self {
+        self.headroom = Some(rt);
         self
     }
 
@@ -838,6 +847,36 @@ impl RequestForwarder {
                 provider: None,
                 outbound_model: None,
             });
+        }
+
+        // Headroom replay/compression runs here, once per request: every attempt,
+        // failover target and rectifier retry below reuses the replaced body.
+        //
+        // The transforms that now run AFTER compression (in `forward()`: Claude Desktop
+        // `normalize_upstream_request` / `map_proxy_request_model`, `apply_model_mapping`,
+        // `map_codex_failover_model`, `normalize_thinking_type`, and the per-attempt
+        // privacy pass) are pure functions of (body, provider) and the privacy
+        // placeholders: no time, randomness or counters. The privacy filter run in this
+        // hook is deterministic too (static regexes and fixed per-language placeholders),
+        // so the same input yields byte-identical output on every request. That matters
+        // because the runtime hashes the filtered history to find the bytes it sent
+        // earlier; a non-deterministic filter would break replay on every later turn and
+        // bust the provider prompt cache. Everything fails open: on any problem the
+        // original body is forwarded untouched.
+        if let Some(rt) = self.headroom {
+            if crate::headroom::wire::detect(app_type, endpoint).is_some() {
+                let mut candidate = body.initial().clone();
+                self.apply_privacy_filter(app_type, &mut candidate, "headroom");
+                let (new, outcome) = rt.process_request(app_type, endpoint, candidate).await;
+                if outcome.body_changed() {
+                    match serde_json::to_vec(&new) {
+                        Ok(bytes) => body = ForwardBody::from_parsed(new, Bytes::from(bytes)),
+                        Err(e) => log::warn!(
+                            "[{app_type_str}] Headroom body serialization failed, keeping original: {e}"
+                        ),
+                    }
+                }
+            }
         }
 
         let mut last_error = None;

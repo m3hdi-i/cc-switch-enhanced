@@ -209,6 +209,7 @@ fn test_forwarder(
         failover_chain: false,
         last_outbound_model: std::sync::Mutex::new(None),
         privacy_filter: PrivacyFilterConfig::default(),
+        headroom: None,
         test_copilot_auth: None,
         copilot_auto_sessions: Arc::new(
             super::super::copilot_auto_session::AutoSessionManager::default(),
@@ -5799,5 +5800,279 @@ fn no_op_copilot_rewrites_do_not_require_another_privacy_scan() {
         let (merged, changed) = merge_tool_results_with_changes(sanitized);
         assert!(!changed);
         assert_eq!(merged, body);
+    }
+}
+
+/// Headroom hook: one compression per request, before the provider/failover loop.
+mod headroom {
+    use super::*;
+    use crate::headroom::ledger::Ledger;
+    use crate::headroom::runtime::HeadroomRuntime;
+    use std::sync::Mutex as StdMutex;
+
+    const BIG: &str = "BIG tool output that is long enough to be worth compressing";
+
+    /// Records every raw upstream body and answers with the scripted statuses.
+    struct Upstream {
+        base_url: String,
+        bodies: Arc<StdMutex<Vec<Bytes>>>,
+    }
+
+    async fn upstream(statuses: Vec<u16>) -> Upstream {
+        let script = Arc::new(StdMutex::new(std::collections::VecDeque::from(statuses)));
+        let bodies = Arc::new(StdMutex::new(Vec::new()));
+        let app = {
+            let bodies = bodies.clone();
+            axum::Router::new().fallback(move |body: Bytes| {
+                let script = script.clone();
+                let bodies = bodies.clone();
+                async move {
+                    bodies.lock().unwrap().push(body);
+                    let status = script.lock().unwrap().pop_front().expect("script");
+                    let payload = if status == 200 {
+                        json!({
+                            "id": "msg_1", "type": "message", "role": "assistant",
+                            "model": "claude-sonnet-4-5",
+                            "content": [{ "type": "text", "text": "ok" }],
+                            "stop_reason": "end_turn",
+                            "usage": { "input_tokens": 1, "output_tokens": 1 }
+                        })
+                    } else {
+                        json!({"type": "error", "error": {"type": "api_error", "message": "boom"}})
+                    };
+                    (
+                        StatusCode::from_u16(status).unwrap(),
+                        [(http::header::CONTENT_TYPE, "application/json")],
+                        payload.to_string(),
+                    )
+                }
+            })
+        };
+        Upstream {
+            base_url: serve_upstream(app).await,
+            bodies,
+        }
+    }
+
+    /// Mock Headroom `POST /v1/compress`: replaces tool_result text after the
+    /// frozen prefix with "<c>" and records each request.
+    async fn headroom_mock() -> (u16, Arc<StdMutex<Vec<Value>>>) {
+        let seen = Arc::new(StdMutex::new(Vec::new()));
+        let app = {
+            let seen = seen.clone();
+            axum::Router::new().route(
+                "/v1/compress",
+                axum::routing::post(move |body: String| {
+                    let seen = seen.clone();
+                    async move {
+                        let req: Value = serde_json::from_str(&body).unwrap();
+                        seen.lock().unwrap().push(req.clone());
+                        let frozen =
+                            req["config"]["frozen_message_count"].as_u64().unwrap_or(0) as usize;
+                        let mut msgs = req["messages"].as_array().unwrap().clone();
+                        for m in msgs.iter_mut().skip(frozen) {
+                            if let Some(blocks) = m["content"].as_array_mut() {
+                                for b in blocks.iter_mut().filter(|b| b["type"] == "tool_result") {
+                                    b["content"] = json!("<c>");
+                                }
+                            }
+                        }
+                        (
+                            StatusCode::OK,
+                            [(http::header::CONTENT_TYPE, "application/json")],
+                            json!({
+                                "messages": msgs, "tokens_before": 100,
+                                "tokens_after": 10, "compression_skipped": false
+                            })
+                            .to_string(),
+                        )
+                    }
+                }),
+            )
+        };
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let port = listener.local_addr().unwrap().port();
+        tokio::spawn(async move {
+            axum::serve(listener, app).await.unwrap();
+        });
+        (port, seen)
+    }
+
+    fn runtime(port: Option<u16>) -> &'static crate::headroom::runtime::HeadroomRuntime {
+        Box::leak(Box::new(HeadroomRuntime::for_test(
+            Arc::new(Ledger::open_in_memory().unwrap()),
+            port,
+            Duration::from_secs(5),
+        )))
+    }
+
+    fn provider(id: &str, up: &Upstream) -> Provider {
+        let mut provider = test_provider_with_type(None);
+        provider.id = id.to_string();
+        provider.name = format!("Provider {id}");
+        provider.settings_config = json!({
+            "env": {
+                "ANTHROPIC_BASE_URL": up.base_url,
+                "ANTHROPIC_AUTH_TOKEN": "sk-test",
+            }
+        });
+        provider
+    }
+
+    fn forwarder(rt: Option<&'static HeadroomRuntime>) -> RequestForwarder {
+        let _ = rustls::crypto::ring::default_provider().install_default();
+        let mut fwd = test_forwarder(Duration::from_secs(5), Duration::from_secs(5));
+        fwd.max_attempts = 2;
+        fwd.current_provider_id_at_start = "p1".to_string();
+        match rt {
+            Some(rt) => fwd.headroom(rt),
+            None => fwd,
+        }
+    }
+
+    async fn send(
+        fwd: &RequestForwarder,
+        app: &AppType,
+        endpoint: &str,
+        providers: Vec<Provider>,
+        body: &Value,
+    ) -> Result<ForwardResult, ForwardError> {
+        let mut headers = HeaderMap::new();
+        headers.insert(
+            http::header::CONTENT_TYPE,
+            HeaderValue::from_static("application/json"),
+        );
+        fwd.forward_with_retry(
+            app,
+            http::Method::POST,
+            endpoint,
+            wire_body(body.clone()),
+            headers,
+            Extensions::new(),
+            &providers,
+        )
+        .await
+    }
+
+    fn tool_body() -> Value {
+        json!({
+            "model": "claude-sonnet-4-5",
+            "max_tokens": 1000,
+            "messages": [
+                { "role": "user", "content": [{ "type": "text", "text": "hello" }] },
+                { "role": "assistant", "content": [
+                    { "type": "tool_use", "id": "tu1", "name": "bash", "input": {} }
+                ]},
+                { "role": "user", "content": [
+                    { "type": "tool_result", "tool_use_id": "tu1",
+                      "content": [{ "type": "text", "text": BIG }] }
+                ]}
+            ]
+        })
+    }
+
+    #[tokio::test]
+    async fn headroom_runs_once_across_failover() {
+        let (port, seen) = headroom_mock().await;
+        let up1 = upstream(vec![500]).await;
+        let up2 = upstream(vec![200]).await;
+        let fwd = forwarder(Some(runtime(Some(port))));
+
+        let result = send(
+            &fwd,
+            &AppType::Claude,
+            "/v1/messages",
+            vec![provider("p1", &up1), provider("p2", &up2)],
+            &tool_body(),
+        )
+        .await;
+        assert_eq!(result.ok().map(|r| r.provider.id), Some("p2".into()));
+
+        assert_eq!(seen.lock().unwrap().len(), 1);
+        let b1: Value = serde_json::from_slice(&up1.bodies.lock().unwrap()[0]).unwrap();
+        let b2: Value = serde_json::from_slice(&up2.bodies.lock().unwrap()[0]).unwrap();
+        assert_eq!(b1["messages"], b2["messages"]);
+        assert!(!b1.to_string().contains(BIG), "{b1}");
+        assert!(b1.to_string().contains("<c>"), "{b1}");
+    }
+
+    #[tokio::test]
+    async fn headroom_skips_gemini_route() {
+        let (port, seen) = headroom_mock().await;
+        let up = upstream(vec![200, 200]).await;
+        let fwd = forwarder(Some(runtime(Some(port))));
+
+        let _ = send(
+            &fwd,
+            &AppType::Gemini,
+            "/v1beta/models/gemini-2.5-pro:generateContent",
+            vec![provider("p1", &up)],
+            &json!({"contents": [{"role": "user", "parts": [{"text": "hi"}]}]}),
+        )
+        .await;
+
+        assert_eq!(seen.lock().unwrap().len(), 0);
+    }
+
+    #[tokio::test]
+    async fn headroom_off_leaves_bytes_untouched() {
+        // The forwarder re-serializes the body itself, so "untouched" means the
+        // bytes equal those of a forwarder without any Headroom runtime.
+        let body = tool_body();
+        let mut sent = Vec::new();
+        for rt in [None, Some(runtime(None))] {
+            let up = upstream(vec![200]).await;
+            let fwd = forwarder(rt);
+            let result = send(
+                &fwd,
+                &AppType::Claude,
+                "/v1/messages",
+                vec![provider("p1", &up)],
+                &body,
+            )
+            .await;
+            assert!(result.is_ok());
+            sent.push(up.bodies.lock().unwrap()[0].clone());
+        }
+        assert_eq!(sent[0], sent[1]);
+    }
+
+    #[tokio::test]
+    async fn privacy_filter_runs_before_headroom() {
+        let (port, seen) = headroom_mock().await;
+        let up = upstream(vec![200]).await;
+        let fwd = forwarder(Some(runtime(Some(port)))).privacy_filter(PrivacyFilterConfig {
+            enabled: true,
+            filter_tool_results: false,
+        });
+        let body = json!({
+            "model": "claude-sonnet-4-5",
+            "max_tokens": 1000,
+            "messages": [
+                { "role": "user", "content": [{ "type": "text", "text": "hello" }] },
+                { "role": "assistant", "content": [{ "type": "text", "text": "hi" }] },
+                { "role": "user", "content": [
+                    { "type": "text", "text": "mail me at alice@example.com" }
+                ]}
+            ]
+        });
+
+        let result = send(
+            &fwd,
+            &AppType::Claude,
+            "/v1/messages",
+            vec![provider("p1", &up)],
+            &body,
+        )
+        .await;
+        assert!(result.is_ok());
+
+        let seen = seen.lock().unwrap();
+        assert_eq!(seen.len(), 1);
+        assert!(
+            !seen[0].to_string().contains("alice@example.com"),
+            "{}",
+            seen[0]
+        );
     }
 }
