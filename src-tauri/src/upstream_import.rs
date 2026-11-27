@@ -50,11 +50,7 @@ pub fn import_from_upstream(old_dir: &Path, new_dir: &Path) -> Result<ImportRepo
     result
 }
 
-fn import_inner(
-    old_dir: &Path,
-    new_dir: &Path,
-    staging: &Path,
-) -> Result<ImportReport, AppError> {
+fn import_inner(old_dir: &Path, new_dir: &Path, staging: &Path) -> Result<ImportReport, AppError> {
     let db_err = |e: rusqlite::Error| AppError::Database(e.to_string());
 
     // A previous failed attempt may have left a staging file behind.
@@ -138,12 +134,7 @@ fn is_skipped(name: &str, is_dir: bool, top_level: bool) -> bool {
         || name.starts_with("headroom-ledger.db")
 }
 
-fn copy_dir(
-    from: &Path,
-    to: &Path,
-    top_level: bool,
-    copied: &mut usize,
-) -> Result<(), AppError> {
+fn copy_dir(from: &Path, to: &Path, top_level: bool, copied: &mut usize) -> Result<(), AppError> {
     for entry in fs::read_dir(from).map_err(|e| AppError::io(from, e))? {
         let entry = entry.map_err(|e| AppError::io(from, e))?;
         let path = entry.path();
@@ -272,7 +263,10 @@ mod tests {
 
         // The old dir is untouched.
         assert_eq!(list_files(old.path()), files_before);
-        assert_eq!(fs::read(old.path().join("cc-switch.db")).unwrap(), db_before);
+        assert_eq!(
+            fs::read(old.path().join("cc-switch.db")).unwrap(),
+            db_before
+        );
 
         assert_eq!(report.ports_rewritten, 1);
         assert_eq!(report.files_copied, 3);

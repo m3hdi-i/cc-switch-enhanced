@@ -10,7 +10,10 @@ use serial_test::serial;
 async fn wal_import_and_restore_keep_pragmas_and_invalidate_cached_reads() {
     use crate::app_config::AppType;
     let home = TestHomeGuard::new();
-    let db_path = home.temp_dir.path().join(".cc-switch-enhanced/cc-switch.db");
+    let db_path = home
+        .temp_dir
+        .path()
+        .join(".cc-switch-enhanced/cc-switch.db");
     // Real databases may use a non-default page size. Backup into a WAL DB
     // must align the disposable source first, otherwise SQLite returns READONLY.
     Connection::open(&db_path)

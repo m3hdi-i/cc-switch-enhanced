@@ -3314,8 +3314,11 @@ fn migrate_storage_retargets_an_equivalent_relative_pi_symlink() {
         .join("test-skill");
     fs::create_dir_all(pi_skill.parent().expect("Pi skills directory"))
         .expect("create Pi skills directory");
-    std::os::unix::fs::symlink(Path::new("../../.cc-switch-enhanced/skills/test-skill"), &pi_skill)
-        .expect("create relative Pi symlink");
+    std::os::unix::fs::symlink(
+        Path::new("../../.cc-switch-enhanced/skills/test-skill"),
+        &pi_skill,
+    )
+    .expect("create relative Pi symlink");
 
     let result =
         SkillService::migrate_storage(&db, SkillStorageLocation::Unified).expect("migrate storage");
