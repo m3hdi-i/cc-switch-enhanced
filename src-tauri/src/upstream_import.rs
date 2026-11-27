@@ -60,27 +60,43 @@ fn import_inner(
     // A previous failed attempt may have left a staging file behind.
     let _ = fs::remove_file(staging);
 
-    {
-        let src = Connection::open_with_flags(
-            old_dir.join(DB_FILE),
-            OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NO_MUTEX,
-        )
-        .map_err(db_err)?;
-        let mut dst = Connection::open(staging).map_err(db_err)?;
-        let backup = Backup::new(&src, &mut dst).map_err(db_err)?;
-        backup
-            .run_to_completion(64, Duration::from_millis(0), None)
-            .map_err(db_err)?;
+    // Opening a WAL database creates `-wal` / `-shm` next to it. Remember which sidecars were
+    // already there (official app running or crashed) and remove only the ones we create.
+    let sidecars: Vec<_> = ["cc-switch.db-wal", "cc-switch.db-shm"]
+        .iter()
+        .map(|name| {
+            let path = old_dir.join(name);
+            let existed = path.exists();
+            (path, existed)
+        })
+        .collect();
+    let backup_result = backup_db(&old_dir.join(DB_FILE), staging);
+    for (path, existed) in &sidecars {
+        if !existed {
+            let _ = fs::remove_file(path);
+        }
     }
+    backup_result.map_err(db_err)?;
 
     let ports_rewritten = {
         let conn = Connection::open(staging).map_err(db_err)?;
-        let changed = conn
-            .execute(
+        // Older databases may not have the table yet; upstream migrations create it later.
+        let has_table: bool = conn
+            .query_row(
+                "SELECT EXISTS(SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'proxy_config')",
+                [],
+                |row| row.get(0),
+            )
+            .map_err(db_err)?;
+        let changed = if has_table {
+            conn.execute(
                 "UPDATE proxy_config SET listen_port = ?1 WHERE listen_port = ?2",
                 rusqlite::params![FORK_DEFAULT_PORT, UPSTREAM_DEFAULT_PORT],
             )
-            .map_err(db_err)?;
+            .map_err(db_err)?
+        } else {
+            0
+        };
         // Fold the journal back into the single staging file before it is renamed.
         let _ = conn.pragma_update(None, "journal_mode", "DELETE");
         changed
@@ -96,6 +112,17 @@ fn import_inner(
         files_copied,
         ports_rewritten,
     })
+}
+
+/// Online-backup `src` into a fresh `dst`. Both connections are closed on return.
+fn backup_db(src: &Path, dst: &Path) -> rusqlite::Result<()> {
+    let src = Connection::open_with_flags(
+        src,
+        OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NO_MUTEX,
+    )?;
+    let mut dst = Connection::open(dst)?;
+    let backup = Backup::new(&src, &mut dst)?;
+    backup.run_to_completion(64, Duration::from_millis(0), None)
 }
 
 /// Whether an entry is left out of the import. `top_level` entries only.
@@ -148,8 +175,11 @@ mod tests {
     use super::*;
     use std::path::PathBuf;
 
-    fn make_db(path: &Path, ports: &[i64]) {
+    /// Builds a WAL-mode DB like the official app does. Returns the still-open connection;
+    /// dropping it closes the DB and removes the `-wal` / `-shm` files.
+    fn make_db(path: &Path, ports: &[i64]) -> Connection {
         let conn = Connection::open(path).unwrap();
+        conn.pragma_update(None, "journal_mode", "WAL").unwrap();
         conn.execute(
             "CREATE TABLE proxy_config (app_type TEXT PRIMARY KEY, listen_port INTEGER NOT NULL)",
             [],
@@ -162,6 +192,7 @@ mod tests {
             )
             .unwrap();
         }
+        conn
     }
 
     fn list_files(root: &Path) -> Vec<PathBuf> {
@@ -216,7 +247,8 @@ mod tests {
         let new_root = tempfile::tempdir().unwrap();
         let new_dir = new_root.path().join(".cc-switch-enhanced");
 
-        make_db(&old.path().join("cc-switch.db"), &[15721, 9999]);
+        drop(make_db(&old.path().join("cc-switch.db"), &[15721, 9999]));
+        assert!(!old.path().join("cc-switch.db-wal").exists());
         write(&old.path().join("settings.json"), "{}");
         write(&old.path().join("skills/a/SKILL.md"), "# a");
         write(&old.path().join("logs/x.log"), "log");
@@ -255,6 +287,39 @@ mod tests {
         };
         assert_eq!(port("app0"), 15731);
         assert_eq!(port("app1"), 9999);
+    }
+
+    #[test]
+    fn import_keeps_preexisting_wal_sidecars_and_includes_their_data() {
+        let old = tempfile::tempdir().unwrap();
+        let new_dir = tempfile::tempdir().unwrap();
+        // The official app is "running": its connection stays open, so -wal/-shm exist.
+        let _live = make_db(&old.path().join("cc-switch.db"), &[15721]);
+        let wal = old.path().join("cc-switch.db-wal");
+        let shm = old.path().join("cc-switch.db-shm");
+        assert!(wal.exists() && shm.exists());
+
+        let report = import_from_upstream(old.path(), new_dir.path()).unwrap();
+
+        assert!(wal.exists() && shm.exists());
+        assert_eq!(report.ports_rewritten, 1);
+        assert!(!new_dir.path().join("cc-switch.db-wal").exists());
+        assert!(!new_dir.path().join("cc-switch.db-shm").exists());
+    }
+
+    #[test]
+    fn import_tolerates_a_db_without_proxy_config() {
+        let old = tempfile::tempdir().unwrap();
+        let new_dir = tempfile::tempdir().unwrap();
+        let conn = Connection::open(old.path().join("cc-switch.db")).unwrap();
+        conn.execute("CREATE TABLE providers (id TEXT PRIMARY KEY)", [])
+            .unwrap();
+        drop(conn);
+
+        let report = import_from_upstream(old.path(), new_dir.path()).unwrap();
+
+        assert_eq!(report.ports_rewritten, 0);
+        assert!(new_dir.path().join("cc-switch.db").is_file());
     }
 
     #[test]
