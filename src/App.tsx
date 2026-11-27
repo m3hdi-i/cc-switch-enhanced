@@ -171,6 +171,11 @@ const SessionManagerPage = lazy(() =>
     default: m.SessionManagerPage,
   })),
 );
+const HeadroomPage = lazy(() =>
+  import("@/components/headroom/HeadroomPage").then((m) => ({
+    default: m.HeadroomPage,
+  })),
+);
 const UsageScriptModal = lazy(() => import("@/components/UsageScriptModal"));
 const UnifiedMcpPanel = lazy(() => import("@/components/mcp/UnifiedMcpPanel"));
 const PromptPanel = lazy(() => import("@/components/prompts/PromptPanel"));
@@ -1883,6 +1888,8 @@ function App() {
         );
       case "apps":
         return <AppsPage />;
+      case "headroom":
+        return <HeadroomPage />;
       default:
         return null;
     }

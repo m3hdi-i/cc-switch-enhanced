@@ -4413,7 +4413,8 @@
     },
     "needsAttention": "需要處理",
     "back": "返回",
-    "plugins": "外掛"
+    "plugins": "外掛",
+    "headroom": "Headroom"
   },
   "appsPage": {
     "showInSidebar": "在側欄顯示 {{name}}",
@@ -5587,5 +5588,39 @@
     "providerNamePlaceholder": "我的供應商",
     "toggleModelDetails": "切換模型詳情",
     "activationHint": "ZCode 的供應商是疊加式的：儲存後寫入 ZCode 的供應商清單，但需要在 ZCode 應用的供應商選擇器中手動切換到該供應商才會實際生效。"
+  },
+  "headroom": {
+    "description": "Headroom is an optional local compression sidecar. When it is running, requests from the tools below that go through CC Switch Enhanced's local routing are compressed before they are sent upstream. It never starts automatically.",
+    "refresh": "Refresh",
+    "statusLabel": "Status",
+    "start": "Start",
+    "stop": "Stop",
+    "externalHint": "Started outside this app",
+    "pid": "pid {{pid}}",
+    "portValue": "port {{port}}",
+    "status": {
+      "notInstalled": "Not installed",
+      "stopped": "Stopped",
+      "crashed": "Stopped (crashed)",
+      "starting": "Starting…",
+      "running": "Running",
+      "runningExternal": "Running (external)",
+      "error": "Error: {{message}}"
+    },
+    "stderr": "Recent output",
+    "installHint": "Headroom is not installed. Install it with:",
+    "copy": "Copy install command",
+    "docs": "Headroom documentation",
+    "version": "Version",
+    "binary": "Binary",
+    "autoDetect": "Auto-detect",
+    "choose": "Choose…",
+    "port": "Port",
+    "appliesTo": "Applies to (Routing or Stack mode only)",
+    "routing": "routing",
+    "stack": "stack",
+    "direct": "direct mode (not compressed)",
+    "unsupportedNote": "Gemini CLI and other tools are not supported by Headroom.",
+    "stats": "This run: {{requests}} requests · {{saved}} tokens saved ({{percent}}%) · {{failOpens}} fail-opens"
   }
 }

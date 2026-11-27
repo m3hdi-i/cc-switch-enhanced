@@ -4411,7 +4411,8 @@
     },
     "needsAttention": "Требует внимания",
     "back": "Назад",
-    "plugins": "Плагины"
+    "plugins": "Плагины",
+    "headroom": "Headroom"
   },
   "appsPage": {
     "showInSidebar": "Показывать {{name}} в боковой панели",
@@ -5585,5 +5586,39 @@
     "providerNamePlaceholder": "Мой провайдер",
     "toggleModelDetails": "Показать или скрыть подробности модели",
     "activationHint": "В ZCode все провайдеры подключены одновременно: при сохранении этот провайдер добавляется в список ZCode, а чтобы он начал работать, переключитесь на него в выборе провайдера в самом ZCode."
+  },
+  "headroom": {
+    "description": "Headroom is an optional local compression sidecar. When it is running, requests from the tools below that go through CC Switch Enhanced's local routing are compressed before they are sent upstream. It never starts automatically.",
+    "refresh": "Refresh",
+    "statusLabel": "Status",
+    "start": "Start",
+    "stop": "Stop",
+    "externalHint": "Started outside this app",
+    "pid": "pid {{pid}}",
+    "portValue": "port {{port}}",
+    "status": {
+      "notInstalled": "Not installed",
+      "stopped": "Stopped",
+      "crashed": "Stopped (crashed)",
+      "starting": "Starting…",
+      "running": "Running",
+      "runningExternal": "Running (external)",
+      "error": "Error: {{message}}"
+    },
+    "stderr": "Recent output",
+    "installHint": "Headroom is not installed. Install it with:",
+    "copy": "Copy install command",
+    "docs": "Headroom documentation",
+    "version": "Version",
+    "binary": "Binary",
+    "autoDetect": "Auto-detect",
+    "choose": "Choose…",
+    "port": "Port",
+    "appliesTo": "Applies to (Routing or Stack mode only)",
+    "routing": "routing",
+    "stack": "stack",
+    "direct": "direct mode (not compressed)",
+    "unsupportedNote": "Gemini CLI and other tools are not supported by Headroom.",
+    "stats": "This run: {{requests}} requests · {{saved}} tokens saved ({{percent}}%) · {{failOpens}} fail-opens"
   }
 }

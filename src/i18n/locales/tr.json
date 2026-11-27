@@ -4342,7 +4342,8 @@
     },
     "needsAttention": "Dikkat edilmesi gerekiyor",
     "back": "Geri",
-    "plugins": "Eklentiler"
+    "plugins": "Eklentiler",
+    "headroom": "Headroom"
   },
   "appsPage": {
     "showInSidebar": "Kenar çubuğunda {{name}}'yi göster",
@@ -5587,5 +5588,39 @@
     "providerNamePlaceholder": "Sağlayıcım",
     "toggleModelDetails": "Model ayrıntılarını aç/kapat",
     "activationHint": "ZCode tüm sağlayıcıları aynı anda kayıtlı tutar: kaydettiğinizde bu sağlayıcı ZCode'un listesine eklenir; etkili olması için ZCode'un sağlayıcı seçicisinden ona geçmeniz gerekir."
+  },
+  "headroom": {
+    "description": "Headroom is an optional local compression sidecar. When it is running, requests from the tools below that go through CC Switch Enhanced's local routing are compressed before they are sent upstream. It never starts automatically.",
+    "refresh": "Refresh",
+    "statusLabel": "Status",
+    "start": "Start",
+    "stop": "Stop",
+    "externalHint": "Started outside this app",
+    "pid": "pid {{pid}}",
+    "portValue": "port {{port}}",
+    "status": {
+      "notInstalled": "Not installed",
+      "stopped": "Stopped",
+      "crashed": "Stopped (crashed)",
+      "starting": "Starting…",
+      "running": "Running",
+      "runningExternal": "Running (external)",
+      "error": "Error: {{message}}"
+    },
+    "stderr": "Recent output",
+    "installHint": "Headroom is not installed. Install it with:",
+    "copy": "Copy install command",
+    "docs": "Headroom documentation",
+    "version": "Version",
+    "binary": "Binary",
+    "autoDetect": "Auto-detect",
+    "choose": "Choose…",
+    "port": "Port",
+    "appliesTo": "Applies to (Routing or Stack mode only)",
+    "routing": "routing",
+    "stack": "stack",
+    "direct": "direct mode (not compressed)",
+    "unsupportedNote": "Gemini CLI and other tools are not supported by Headroom.",
+    "stats": "This run: {{requests}} requests · {{saved}} tokens saved ({{percent}}%) · {{failOpens}} fail-opens"
   }
 }

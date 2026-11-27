@@ -4413,7 +4413,8 @@
     },
     "needsAttention": "Erfordert Aufmerksamkeit",
     "back": "Zurück",
-    "plugins": "Plugins"
+    "plugins": "Plugins",
+    "headroom": "Headroom"
   },
   "appsPage": {
     "showInSidebar": "{{name}} in der Seitenleiste anzeigen",
@@ -5587,5 +5588,39 @@
     "providerNamePlaceholder": "Mein Anbieter",
     "toggleModelDetails": "Modelldetails ein-/ausblenden",
     "activationHint": "In ZCode sind alle Anbieter gleichzeitig eingetragen: Beim Speichern wird dieser Anbieter in die Liste von ZCode aufgenommen. Damit er wirkt, wählen Sie ihn in ZCode in der Anbieterauswahl aus."
+  },
+  "headroom": {
+    "description": "Headroom is an optional local compression sidecar. When it is running, requests from the tools below that go through CC Switch Enhanced's local routing are compressed before they are sent upstream. It never starts automatically.",
+    "refresh": "Refresh",
+    "statusLabel": "Status",
+    "start": "Start",
+    "stop": "Stop",
+    "externalHint": "Started outside this app",
+    "pid": "pid {{pid}}",
+    "portValue": "port {{port}}",
+    "status": {
+      "notInstalled": "Not installed",
+      "stopped": "Stopped",
+      "crashed": "Stopped (crashed)",
+      "starting": "Starting…",
+      "running": "Running",
+      "runningExternal": "Running (external)",
+      "error": "Error: {{message}}"
+    },
+    "stderr": "Recent output",
+    "installHint": "Headroom is not installed. Install it with:",
+    "copy": "Copy install command",
+    "docs": "Headroom documentation",
+    "version": "Version",
+    "binary": "Binary",
+    "autoDetect": "Auto-detect",
+    "choose": "Choose…",
+    "port": "Port",
+    "appliesTo": "Applies to (Routing or Stack mode only)",
+    "routing": "routing",
+    "stack": "stack",
+    "direct": "direct mode (not compressed)",
+    "unsupportedNote": "Gemini CLI and other tools are not supported by Headroom.",
+    "stats": "This run: {{requests}} requests · {{saved}} tokens saved ({{percent}}%) · {{failOpens}} fail-opens"
   }
 }

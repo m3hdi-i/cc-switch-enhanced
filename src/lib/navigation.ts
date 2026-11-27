@@ -23,7 +23,8 @@ export type GlobalPage =
   | "plugins"
   | "prompts"
   | "sessions"
-  | "apps";
+  | "apps"
+  | "headroom";
 
 export type View = AppPage | GlobalPage | "settings";
 
@@ -61,6 +62,7 @@ const GLOBAL_PAGES: GlobalPage[] = [
   "prompts",
   "sessions",
   "apps",
+  "headroom",
 ];
 
 export const VIEW_STORAGE_KEY = "cc-switch-last-view";

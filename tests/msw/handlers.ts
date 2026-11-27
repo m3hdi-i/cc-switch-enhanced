@@ -439,6 +439,13 @@ export const handlers = [
   http.post(`${TAURI_ENDPOINT}/get_auto_failover_enabled`, () =>
     success(false),
   ),
+  http.post(`${TAURI_ENDPOINT}/headroom_info`, () =>
+    success({
+      status: { state: "notInstalled" },
+      binary: null,
+      config: { binaryPath: null, port: 8787 },
+    }),
+  ),
   http.post(`${TAURI_ENDPOINT}/get_failover_queue`, () => success([])),
 
   // 模式行：默认都在直连，直连那家就是当前供应商

@@ -16,6 +16,7 @@ import {
   KeyRound,
   Layers,
   LayoutGrid,
+  Minimize2,
   Puzzle,
   Route,
   Server,
@@ -41,6 +42,7 @@ import {
   resolveSidebarToday,
   type SidebarTodayItem,
 } from "@/components/usage/format";
+import { useHeadroomInfo } from "@/hooks/useHeadroom";
 import { useSidebarStatus, type AppNavStatus } from "@/hooks/useSidebarStatus";
 import { HoverTip } from "@/components/ui/hover-tip";
 import { DRAG_REGION_ATTR, DRAG_REGION_STYLE, isMac } from "@/lib/platform";
@@ -266,6 +268,8 @@ function MainDirectory({
       : undefined;
   const todayTrailing = todayValues.length > 1 ? todayValues : todayText;
 
+  const headroomRunning = useHeadroomInfo().data?.status.state === "running";
+
   const globals: {
     page: GlobalPage;
     label: string;
@@ -273,6 +277,7 @@ function MainDirectory({
     trailing?: string | string[];
     trailingLabel?: string;
     alert?: string;
+    dot?: boolean;
   }[] = [
     { page: "mcp", label: "MCP", icon: Server },
     { page: "skills", label: t("nav.skills"), icon: SkillsIcon },
@@ -291,6 +296,13 @@ function MainDirectory({
       icon: ChartColumn,
       trailing: todayTrailing,
       trailingLabel: todayText,
+    },
+    // A full-width row: three compact items do not fit in the 184px bottom row
+    {
+      page: "headroom",
+      label: t("nav.headroom"),
+      icon: Minimize2,
+      dot: headroomRunning,
     },
   ];
 
@@ -342,6 +354,8 @@ function MainDirectory({
             trailing={item.trailing}
             trailingLabel={item.trailingLabel}
             alert={item.alert}
+            dot={item.dot}
+            dotTone="success"
             onClick={() => onSelectPage(item.page)}
           />
         ))}

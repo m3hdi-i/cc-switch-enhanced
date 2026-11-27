@@ -4413,7 +4413,8 @@
     },
     "needsAttention": "주의가 필요함",
     "back": "뒤로",
-    "plugins": "플러그인"
+    "plugins": "플러그인",
+    "headroom": "Headroom"
   },
   "appsPage": {
     "showInSidebar": "사이드바에 {{name}} 표시",
@@ -5587,5 +5588,39 @@
     "providerNamePlaceholder": "내 공급자",
     "toggleModelDetails": "모델 세부 정보 펼치기/접기",
     "activationHint": "ZCode는 모든 공급자를 동시에 등록해 둡니다. 저장하면 이 공급자가 ZCode 목록에 추가되며, 실제로 쓰려면 ZCode의 공급자 선택에서 이 공급자로 전환해야 합니다."
+  },
+  "headroom": {
+    "description": "Headroom is an optional local compression sidecar. When it is running, requests from the tools below that go through CC Switch Enhanced's local routing are compressed before they are sent upstream. It never starts automatically.",
+    "refresh": "Refresh",
+    "statusLabel": "Status",
+    "start": "Start",
+    "stop": "Stop",
+    "externalHint": "Started outside this app",
+    "pid": "pid {{pid}}",
+    "portValue": "port {{port}}",
+    "status": {
+      "notInstalled": "Not installed",
+      "stopped": "Stopped",
+      "crashed": "Stopped (crashed)",
+      "starting": "Starting…",
+      "running": "Running",
+      "runningExternal": "Running (external)",
+      "error": "Error: {{message}}"
+    },
+    "stderr": "Recent output",
+    "installHint": "Headroom is not installed. Install it with:",
+    "copy": "Copy install command",
+    "docs": "Headroom documentation",
+    "version": "Version",
+    "binary": "Binary",
+    "autoDetect": "Auto-detect",
+    "choose": "Choose…",
+    "port": "Port",
+    "appliesTo": "Applies to (Routing or Stack mode only)",
+    "routing": "routing",
+    "stack": "stack",
+    "direct": "direct mode (not compressed)",
+    "unsupportedNote": "Gemini CLI and other tools are not supported by Headroom.",
+    "stats": "This run: {{requests}} requests · {{saved}} tokens saved ({{percent}}%) · {{failOpens}} fail-opens"
   }
 }
