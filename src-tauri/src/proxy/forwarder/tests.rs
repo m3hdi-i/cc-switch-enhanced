@@ -6076,3 +6076,478 @@ mod headroom {
         );
     }
 }
+
+/// Real Headroom sidecar behind the forwarder: `cargo test headroom_real_smoke -- --ignored --test-threads=1`
+mod headroom_real_smoke {
+    use super::*;
+    use crate::headroom::config::HeadroomConfig;
+    use crate::headroom::ledger::Ledger;
+    use crate::headroom::process::{detect, HeadroomProcess, HeadroomStatus};
+    use crate::headroom::runtime::{HeadroomRuntime, HeadroomStats};
+    use std::sync::Mutex as StdMutex;
+
+    /// Kills the sidecar even when an assertion panics.
+    struct Sidecar {
+        process: HeadroomProcess,
+        port: u16,
+    }
+
+    impl Drop for Sidecar {
+        fn drop(&mut self) {
+            self.process.kill_now();
+        }
+    }
+
+    async fn start_sidecar() -> Option<Sidecar> {
+        let Some(bin) = detect(&HeadroomConfig::default()).await else {
+            eprintln!("SKIP: headroom not installed");
+            return None;
+        };
+        let port = {
+            let l = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+            l.local_addr().unwrap().port()
+        };
+        assert_ne!(port, 8787);
+        let process = HeadroomProcess::new();
+        let st = process.start(&bin, port, |_| {}).await;
+        assert!(matches!(st, HeadroomStatus::Running { .. }), "{st:?}");
+        Some(Sidecar { process, port })
+    }
+
+    fn runtime(ledger: &Arc<Ledger>, port: Option<u16>) -> &'static HeadroomRuntime {
+        Box::leak(Box::new(HeadroomRuntime::for_test(
+            ledger.clone(),
+            port,
+            Duration::from_secs(10),
+        )))
+    }
+
+    /// Mock upstream recording every parsed request body.
+    async fn upstream(reply: Value) -> (String, Arc<StdMutex<Vec<Value>>>) {
+        let bodies = Arc::new(StdMutex::new(Vec::new()));
+        let app = {
+            let bodies = bodies.clone();
+            axum::Router::new().fallback(move |body: Bytes| {
+                let bodies = bodies.clone();
+                let reply = reply.clone();
+                async move {
+                    bodies
+                        .lock()
+                        .unwrap()
+                        .push(serde_json::from_slice(&body).unwrap());
+                    (
+                        StatusCode::OK,
+                        [(http::header::CONTENT_TYPE, "application/json")],
+                        reply.to_string(),
+                    )
+                }
+            })
+        };
+        (serve_upstream(app).await, bodies)
+    }
+
+    fn responses_provider(base_url: &str) -> Provider {
+        let mut provider = test_provider_with_type(None);
+        provider.id = "p-responses".into();
+        provider.settings_config = json!({
+            "auth": { "OPENAI_API_KEY": "sk-test" },
+            "config": format!(
+                "model_provider = \"custom\"\nmodel = \"gpt-5-codex\"\n\n[model_providers.custom]\nname = \"custom\"\nbase_url = \"{base_url}/v1\"\nwire_api = \"responses\"\n"
+            ),
+        });
+        provider.meta = Some(crate::provider::ProviderMeta {
+            api_format: Some("responses".into()),
+            ..Default::default()
+        });
+        provider
+    }
+
+    fn claude_provider(base_url: &str) -> Provider {
+        let mut provider = test_provider_with_type(None);
+        provider.id = "p-claude".into();
+        provider.settings_config = json!({
+            "env": { "ANTHROPIC_BASE_URL": base_url, "ANTHROPIC_AUTH_TOKEN": "sk-test" }
+        });
+        provider
+    }
+
+    fn forwarder(rt: &'static HeadroomRuntime) -> RequestForwarder {
+        let _ = rustls::crypto::ring::default_provider().install_default();
+        let mut fwd = test_forwarder(Duration::from_secs(10), Duration::from_secs(10));
+        fwd.max_attempts = 1;
+        fwd.headroom(rt)
+    }
+
+    async fn send(
+        fwd: &RequestForwarder,
+        app: &AppType,
+        endpoint: &str,
+        provider: &Provider,
+        body: &Value,
+    ) {
+        let mut headers = HeaderMap::new();
+        headers.insert(
+            http::header::CONTENT_TYPE,
+            HeaderValue::from_static("application/json"),
+        );
+        fwd.forward_with_retry(
+            app,
+            http::Method::POST,
+            endpoint,
+            wire_body(body.clone()),
+            headers,
+            Extensions::new(),
+            std::slice::from_ref(provider),
+        )
+        .await
+        .map_err(|e| e.error)
+        .expect("forward");
+    }
+
+    /// A JSON array of structured log records: the shape Headroom compresses well.
+    fn log_json(prefix: &str, n: usize) -> String {
+        let rows: Vec<Value> = (0..n)
+            .map(|i| {
+                json!({
+                    "ts": format!("2026-11-27T10:{:02}:{:02}Z", i / 60, i % 60),
+                    "level": "INFO",
+                    "msg": format!("{prefix} request handled path=/api/items/{i} status=200 latency_ms={}", 10 + i % 7),
+                    "id": i,
+                })
+            })
+            .collect();
+        serde_json::to_string(&rows).unwrap()
+    }
+
+    /// A JSON array of file-listing records.
+    fn listing_json(dir: &str, n: usize) -> String {
+        let rows: Vec<Value> = (0..n)
+            .map(|i| {
+                json!({
+                    "path": format!("{dir}/module_{i}/mod.rs"),
+                    "size": 1000 + i * 3,
+                    "mode": "0644",
+                    "owner": "dev",
+                })
+            })
+            .collect();
+        serde_json::to_string(&rows).unwrap()
+    }
+
+    const ENCRYPTED: &str = "gAAAAABopaqueEncryptedReasoningContent0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ==";
+
+    fn turn1() -> Value {
+        json!({
+            "model": "gpt-5-codex",
+            "instructions": "You are a coding agent.\n  Keep   whitespace exactly.",
+            "input": [
+                { "type": "message", "role": "user",
+                  "content": [{ "type": "input_text", "text": "Look at the logs and summarise." }] },
+                { "type": "reasoning", "id": "rs_1", "summary": [], "encrypted_content": ENCRYPTED },
+                { "type": "function_call", "call_id": "call_1", "name": "shell",
+                  "arguments": "{\"cmd\":\"cat app.log\"}" },
+                { "type": "function_call_output", "call_id": "call_1", "output": log_json("svc-a", 120) }
+            ]
+        })
+    }
+
+    fn turn2() -> Value {
+        let mut body = turn1();
+        let input = body["input"].as_array_mut().unwrap();
+        input.push(
+            json!({ "type": "function_call", "call_id": "call_2", "name": "shell",
+                           "arguments": "{\"cmd\":\"ls -l src\"}" }),
+        );
+        input.push(json!({ "type": "function_call_output", "call_id": "call_2",
+                           "output": listing_json("src", 150) }));
+        body
+    }
+
+    fn turn3() -> Value {
+        let mut body = turn2();
+        let input = body["input"].as_array_mut().unwrap();
+        input.push(
+            json!({ "type": "function_call", "call_id": "call_3", "name": "shell",
+                           "arguments": "{\"cmd\":\"cat other.log\"}" }),
+        );
+        input.push(json!({ "type": "function_call_output", "call_id": "call_3",
+                           "output": log_json("svc-b", 120) }));
+        body
+    }
+
+    fn input(body: &Value) -> &Vec<Value> {
+        body["input"].as_array().unwrap()
+    }
+
+    fn prefix(body: &Value, k: usize) -> String {
+        serde_json::to_string(&input(body)[..k]).unwrap()
+    }
+
+    fn output_len(item: &Value) -> usize {
+        item["output"].as_str().unwrap().len()
+    }
+
+    /// Item with the compressible `output` text removed.
+    fn without_output(item: &Value) -> Value {
+        let mut item = item.clone();
+        if item["type"] == "function_call_output" {
+            item.as_object_mut().unwrap().remove("output");
+        }
+        item
+    }
+
+    /// The forwarder re-serializes bodies with sorted keys, so client-vs-upstream
+    /// comparisons are structural; strings are compared exactly.
+    fn assert_untouched_except_output_text(client: &Value, seen: &Value) {
+        assert_eq!(client["model"], seen["model"]);
+        assert_eq!(
+            client["instructions"].as_str().unwrap(),
+            seen["instructions"].as_str().unwrap()
+        );
+        assert_eq!(input(client).len(), input(seen).len());
+        for (c, s) in input(client).iter().zip(input(seen)) {
+            assert_eq!(without_output(c), without_output(s));
+        }
+        let encrypted = |b: &Value| {
+            input(b)
+                .iter()
+                .find(|i| i["type"] == "reasoning")
+                .map(|i| i["encrypted_content"].as_str().unwrap().to_string())
+        };
+        assert_eq!(encrypted(client), encrypted(seen));
+        assert_eq!(encrypted(seen).as_deref(), Some(ENCRYPTED));
+    }
+
+    fn compressed_delta(before: &HeadroomStats, after: &HeadroomStats) -> (u64, u64) {
+        assert_eq!(
+            after.requests_compressed,
+            before.requests_compressed + 1,
+            "{after:?}"
+        );
+        assert!(after.fail_opens.is_empty(), "{after:?}");
+        (
+            after.tokens_before - before.tokens_before,
+            after.tokens_after - before.tokens_after,
+        )
+    }
+
+    /// Two turns through `endpoint`; returns the upstream bodies seen.
+    async fn two_turns(
+        app: AppType,
+        endpoint: &str,
+        rt: &'static HeadroomRuntime,
+        label: &str,
+    ) -> (Arc<StdMutex<Vec<Value>>>, Provider) {
+        let (url, bodies) = upstream(json!({"id": "r1", "object": "response", "output": []})).await;
+        let provider = responses_provider(&url);
+        let fwd = forwarder(rt);
+
+        let (c1, c2) = (turn1(), turn2());
+        let s0 = rt.stats();
+        send(&fwd, &app, endpoint, &provider, &c1).await;
+        let s1 = rt.stats();
+        send(&fwd, &app, endpoint, &provider, &c2).await;
+        let s2 = rt.stats();
+        let (b1, a1) = compressed_delta(&s0, &s1);
+        let (b2, a2) = compressed_delta(&s1, &s2);
+        eprintln!("[{label}] turn1 tokens {b1}->{a1}, turn2 tokens {b2}->{a2}");
+        assert!(a1 < b1 && a2 < b2);
+
+        let seen = bodies.lock().unwrap().clone();
+        assert_eq!(seen.len(), 2);
+        assert_untouched_except_output_text(&c1, &seen[0]);
+        assert_untouched_except_output_text(&c2, &seen[1]);
+        // Compression shrank the new tail outputs.
+        assert!(output_len(&input(&seen[0])[3]) < output_len(&input(&c1)[3]));
+        assert!(output_len(&input(&seen[1])[5]) < output_len(&input(&c2)[5]));
+        // Replay: turn 2's first four items are turn 1's upstream bytes.
+        assert_eq!(prefix(&seen[1], 4), prefix(&seen[0], 4));
+        // Every call_id still reaches the upstream.
+        let ids: Vec<&str> = input(&seen[1])
+            .iter()
+            .filter_map(|i| i["call_id"].as_str())
+            .collect();
+        assert_eq!(ids, ["call_1", "call_1", "call_2", "call_2"]);
+        (bodies, provider)
+    }
+
+    #[tokio::test]
+    #[ignore]
+    async fn headroom_real_smoke_codex_responses_two_turns() {
+        let Some(sidecar) = start_sidecar().await else {
+            return;
+        };
+        let ledger = Arc::new(Ledger::open_in_memory().unwrap());
+        let rt = runtime(&ledger, Some(sidecar.port));
+        two_turns(AppType::Codex, "/responses", rt, "codex").await;
+    }
+
+    #[tokio::test]
+    #[ignore]
+    async fn headroom_real_smoke_grokbuild_responses_two_turns() {
+        let Some(sidecar) = start_sidecar().await else {
+            return;
+        };
+        let ledger = Arc::new(Ledger::open_in_memory().unwrap());
+        let rt = runtime(&ledger, Some(sidecar.port));
+        two_turns(AppType::GrokBuild, "/responses", rt, "grokbuild").await;
+    }
+
+    #[tokio::test]
+    #[ignore]
+    async fn headroom_real_smoke_stop_start_keeps_replayed_prefix() {
+        let Some(sidecar) = start_sidecar().await else {
+            return;
+        };
+        let ledger = Arc::new(Ledger::open_in_memory().unwrap());
+        let (bodies, provider) = two_turns(
+            AppType::Codex,
+            "/responses",
+            runtime(&ledger, Some(sidecar.port)),
+            "codex before stop",
+        )
+        .await;
+
+        // Stopped sidecar, same ledger: turn 3 must replay, not recompress.
+        let stopped = runtime(&ledger, None);
+        let c3 = turn3();
+        send(
+            &forwarder(stopped),
+            &AppType::Codex,
+            "/responses",
+            &provider,
+            &c3,
+        )
+        .await;
+        let stats = stopped.stats();
+        eprintln!("[stopped] stats {stats:?}");
+        assert_eq!(stats.requests_compressed, 0);
+        assert_eq!(stats.replays, 1);
+        assert!(stats.fail_opens.is_empty());
+
+        let seen = bodies.lock().unwrap().clone();
+        assert_eq!(seen.len(), 3);
+        assert_eq!(prefix(&seen[2], 6), prefix(&seen[1], 6));
+        // The new tail is not compressed while Stopped.
+        assert_eq!(input(&seen[2])[7], input(&c3)[7]);
+        assert_untouched_except_output_text(&c3, &seen[2]);
+    }
+
+    #[tokio::test]
+    #[ignore]
+    async fn headroom_real_smoke_claude_messages() {
+        let Some(sidecar) = start_sidecar().await else {
+            return;
+        };
+        let ledger = Arc::new(Ledger::open_in_memory().unwrap());
+        let rt = runtime(&ledger, Some(sidecar.port));
+        let (url, bodies) = upstream(json!({
+            "id": "msg_1", "type": "message", "role": "assistant",
+            "model": "claude-sonnet-4-5",
+            "content": [{ "type": "text", "text": "ok" }],
+            "stop_reason": "end_turn",
+            "usage": { "input_tokens": 1, "output_tokens": 1 }
+        }))
+        .await;
+        let body = json!({
+            "model": "claude-sonnet-4-5",
+            "max_tokens": 1000,
+            "system": "Be brief.",
+            "messages": [
+                { "role": "user", "content": [{ "type": "text", "text": "check the logs" }] },
+                { "role": "assistant", "content": [
+                    { "type": "tool_use", "id": "toolu_1", "name": "bash", "input": {"cmd": "cat app.log"} }
+                ]},
+                { "role": "user", "content": [
+                    { "type": "tool_result", "tool_use_id": "toolu_1", "content": log_json("svc-c", 120) }
+                ]}
+            ]
+        });
+        let s0 = rt.stats();
+        send(
+            &forwarder(rt),
+            &AppType::Claude,
+            "/v1/messages",
+            &claude_provider(&url),
+            &body,
+        )
+        .await;
+        let (before, after) = compressed_delta(&s0, &rt.stats());
+        eprintln!("[claude] tokens {before}->{after}");
+        assert!(after < before);
+        let seen = bodies.lock().unwrap()[0].clone();
+        assert_eq!(seen["system"], body["system"]);
+        assert_eq!(
+            seen["messages"].as_array().unwrap()[..2],
+            body["messages"].as_array().unwrap()[..2]
+        );
+        let result = &seen["messages"][2]["content"][0];
+        assert_eq!(result["tool_use_id"], "toolu_1");
+        assert!(result.to_string().len() < body["messages"][2].to_string().len());
+    }
+
+    /// Open item from Task 5: a Responses tail with a user text item next to
+    /// call outputs, one of them multi-part under a single `call_id`.
+    #[tokio::test]
+    #[ignore]
+    async fn headroom_real_smoke_mixed_tail_and_multipart_output() {
+        let Some(sidecar) = start_sidecar().await else {
+            return;
+        };
+        let ledger = Arc::new(Ledger::open_in_memory().unwrap());
+        let rt = runtime(&ledger, Some(sidecar.port));
+        let (url, bodies) = upstream(json!({"id": "r1", "object": "response", "output": []})).await;
+        let provider = responses_provider(&url);
+        let part = |t: String| json!({ "type": "input_text", "text": t });
+        let body = json!({
+            "model": "gpt-5-codex",
+            "instructions": "You are a coding agent.",
+            "input": [
+                { "type": "message", "role": "user",
+                  "content": [{ "type": "input_text", "text": "Run both checks." }] },
+                { "type": "reasoning", "id": "rs_1", "summary": [], "encrypted_content": ENCRYPTED },
+                { "type": "function_call", "call_id": "call_a", "name": "shell", "arguments": "{}" },
+                { "type": "function_call", "call_id": "call_b", "name": "shell", "arguments": "{}" },
+                { "type": "function_call_output", "call_id": "call_a", "output": [
+                    part(log_json("part-1", 60)), part(log_json("part-2", 60)), part(listing_json("lib", 80))
+                ]},
+                { "type": "function_call_output", "call_id": "call_b", "output": listing_json("bin", 100) },
+                { "type": "message", "role": "user", "content": [
+                    { "type": "input_text", "text": format!("Here is the pasted log:\n{}", log_json("paste", 80)) }
+                ]}
+            ]
+        });
+        let s0 = rt.stats();
+        send(
+            &forwarder(rt),
+            &AppType::Codex,
+            "/responses",
+            &provider,
+            &body,
+        )
+        .await;
+        let s1 = rt.stats();
+        eprintln!("[mixed] stats {s1:?}");
+        let seen = bodies.lock().unwrap()[0].clone();
+        let (c, s) = (input(&body), input(&seen));
+        assert_eq!(c.len(), s.len());
+        // Whatever Headroom decided, structure and ids are intact.
+        for (ci, si) in c.iter().zip(s) {
+            assert_eq!(ci["type"], si["type"]);
+            assert_eq!(ci["call_id"], si["call_id"]);
+            assert_eq!(ci["role"], si["role"]);
+        }
+        assert_eq!(s[4]["output"].as_array().unwrap().len(), 3);
+        for p in s[4]["output"].as_array().unwrap() {
+            assert_eq!(p["type"], "input_text");
+        }
+        assert_eq!(s[1], c[1]);
+        let (before, after) = compressed_delta(&s0, &s1);
+        eprintln!("[mixed] tokens {before}->{after}");
+        assert!(after < before);
+        let text = |v: &Value| v.to_string().len();
+        assert!(text(&s[4]) < text(&c[4]));
+        assert!(text(&s[5]) < text(&c[5]));
+        assert!(text(&s[6]) < text(&c[6]));
+    }
+}
