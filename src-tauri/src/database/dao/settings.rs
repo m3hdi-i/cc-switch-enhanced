@@ -258,6 +258,27 @@ impl Database {
         self.set_setting("privacy_filter_config", &json)
     }
 
+    // --- Headroom 配置 ---
+
+    /// 获取 Headroom 配置，不存在则返回默认值
+    pub fn get_headroom_config(&self) -> Result<crate::headroom::config::HeadroomConfig, AppError> {
+        match self.get_setting("headroom_config")? {
+            Some(json) => serde_json::from_str(&json)
+                .map_err(|e| AppError::Database(format!("解析 Headroom 配置失败: {e}"))),
+            None => Ok(crate::headroom::config::HeadroomConfig::default()),
+        }
+    }
+
+    /// 更新 Headroom 配置
+    pub fn set_headroom_config(
+        &self,
+        config: &crate::headroom::config::HeadroomConfig,
+    ) -> Result<(), AppError> {
+        let json = serde_json::to_string(config)
+            .map_err(|e| AppError::Database(format!("序列化 Headroom 配置失败: {e}")))?;
+        self.set_setting("headroom_config", &json)
+    }
+
     // --- Copilot 优化器配置 ---
 
     /// 获取 Copilot 优化器配置
