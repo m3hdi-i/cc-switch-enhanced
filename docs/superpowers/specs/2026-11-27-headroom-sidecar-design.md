@@ -1,7 +1,7 @@
 # CC Switch Enhanced — Headroom Sidecar Design
 
 Date: 2026-11-27
-Status: Draft for approval (builder-checked)
+Status: Approved
 
 ## 1. Intent
 
@@ -161,9 +161,10 @@ The user picked **B**.
   2. Run `headroom --version`, which prints `headroom, version 0.44.0`, and parse it.
   3. Re-detect when the Headroom page opens and on a Refresh button.
 - **Start (user action only):** spawn `headroom proxy --host 127.0.0.1 --port <port>`
-  as a child process. Default port: a dedicated one next to the fork's proxy
-  port (e.g. `15732`), editable on the page. Avoid 8787, because the user may run
-  their own Headroom there. Env:
+  as a child process. Default port: **8787**, Headroom's own default (user's
+  decision), editable on the page. If a Headroom the user started themselves
+  is already on 8787, the "Already running" rule below applies: the app uses it
+  and doesn't start a second one. Env:
   - leave Headroom defaults alone (the `coding` savings profile);
   - do not set `HEADROOM_PROXY_TOKEN` (loopback only);
   - pass `HEADROOM_TELEMETRY` only if the stats need it.
@@ -354,10 +355,10 @@ that row if three compact items don't fit at the expanded width.
 ```
 Headroom                                        [ Refresh ]
 ───────────────────────────────────────────────────────────
-Status      ● Running  (pid 41823, port 15732)   [ Stop ]
+Status      ● Running  (pid 41823, port 8787)    [ Stop ]
 Version     0.44.0   (/home/…/.local/bin/headroom)
 Binary      Auto-detect ▾   [ Choose… ]
-Port        15732
+Port        8787
 
 Applies to (Routing or Stack mode only):
   Claude Code      ✓ routing      Codex        ✓ routing
@@ -428,6 +429,8 @@ session, including Stop/Start mid-session and app restart mid-session.
 - 4 tools supported (Gemini CLI excluded); the GUI says so. User's choice.
 - Manual Start/Stop, never on app launch. User's choice.
 - Separate data directory `~/.cc-switch-enhanced`. User's choice.
+- Headroom port defaults to 8787. User's choice.
+- Design approved by the user on 2026-11-27.
 
 ## 8. Left to the builder
 
