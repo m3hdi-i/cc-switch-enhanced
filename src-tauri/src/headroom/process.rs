@@ -6,6 +6,7 @@ use serde::Serialize;
 use std::collections::VecDeque;
 use std::ffi::OsStr;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 use tokio::io::{AsyncBufReadExt, BufReader};
@@ -140,12 +141,18 @@ struct Inner {
     pid: Mutex<Option<u32>>,
     stop_tx: Mutex<Option<oneshot::Sender<StopReq>>>,
     on_change: Mutex<Option<OnChange>>,
+    /// Bumped (under the status lock) each time a start claims the Starting slot.
+    generation: AtomicU64,
+    /// True while stop() is tearing the child down; status stays Starting/Running meanwhile.
+    stopping: AtomicBool,
     #[cfg(test)]
     probe_delay: Mutex<Duration>,
 }
 
 pub struct HeadroomProcess {
     inner: Arc<Inner>,
+    /// Serializes spawn/teardown. Never held across the health/warm-up waits.
+    lifecycle: tokio::sync::Mutex<()>,
 }
 
 impl Default for HeadroomProcess {
@@ -185,6 +192,7 @@ impl Inner {
 
     /// Ask the supervisor to terminate the child and wait until it is gone.
     async fn terminate_child(&self) {
+        let mine = *self.pid.lock().unwrap();
         let tx = self.stop_tx.lock().unwrap().take();
         if let Some(tx) = tx {
             let (ack_tx, ack_rx) = oneshot::channel();
@@ -192,13 +200,31 @@ impl Inner {
                 let _ = ack_rx.await;
             }
         }
-        *self.pid.lock().unwrap() = None;
+        let mut pid = self.pid.lock().unwrap();
+        if *pid == mine {
+            *pid = None;
+        }
+    }
+
+    fn fire(&self, st: HeadroomStatus) {
+        let cb = self.on_change.lock().unwrap().clone();
+        if let Some(cb) = cb {
+            cb(st);
+        }
+    }
+
+    /// True while `gen` is still the live start attempt and nobody is stopping it.
+    fn live(&self, cur: &HeadroomStatus, gen: u64) -> bool {
+        *cur == HeadroomStatus::Starting
+            && self.generation.load(Ordering::SeqCst) == gen
+            && !self.stopping.load(Ordering::SeqCst)
     }
 }
 
 impl HeadroomProcess {
     pub fn new() -> Self {
         Self {
+            lifecycle: tokio::sync::Mutex::new(()),
             inner: Arc::new(Inner {
                 status: Mutex::new(HeadroomStatus::Stopped {
                     crashed: false,
@@ -208,6 +234,8 @@ impl HeadroomProcess {
                 pid: Mutex::new(None),
                 stop_tx: Mutex::new(None),
                 on_change: Mutex::new(None),
+                generation: AtomicU64::new(0),
+                stopping: AtomicBool::new(false),
                 #[cfg(test)]
                 probe_delay: Mutex::new(Duration::ZERO),
             }),
@@ -233,7 +261,7 @@ impl HeadroomProcess {
     ) -> HeadroomStatus {
         let inner = self.inner.clone();
         // Claim the Starting slot atomically so concurrent starts are no-ops.
-        {
+        let gen = {
             let mut cur = inner.status.lock().unwrap();
             if matches!(
                 &*cur,
@@ -242,10 +270,24 @@ impl HeadroomProcess {
                 return cur.clone();
             }
             *cur = HeadroomStatus::Starting;
-        }
+            inner.generation.fetch_add(1, Ordering::SeqCst) + 1
+        };
         *inner.on_change.lock().unwrap() = Some(Arc::new(on_change));
         inner.stderr.lock().unwrap().clear();
-        inner.set(HeadroomStatus::Starting);
+        inner.fire(HeadroomStatus::Starting);
+
+        // Every later write is conditional on this attempt still being live.
+        let transition = |st: HeadroomStatus| -> bool {
+            {
+                let mut cur = inner.status.lock().unwrap();
+                if !inner.live(&cur, gen) {
+                    return false;
+                }
+                *cur = st.clone();
+            }
+            inner.fire(st);
+            true
+        };
 
         let client = HeadroomClient::new(port);
         let external = client.healthy().await;
@@ -260,7 +302,7 @@ impl HeadroomProcess {
                 port,
                 external: true,
             };
-            if inner.set_if(|s| *s == HeadroomStatus::Starting, st.clone()) {
+            if transition(st.clone()) {
                 return st;
             }
             return self.status();
@@ -272,18 +314,19 @@ impl HeadroomProcess {
             .stdout(std::process::Stdio::null())
             .stderr(std::process::Stdio::piped())
             .kill_on_drop(true);
-        // Spawn and install stop_tx while holding the status lock, so a concurrent
-        // stop() either sees no Starting state (and we never spawn) or finds stop_tx.
+        // Spawn section: under the lifecycle lock (so it cannot interleave with a stop's
+        // teardown) and re-checking liveness, so a stop during the probe means no spawn.
         {
+            let _lc = self.lifecycle.lock().await;
             let cur = inner.status.lock().unwrap();
-            if *cur != HeadroomStatus::Starting {
+            if !inner.live(&cur, gen) {
                 return cur.clone();
             }
             let mut child = match cmd.spawn() {
                 Ok(c) => c,
                 Err(e) => {
                     drop(cur);
-                    return self.fail(format!("failed to spawn headroom: {e}"));
+                    return self.fail(gen, format!("failed to spawn headroom: {e}"));
                 }
             };
             *inner.pid.lock().unwrap() = child.id();
@@ -308,15 +351,19 @@ impl HeadroomProcess {
         // Wait for health; the supervisor flips status away from Starting if the child dies.
         let deadline = tokio::time::Instant::now() + HEALTH_DEADLINE;
         loop {
-            if self.status() != HeadroomStatus::Starting {
-                return self.status();
+            {
+                let cur = inner.status.lock().unwrap();
+                if !inner.live(&cur, gen) {
+                    return cur.clone();
+                }
             }
             if client.healthy().await {
                 break;
             }
             if tokio::time::Instant::now() >= deadline {
-                inner.terminate_child().await;
-                return self.fail("headroom did not become healthy within 120s".into());
+                return self
+                    .fail_and_kill(gen, "headroom did not become healthy within 120s".into())
+                    .await;
             }
             tokio::time::sleep(HEALTH_POLL).await;
         }
@@ -328,11 +375,9 @@ impl HeadroomProcess {
             config: CompressConfig::default(),
         };
         if let Err(e) = client.compress(&warm, WARMUP_TIMEOUT).await {
-            if self.status() != HeadroomStatus::Starting {
-                return self.status();
-            }
-            inner.terminate_child().await;
-            return self.fail(format!("headroom warm-up failed: {}", e.reason()));
+            return self
+                .fail_and_kill(gen, format!("headroom warm-up failed: {}", e.reason()))
+                .await;
         }
 
         let pid = *inner.pid.lock().unwrap();
@@ -341,37 +386,53 @@ impl HeadroomProcess {
             port,
             external: false,
         };
-        if inner.set_if(|s| *s == HeadroomStatus::Starting, st.clone()) {
+        if transition(st.clone()) {
             st
         } else {
             self.status()
         }
     }
 
-    fn fail(&self, message: String) -> HeadroomStatus {
+    /// Error transition, only if this attempt is still the live Starting one.
+    fn fail(&self, gen: u64, message: String) -> HeadroomStatus {
         let st = HeadroomStatus::Error {
             message,
             last_stderr: self.inner.lines(),
         };
-        self.inner.set(st.clone());
+        {
+            let mut cur = self.inner.status.lock().unwrap();
+            if !self.inner.live(&cur, gen) {
+                return cur.clone();
+            }
+            *cur = st.clone();
+        }
+        self.inner.fire(st.clone());
         st
     }
 
-    pub async fn stop(&self) -> HeadroomStatus {
-        // Leave Starting/Running atomically before tearing down: a start() still in its
-        // pre-spawn phase then sees a non-Starting state and never spawns, and a child
-        // spawned earlier has already installed stop_tx under the same lock.
+    /// Kill the child of attempt `gen` (if it is still ours), then report the failure.
+    async fn fail_and_kill(&self, gen: u64, message: String) -> HeadroomStatus {
         {
-            let mut cur = self.inner.status.lock().unwrap();
+            let _lc = self.lifecycle.lock().await;
+            if self.inner.generation.load(Ordering::SeqCst) == gen {
+                self.inner.terminate_child().await;
+            }
+        }
+        self.fail(gen, message)
+    }
+
+    pub async fn stop(&self) -> HeadroomStatus {
+        let _lc = self.lifecycle.lock().await;
+        // Status stays Starting/Running during teardown: a concurrent start() is a no-op
+        // and kill_now() still hard-kills during the graceful wait.
+        {
+            let cur = self.inner.status.lock().unwrap();
             match &*cur {
                 HeadroomStatus::Running {
                     external: false, ..
                 }
                 | HeadroomStatus::Starting => {
-                    *cur = HeadroomStatus::Stopped {
-                        crashed: false,
-                        last_stderr: vec![],
-                    };
+                    self.inner.stopping.store(true, Ordering::SeqCst);
                 }
                 other => return other.clone(),
             }
@@ -382,7 +443,12 @@ impl HeadroomProcess {
             crashed: false,
             last_stderr: self.inner.lines(),
         };
-        self.inner.set(st.clone());
+        {
+            let mut cur = self.inner.status.lock().unwrap();
+            *cur = st.clone();
+            self.inner.stopping.store(false, Ordering::SeqCst);
+        }
+        self.inner.fire(st.clone());
         st
     }
 
@@ -735,7 +801,7 @@ mod lifecycle_tests {
     #[tokio::test]
     async fn crash_after_running_is_reported() {
         let dir = tempfile::tempdir().unwrap();
-        let bin = script(dir.path(), &format!("echo boom >&2\n{LONG_RUN}"));
+        let bin = script(dir.path(), "echo boom >&2\nexec sleep 60");
         let port = mock(false, 200).await;
         let p = HeadroomProcess::new();
         let st = p.start(&bin, port, |_| {}).await;
@@ -753,7 +819,7 @@ mod lifecycle_tests {
                 last_stderr,
             } => {
                 assert!(crashed);
-                assert!(last_stderr.iter().any(|l| l == "boom"), "{last_stderr:?}");
+                assert_eq!(last_stderr, vec!["boom".to_string()]);
             }
             _ => unreachable!(),
         }
@@ -793,7 +859,7 @@ mod lifecycle_tests {
         let st = p.start(&bin, port, |_| {}).await;
         match st {
             HeadroomStatus::Error { last_stderr, .. } => {
-                assert!(last_stderr.iter().any(|l| l == "oops"), "{last_stderr:?}")
+                assert_eq!(last_stderr, vec!["oops".to_string()])
             }
             other => panic!("{other:?}"),
         }
@@ -813,12 +879,112 @@ mod lifecycle_tests {
         tokio::time::sleep(Duration::from_millis(300)).await;
         match p.stop().await {
             HeadroomStatus::Stopped { last_stderr, .. } => {
-                assert_eq!(last_stderr.len(), 50);
-                assert_eq!(last_stderr.first().unwrap(), "l51");
-                assert_eq!(last_stderr.last().unwrap(), "l100");
+                let want: Vec<String> = (51..=100).map(|i| format!("l{i}")).collect();
+                assert_eq!(last_stderr, want);
             }
             other => panic!("{other:?}"),
         }
+    }
+
+    const SLOW_TERM: &str =
+        "echo x >> \"$(dirname \"$0\")/spawns\"\ntrap 'kill $! 2>/dev/null; sleep 1; exit 0' TERM\nsleep 5 &\nwait";
+
+    fn script_alive(dir: &Path) -> bool {
+        let out = std::process::Command::new("pgrep")
+            .args(["-f", &dir.join("fake-headroom").display().to_string()])
+            .output()
+            .unwrap();
+        !out.stdout.is_empty()
+    }
+
+    /// Wait until the fake script has reached its trap (it logs a spawn line first).
+    async fn wait_script_ready(dir: &Path) {
+        for _ in 0..100 {
+            if dir.join("spawns").exists() {
+                tokio::time::sleep(Duration::from_millis(150)).await;
+                return;
+            }
+            tokio::time::sleep(Duration::from_millis(20)).await;
+        }
+        panic!("script never started");
+    }
+
+    #[tokio::test]
+    async fn start_during_stop_teardown_does_not_spawn() {
+        let dir = tempfile::tempdir().unwrap();
+        let bin = script(dir.path(), SLOW_TERM);
+        let port = mock(false, 200).await;
+        let p = Arc::new(HeadroomProcess::new());
+        let st = p.start(&bin, port, |_| {}).await;
+        assert!(
+            matches!(
+                st,
+                HeadroomStatus::Running {
+                    external: false,
+                    ..
+                }
+            ),
+            "{st:?}"
+        );
+        wait_script_ready(dir.path()).await;
+        let p2 = p.clone();
+        let stopper = tokio::spawn(async move { p2.stop().await });
+        tokio::time::sleep(Duration::from_millis(300)).await;
+        // Mid-teardown: still reads as Running, so a second start is a no-op.
+        let again = p.start(&bin, port, |_| {}).await;
+        assert!(
+            matches!(
+                again,
+                HeadroomStatus::Running {
+                    external: false,
+                    ..
+                }
+            ),
+            "{again:?}"
+        );
+        let fin = stopper.await.unwrap();
+        assert!(
+            matches!(fin, HeadroomStatus::Stopped { crashed: false, .. }),
+            "{fin:?}"
+        );
+        assert!(matches!(p.status(), HeadroomStatus::Stopped { .. }));
+        let spawns = std::fs::read_to_string(dir.path().join("spawns")).unwrap();
+        assert_eq!(spawns.lines().count(), 1);
+        tokio::time::sleep(Duration::from_millis(100)).await;
+        assert!(!script_alive(dir.path()), "fake child still alive");
+    }
+
+    #[tokio::test]
+    async fn kill_now_during_graceful_wait_hard_kills() {
+        let dir = tempfile::tempdir().unwrap();
+        let bin = script(dir.path(), SLOW_TERM);
+        let port = mock(false, 200).await;
+        let p = Arc::new(HeadroomProcess::new());
+        let st = p.start(&bin, port, |_| {}).await;
+        let HeadroomStatus::Running { pid: Some(pid), .. } = st else {
+            panic!("{st:?}")
+        };
+        wait_script_ready(dir.path()).await;
+        let p2 = p.clone();
+        let stopper = tokio::spawn(async move { p2.stop().await });
+        tokio::time::sleep(Duration::from_millis(300)).await;
+        assert!(
+            matches!(p.status(), HeadroomStatus::Running { .. }),
+            "{:?}",
+            p.status()
+        );
+        let t = std::time::Instant::now();
+        p.kill_now();
+        for _ in 0..20 {
+            if !alive(pid) {
+                break;
+            }
+            tokio::time::sleep(Duration::from_millis(25)).await;
+        }
+        assert!(!alive(pid), "kill_now did not kill during graceful wait");
+        assert!(t.elapsed() < Duration::from_millis(900));
+        let fin = stopper.await.unwrap();
+        assert!(matches!(fin, HeadroomStatus::Stopped { .. }), "{fin:?}");
     }
 
     #[tokio::test]
