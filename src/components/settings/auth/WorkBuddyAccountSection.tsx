@@ -146,7 +146,7 @@ export function WorkBuddyAccountSection({
       toast.success(
         t("authCenter.workbuddy.reauthPrepared", {
           defaultValue:
-            "WorkBuddy 打开后会停在登录页。请登录 {{login}}，登录后 CC Switch 会用新的登录替换它的快照。",
+            "WorkBuddy 打开后会停在登录页。请登录 {{login}}，登录后 CC Switch Enhanced 会用新的登录替换它的快照。",
           login: accountLogin(accountId),
         }),
       );
@@ -164,7 +164,7 @@ export function WorkBuddyAccountSection({
           {
             description: t("authCenter.workbuddy.reauthRunningBody", {
               defaultValue:
-                "可以先完全退出 WorkBuddy（含菜单栏/托盘）再点「重新登录」；也可以直接在 WorkBuddy 里退出当前账号、重新登录 {{login}}，CC Switch 会自动替换它的快照。",
+                "可以先完全退出 WorkBuddy（含菜单栏/托盘）再点「重新登录」；也可以直接在 WorkBuddy 里退出当前账号、重新登录 {{login}}，CC Switch Enhanced 会自动替换它的快照。",
               login: accountLogin(accountId),
             }),
             closeButton: true,
@@ -362,7 +362,7 @@ export function WorkBuddyAccountSection({
         {addHint === "already"
           ? t("authCenter.workbuddy.alreadyBody", {
               defaultValue:
-                "要添加另一个账号：先完全退出 WorkBuddy，点「登录另一个账号」（CC Switch 只在本机让 WorkBuddy 停在登录页，不会在服务端登出当前账号），在 WorkBuddy 里登录另一个账号，再回来点「添加账号」。",
+                "要添加另一个账号：先完全退出 WorkBuddy，点「登录另一个账号」（CC Switch Enhanced 只在本机让 WorkBuddy 停在登录页，不会在服务端登出当前账号），在 WorkBuddy 里登录另一个账号，再回来点「添加账号」。",
             })
           : t("authCenter.workbuddy.signedOutBody", {
               defaultValue:
@@ -379,7 +379,7 @@ export function WorkBuddyAccountSection({
       iconName="workbuddy"
       help={t("authCenter.group.workbuddyHelp", {
         defaultValue:
-          "WorkBuddy 桌面端的官方登录。CC Switch 不能替 WorkBuddy 登录，只能收录它当前登着的账号（整组登录文件的快照）。要切换账号，在账号的「…」里选「切换 WorkBuddy 到这个账号」，或在供应商列表里添加绑定了它的「WorkBuddy 官方登录」卡（同一时间只有一张在「已添加」）。快照只在这台电脑上有效，不会随云同步。",
+          "WorkBuddy 桌面端的官方登录。CC Switch Enhanced 不能替 WorkBuddy 登录，只能收录它当前登着的账号（整组登录文件的快照）。要切换账号，在账号的「…」里选「切换 WorkBuddy 到这个账号」，或在供应商列表里添加绑定了它的「WorkBuddy 官方登录」卡（同一时间只有一张在「已添加」）。快照只在这台电脑上有效，不会随云同步。",
       })}
       helpSide={helpSide}
       accounts={rows}
@@ -445,7 +445,7 @@ export function WorkBuddyAccountSection({
         othersRemain={accounts.length > 1}
         note={t("authCenter.workbuddy.removeNote", {
           defaultValue:
-            "只删除 CC Switch 里的快照，不会让 WorkBuddy 退出登录。",
+            "只删除 CC Switch Enhanced 里的快照，不会让 WorkBuddy 退出登录。",
         })}
         pending={isRemovingAccount}
         onConfirm={confirmRemove}

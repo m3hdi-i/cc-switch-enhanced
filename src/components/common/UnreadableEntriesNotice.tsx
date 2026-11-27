@@ -74,7 +74,7 @@ export function UnreadableEntriesNotice({
         >
           {t("unreadableEntry.hint", {
             defaultValue:
-              "可能由更新版本的 CC Switch 写入。数据已原样保留，不能编辑或启用；升级后即可恢复，也可以删除。",
+              "可能由更新版本的 CC Switch Enhanced 写入。数据已原样保留，不能编辑或启用；升级后即可恢复，也可以删除。",
           })}{" "}
           {entry.error}
         </Notice>
@@ -87,7 +87,7 @@ export function UnreadableEntriesNotice({
         message={t("unreadableEntry.confirmMessage", {
           name: pending?.name || pending?.id || "",
           defaultValue:
-            "删除「{{name}}」？只删除 CC Switch 里的这条记录，不改动各应用自己的配置文件。",
+            "删除「{{name}}」？只删除 CC Switch Enhanced 里的这条记录，不改动各应用自己的配置文件。",
         })}
         confirmText={t("common.delete")}
         pending={deletion.isPending}

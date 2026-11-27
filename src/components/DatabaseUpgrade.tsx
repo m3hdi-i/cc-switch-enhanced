@@ -13,6 +13,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { UPDATER_ENABLED } from "@/lib/updater";
 
 const RELEASES_URL = "https://github.com/farion1231/cc-switch/releases";
 
@@ -60,6 +61,11 @@ export function DatabaseUpgrade({ payload }: DatabaseUpgradeProps) {
   // 启动时检查可用更新，决定 upgradable / incompatible
   useEffect(() => {
     let cancelled = false;
+    // Updates are disabled in this build: an upgrade can never be offered.
+    if (!UPDATER_ENABLED) {
+      setPhase("incompatible");
+      return;
+    }
     (async () => {
       try {
         const version = await invoke<string | null>(
@@ -74,7 +80,7 @@ export function DatabaseUpgrade({ payload }: DatabaseUpgradeProps) {
         }
       } catch {
         // 检查失败（如离线）：仍允许尝试升级，避免完全卡死
-        if (!cancelled) setPhase("upgradable");
+        if (!cancelled) setPhase(UPDATER_ENABLED ? "upgradable" : "incompatible");
       }
     })();
     return () => {
@@ -149,7 +155,7 @@ export function DatabaseUpgrade({ payload }: DatabaseUpgradeProps) {
             <p className="text-sm text-fg-2">
               {t(
                 "dbUpgrade.description",
-                "当前数据库由更新版本的 CC Switch 创建，需要升级应用后才能继续使用。升级不会删除你的数据。",
+                "当前数据库由更新版本的 CC Switch Enhanced 创建，需要升级应用后才能继续使用。升级不会删除你的数据。",
               )}
             </p>
             {dbVersion != null && supportedVersion != null && (

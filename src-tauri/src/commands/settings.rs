@@ -484,6 +484,10 @@ pub async fn download_app_update(
 /// 升级无法解决，而不是让其反复尝试。
 #[tauri::command]
 pub async fn check_app_update_available(app: AppHandle) -> Result<Option<String>, String> {
+    if !crate::app_update::UPDATER_ENABLED {
+        // Updates are disabled in this build: upgrading the app cannot fix anything.
+        return Ok(None);
+    }
     let updater = app
         .updater_builder()
         .build()
