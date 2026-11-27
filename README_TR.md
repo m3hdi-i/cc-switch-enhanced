@@ -591,6 +591,10 @@ Bir masaüstü simgesinden başlatıyorsanız bunu `.desktop` dosyasındaki `Exe
 
 Daha fazla soru için Kullanım Kılavuzu'ndaki [SSS](docs/user-manual/en/5-faq/5.2-questions.md) bölümüne bakın.
 
+## Building releases
+
+Release build instructions (CI, signing key, tagging, dry run) are in the English [README](README.md#building-releases).
+
 ## Katkıda Bulunma
 
 Sorunlar ve öneriler memnuniyetle karşılanır! Yeni bir özellik geliştirmeden önce lütfen yaklaşımı tartışmak için önce bir issue açın; projeye uygun olmayan özellik PR'ları kapatılabilir.

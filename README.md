@@ -597,6 +597,20 @@ If you launch from a desktop icon, add it to the `.desktop` `Exec=` line (e.g. `
 
 For more questions, see the [FAQ](docs/user-manual/en/5-faq/5.2-questions.md) in the User Manual.
 
+## Building releases
+
+Pushing a tag `v<version>` builds `.deb`, `.rpm` and `.AppImage` (x86_64 + arm64) plus Windows `.msi` and portable `.zip` (x86_64 + arm64), and publishes them as a GitHub Release. There is no macOS build.
+
+1. **Enable Actions** on the fork, in the repo's Actions tab.
+2. **Create an updater signing key once, locally**: `pnpm tauri signer generate -w ~/.tauri/cc-switch-enhanced.key`. Add the repo secrets `TAURI_SIGNING_PRIVATE_KEY` (the key file's contents) and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`. The build requires them because `.sig` files are produced for every bundle. Never commit the private key.
+3. **Optionally enable in-app updates**: put the generated **public** key into `plugins.updater.pubkey` in `src-tauri/tauri.conf.json`, and set `UPDATER_ENABLED = true` in `src-tauri/src/app_update.rs` and `src/lib/updater.ts`.
+4. **Per release**:
+   - bump `version` in `package.json`, `src-tauri/Cargo.toml` and `src-tauri/tauri.conf.json`;
+   - add `src/whats-new/<version>.json` (see `src/whats-new/README.md`; `"items": []` skips the popup);
+   - commit, then `git tag v<version> && git push origin v<version>`.
+5. **Dry run**: Actions -> Release -> "Run workflow" on a branch. It builds everything and uploads the workflow artifacts, but never publishes a release.
+6. The workflow uses the GitHub environment `release`. GitHub creates it on first use; it can be configured to require approval.
+
 ## Contributing
 
 Issues and suggestions are welcome! Before developing a new feature, please open an issue to discuss the approach first; feature PRs that aren't a good fit for the project may be closed.

@@ -591,6 +591,10 @@ CC_SWITCH_GDK_BACKEND=wayland ./CC-Switch-*.AppImage
 
 Остальные вопросы см. в [FAQ](docs/user-manual/en/5-faq/5.2-questions.md) в Руководстве пользователя.
 
+## Building releases
+
+Release build instructions (CI, signing key, tagging, dry run) are in the English [README](README.md#building-releases).
+
 ## Участие в разработке
 
 Мы рады вопросам и предложениям! Прежде чем разрабатывать новую функцию, пожалуйста, сначала откройте issue и обсудите подход; PR с функциями, не подходящими проекту, могут быть закрыты.
