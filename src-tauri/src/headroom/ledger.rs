@@ -58,6 +58,7 @@ impl Ledger {
         Ok(ledger)
     }
 
+    #[cfg(test)]
     pub fn open_in_memory() -> Result<Ledger, AppError> {
         Self::from_conn(Connection::open_in_memory()?)
     }

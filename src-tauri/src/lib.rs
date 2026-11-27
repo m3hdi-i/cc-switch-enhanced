@@ -27,8 +27,6 @@ mod gemini_config;
 mod gemini_mcp;
 mod grok_auth;
 mod grok_config;
-// Task 7 wires the headroom module into the proxy; unused until then.
-#[allow(dead_code)]
 mod headroom;
 pub mod hermes_config;
 mod host_open;
@@ -1660,6 +1658,7 @@ pub fn run() {
             commands::headroom_info,
             commands::headroom_start,
             commands::headroom_stop,
+            commands::headroom_stats,
             commands::set_headroom_config,
             commands::set_privacy_filter_config,
             commands::get_log_config,

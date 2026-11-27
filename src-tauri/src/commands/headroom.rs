@@ -51,6 +51,7 @@ pub async fn headroom_start(
         return Ok(HeadroomStatus::NotInstalled);
     };
     let handle = app.clone();
+    crate::headroom::global().reset_stats();
     let status = crate::headroom::global()
         .process()
         .start(&bin, config.port, move |s| {
@@ -79,4 +80,9 @@ pub async fn set_headroom_config(
         .set_headroom_config(&config)
         .map_err(|e| e.to_string())?;
     Ok(build_info(config).await)
+}
+
+#[tauri::command]
+pub fn headroom_stats() -> crate::headroom::runtime::HeadroomStats {
+    crate::headroom::global().stats()
 }

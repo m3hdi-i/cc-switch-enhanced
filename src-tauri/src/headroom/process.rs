@@ -166,14 +166,6 @@ impl Inner {
         self.stderr.lock().unwrap().iter().cloned().collect()
     }
 
-    fn set(&self, st: HeadroomStatus) {
-        *self.status.lock().unwrap() = st.clone();
-        let cb = self.on_change.lock().unwrap().clone();
-        if let Some(cb) = cb {
-            cb(st);
-        }
-    }
-
     /// Transition only if the current status satisfies `pred`; returns whether it fired.
     fn set_if(&self, pred: impl Fn(&HeadroomStatus) -> bool, st: HeadroomStatus) -> bool {
         {

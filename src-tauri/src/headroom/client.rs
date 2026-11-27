@@ -43,6 +43,17 @@ pub enum CompressError {
     Decode(String),
 }
 
+impl std::fmt::Display for CompressError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Timeout => write!(f, "timeout"),
+            Self::Http(status) => write!(f, "http status {status}"),
+            Self::Transport(e) => write!(f, "transport: {e}"),
+            Self::Decode(e) => write!(f, "decode: {e}"),
+        }
+    }
+}
+
 impl CompressError {
     pub fn reason(&self) -> &'static str {
         match self {
