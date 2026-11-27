@@ -82,11 +82,18 @@ describe("HeadroomPage", () => {
     expect(mocks.invoke).toHaveBeenCalledWith("headroom_start");
   });
 
-  it("external instance disables stop", async () => {
+  it("stop is enabled while starting so a hung start can be cancelled", async () => {
+    setInfo({ state: "starting" });
+    renderPage();
+    const stop = await screen.findByRole("button", { name: "Stop" });
+    await waitFor(() => expect(stop).toBeEnabled());
+  });
+
+  it("external instance can be disconnected with stop", async () => {
     setInfo({ state: "running", pid: null, port: 8787, external: true });
     renderPage();
     expect(await screen.findByText(/Running \(external\)/)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Stop" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Stop" })).toBeEnabled();
   });
 
   it("lists only the four supported tools and the Gemini note", async () => {

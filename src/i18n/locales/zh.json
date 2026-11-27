@@ -5595,7 +5595,7 @@
     "statusLabel": "状态",
     "start": "启动",
     "stop": "停止",
-    "externalHint": "由本应用之外启动",
+    "externalHint": "由本应用之外启动。停止仅断开连接，不会终止该进程。",
     "pid": "pid {{pid}}",
     "portValue": "端口 {{port}}",
     "status": {

@@ -117,7 +117,8 @@ export function HeadroomPage() {
 
   const external = status?.state === "running" && status.external;
   const canStart = status?.state === "stopped" || status?.state === "error";
-  const canStop = status?.state === "running" && !status.external;
+  // External instances can be disconnected (nothing is killed); a hung start can be cancelled.
+  const canStop = status?.state === "running" || status?.state === "starting";
   const stderr =
     status?.state === "stopped" || status?.state === "error"
       ? status.lastStderr

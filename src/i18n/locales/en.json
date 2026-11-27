@@ -5595,7 +5595,7 @@
     "statusLabel": "Status",
     "start": "Start",
     "stop": "Stop",
-    "externalHint": "Started outside this app",
+    "externalHint": "Started outside this app. Stop only disconnects; it is not killed.",
     "pid": "pid {{pid}}",
     "portValue": "port {{port}}",
     "status": {

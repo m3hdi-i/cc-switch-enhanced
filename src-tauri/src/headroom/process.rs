@@ -413,6 +413,30 @@ impl HeadroomProcess {
         self.fail(gen, message)
     }
 
+    /// Re-probe an attached external instance. If it no longer answers `/health`, move to
+    /// Stopped (we never owned it, so nothing is killed) and notify listeners.
+    pub async fn recheck_external(&self) -> HeadroomStatus {
+        let port = match &*self.inner.status.lock().unwrap() {
+            HeadroomStatus::Running {
+                external: true,
+                port,
+                ..
+            } => *port,
+            other => return other.clone(),
+        };
+        if !HeadroomClient::new(port).healthy().await {
+            let last = self.inner.lines();
+            self.inner.set_if(
+                |s| matches!(s, HeadroomStatus::Running { external: true, port: p, .. } if *p == port),
+                HeadroomStatus::Stopped {
+                    crashed: false,
+                    last_stderr: last,
+                },
+            );
+        }
+        self.status()
+    }
+
     pub async fn stop(&self) -> HeadroomStatus {
         let _lc = self.lifecycle.lock().await;
         // Status stays Starting/Running during teardown: a concurrent start() is a no-op
@@ -425,6 +449,19 @@ impl HeadroomProcess {
                 }
                 | HeadroomStatus::Starting => {
                     self.inner.stopping.store(true, Ordering::SeqCst);
+                }
+                HeadroomStatus::Running {
+                    external: true, ..
+                } => {
+                    // Detach only: the instance is not ours, so nothing is killed.
+                    drop(cur);
+                    let st = HeadroomStatus::Stopped {
+                        crashed: false,
+                        last_stderr: vec![],
+                    };
+                    *self.inner.status.lock().unwrap() = st.clone();
+                    self.inner.fire(st.clone());
+                    return st;
                 }
                 other => return other.clone(),
             }
@@ -620,9 +657,52 @@ mod tests {
         };
         assert_eq!(st, want);
         assert_eq!(p.running_port(), Some(port));
-        assert_eq!(p.stop().await, want);
-        assert_eq!(p.status(), want);
-        assert_eq!(seen.lock().unwrap().last(), Some(&want));
+        // Stop on an external instance only detaches.
+        let stopped = HeadroomStatus::Stopped {
+            crashed: false,
+            last_stderr: vec![],
+        };
+        assert_eq!(p.stop().await, stopped);
+        assert_eq!(p.status(), stopped);
+        assert_eq!(seen.lock().unwrap().last(), Some(&stopped));
+    }
+
+    #[tokio::test]
+    async fn recheck_external_stops_when_health_dies_and_keeps_when_healthy() {
+        let l = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let port = l.local_addr().unwrap().port();
+        let app = Router::new().route(
+            "/health",
+            get(|| async { include_str!("testdata/health_ok.json") }),
+        );
+        let server = tokio::spawn(async move {
+            axum::serve(l, app).await.unwrap();
+        });
+        let p = HeadroomProcess::new();
+        let seen = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+        let s2 = seen.clone();
+        p.start(&bogus("/nonexistent/headroom"), port, move |s| {
+            s2.lock().unwrap().push(s)
+        })
+        .await;
+        // Healthy: unchanged.
+        assert!(matches!(
+            p.recheck_external().await,
+            HeadroomStatus::Running { external: true, .. }
+        ));
+        // Server dies: transitions to Stopped and emits.
+        server.abort();
+        let _ = server.await;
+        let st = p.recheck_external().await;
+        assert!(
+            matches!(st, HeadroomStatus::Stopped { crashed: false, .. }),
+            "{st:?}"
+        );
+        assert_eq!(p.running_port(), None);
+        assert!(matches!(
+            seen.lock().unwrap().last(),
+            Some(HeadroomStatus::Stopped { .. })
+        ));
     }
 
     #[tokio::test]

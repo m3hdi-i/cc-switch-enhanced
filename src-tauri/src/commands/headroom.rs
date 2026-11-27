@@ -21,6 +21,8 @@ fn is_running(s: &HeadroomStatus) -> bool {
 
 async fn build_info(config: HeadroomConfig) -> HeadroomInfo {
     let process = crate::headroom::global().process();
+    // An attached external instance may have exited since; re-probe so the state cannot stick.
+    process.recheck_external().await;
     let binary = detect(&config).await;
     let mut status = process.status();
     if binary.is_none() && !matches!(status, HeadroomStatus::Running { .. }) {
