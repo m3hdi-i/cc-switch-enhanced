@@ -184,7 +184,21 @@ jobs:
         if: runner.os == 'Linux'
         env:
           LINUXDEPLOY_EXCLUDED_LIBRARIES: "libwayland-client.so*"
-        run: pnpm tauri build --bundles appimage,deb,rpm
+        run: |
+          set -euo pipefail
+          pnpm tauri build --bundles appimage,deb
+          # RPM forbids '-' in its Version field, so a fork version like
+          # 4.0.44-1 is packaged as Version 4.0.44 + Release 1 (RPM orders
+          # releases, so -2 upgrades -1). `tauri bundle` reuses the binary
+          # built above, which still reports the real app version.
+          APP_VERSION=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          if [[ "$APP_VERSION" =~ ^([0-9]+\.[0-9]+\.[0-9]+)-([0-9]+)$ ]]; then
+            RPM_VERSION="${BASH_REMATCH[1]}"; RPM_RELEASE="${BASH_REMATCH[2]}"
+          else
+            RPM_VERSION="$APP_VERSION"; RPM_RELEASE="1"
+          fi
+          echo "RPM version=$RPM_VERSION release=$RPM_RELEASE (app $APP_VERSION)"
+          pnpm tauri bundle --bundles rpm --config "{\"version\":\"$RPM_VERSION\",\"bundle\":{\"linux\":{\"rpm\":{\"release\":\"$RPM_RELEASE\"}}}}"
 
       - name: Prepare Windows Assets
         if: runner.os == 'Windows'
