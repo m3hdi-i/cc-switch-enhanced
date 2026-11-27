@@ -140,6 +140,8 @@ struct Inner {
     pid: Mutex<Option<u32>>,
     stop_tx: Mutex<Option<oneshot::Sender<StopReq>>>,
     on_change: Mutex<Option<OnChange>>,
+    #[cfg(test)]
+    probe_delay: Mutex<Duration>,
 }
 
 pub struct HeadroomProcess {
@@ -206,6 +208,8 @@ impl HeadroomProcess {
                 pid: Mutex::new(None),
                 stop_tx: Mutex::new(None),
                 on_change: Mutex::new(None),
+                #[cfg(test)]
+                probe_delay: Mutex::new(Duration::ZERO),
             }),
         }
     }
@@ -244,14 +248,22 @@ impl HeadroomProcess {
         inner.set(HeadroomStatus::Starting);
 
         let client = HeadroomClient::new(port);
-        if client.healthy().await {
+        let external = client.healthy().await;
+        #[cfg(test)]
+        {
+            let d = *inner.probe_delay.lock().unwrap();
+            tokio::time::sleep(d).await;
+        }
+        if external {
             let st = HeadroomStatus::Running {
                 pid: None,
                 port,
                 external: true,
             };
-            inner.set(st.clone());
-            return st;
+            if inner.set_if(|s| *s == HeadroomStatus::Starting, st.clone()) {
+                return st;
+            }
+            return self.status();
         }
 
         let mut cmd = tokio::process::Command::new(&bin.path);
@@ -260,27 +272,38 @@ impl HeadroomProcess {
             .stdout(std::process::Stdio::null())
             .stderr(std::process::Stdio::piped())
             .kill_on_drop(true);
-        let mut child = match cmd.spawn() {
-            Ok(c) => c,
-            Err(e) => return self.fail(format!("failed to spawn headroom: {e}")),
-        };
-        *inner.pid.lock().unwrap() = child.id();
-        if let Some(err) = child.stderr.take() {
-            let i = inner.clone();
-            tokio::spawn(async move {
-                let mut lines = BufReader::new(err).lines();
-                while let Ok(Some(l)) = lines.next_line().await {
-                    let mut q = i.stderr.lock().unwrap();
-                    if q.len() >= STDERR_LINES {
-                        q.pop_front();
-                    }
-                    q.push_back(l);
+        // Spawn and install stop_tx while holding the status lock, so a concurrent
+        // stop() either sees no Starting state (and we never spawn) or finds stop_tx.
+        {
+            let cur = inner.status.lock().unwrap();
+            if *cur != HeadroomStatus::Starting {
+                return cur.clone();
+            }
+            let mut child = match cmd.spawn() {
+                Ok(c) => c,
+                Err(e) => {
+                    drop(cur);
+                    return self.fail(format!("failed to spawn headroom: {e}"));
                 }
-            });
+            };
+            *inner.pid.lock().unwrap() = child.id();
+            if let Some(err) = child.stderr.take() {
+                let i = inner.clone();
+                tokio::spawn(async move {
+                    let mut lines = BufReader::new(err).lines();
+                    while let Ok(Some(l)) = lines.next_line().await {
+                        let mut q = i.stderr.lock().unwrap();
+                        if q.len() >= STDERR_LINES {
+                            q.pop_front();
+                        }
+                        q.push_back(l);
+                    }
+                });
+            }
+            let (stop_tx, stop_rx) = oneshot::channel::<StopReq>();
+            *inner.stop_tx.lock().unwrap() = Some(stop_tx);
+            tokio::spawn(supervise(inner.clone(), child, stop_rx));
         }
-        let (stop_tx, stop_rx) = oneshot::channel::<StopReq>();
-        *inner.stop_tx.lock().unwrap() = Some(stop_tx);
-        tokio::spawn(supervise(inner.clone(), child, stop_rx));
 
         // Wait for health; the supervisor flips status away from Starting if the child dies.
         let deadline = tokio::time::Instant::now() + HEALTH_DEADLINE;
@@ -335,13 +358,26 @@ impl HeadroomProcess {
     }
 
     pub async fn stop(&self) -> HeadroomStatus {
-        match self.status() {
-            HeadroomStatus::Running { external: true, .. } => return self.status(),
-            HeadroomStatus::Running { .. } | HeadroomStatus::Starting => {}
-            other => return other,
+        // Leave Starting/Running atomically before tearing down: a start() still in its
+        // pre-spawn phase then sees a non-Starting state and never spawns, and a child
+        // spawned earlier has already installed stop_tx under the same lock.
+        {
+            let mut cur = self.inner.status.lock().unwrap();
+            match &*cur {
+                HeadroomStatus::Running {
+                    external: false, ..
+                }
+                | HeadroomStatus::Starting => {
+                    *cur = HeadroomStatus::Stopped {
+                        crashed: false,
+                        last_stderr: vec![],
+                    };
+                }
+                other => return other.clone(),
+            }
         }
-        // Mark intent first so the supervisor's exit is not reported as a crash.
         self.inner.terminate_child().await;
+        tokio::time::sleep(Duration::from_millis(50)).await;
         let st = HeadroomStatus::Stopped {
             crashed: false,
             last_stderr: self.inner.lines(),
@@ -551,5 +587,369 @@ mod tests {
                 last_stderr: vec![]
             }
         );
+    }
+}
+
+#[cfg(all(test, unix))]
+mod lifecycle_tests {
+    use super::*;
+    use axum::extract::State;
+    use axum::http::StatusCode;
+    use axum::routing::{get, post};
+    use axum::Router;
+    use std::sync::atomic::{AtomicUsize, Ordering};
+
+    struct MockState {
+        hits: AtomicUsize,
+        always_degraded: bool,
+        compress_status: u16,
+    }
+
+    async fn mock(always_degraded: bool, compress_status: u16) -> u16 {
+        let st = Arc::new(MockState {
+            hits: AtomicUsize::new(0),
+            always_degraded,
+            compress_status,
+        });
+        let app = Router::new()
+            .route(
+                "/health",
+                get(|State(s): State<Arc<MockState>>| async move {
+                    let n = s.hits.fetch_add(1, Ordering::SeqCst);
+                    if s.always_degraded || n == 0 {
+                        r#"{"status":"degraded"}"#
+                    } else {
+                        r#"{"status":"healthy"}"#
+                    }
+                }),
+            )
+            .route(
+                "/v1/compress",
+                post(|State(s): State<Arc<MockState>>| async move {
+                    (
+                        StatusCode::from_u16(s.compress_status).unwrap(),
+                        r#"{"messages":[]}"#,
+                    )
+                }),
+            )
+            .with_state(st);
+        let l = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let port = l.local_addr().unwrap().port();
+        tokio::spawn(async move {
+            axum::serve(l, app).await.unwrap();
+        });
+        port
+    }
+
+    fn script(dir: &Path, body: &str) -> HeadroomBinary {
+        use std::os::unix::fs::PermissionsExt;
+        let path = dir.join("fake-headroom");
+        let full = format!(
+            "#!/bin/sh\necho \"$@\" > \"{d}/args\"\ntouch \"{d}/marker\"\n{body}\n",
+            d = dir.display()
+        );
+        std::fs::write(&path, full).unwrap();
+        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o755)).unwrap();
+        HeadroomBinary {
+            path,
+            version: "0.0.0".into(),
+        }
+    }
+
+    const LONG_RUN: &str = "trap 'kill $! 2>/dev/null; exit 0' TERM\nsleep 60 &\nwait";
+
+    fn alive(pid: u32) -> bool {
+        unsafe { libc::kill(pid as libc::pid_t, 0) == 0 }
+    }
+
+    async fn wait_status(
+        p: &HeadroomProcess,
+        f: impl Fn(&HeadroomStatus) -> bool,
+    ) -> HeadroomStatus {
+        for _ in 0..100 {
+            let s = p.status();
+            if f(&s) {
+                return s;
+            }
+            tokio::time::sleep(Duration::from_millis(100)).await;
+        }
+        panic!("timed out; status = {:?}", p.status());
+    }
+
+    async fn wait_lines(p: &HeadroomProcess, n: usize) {
+        for _ in 0..100 {
+            if p.inner.stderr.lock().unwrap().len() >= n {
+                return;
+            }
+            tokio::time::sleep(Duration::from_millis(50)).await;
+        }
+        panic!("stderr never reached {n} lines");
+    }
+
+    #[tokio::test]
+    async fn spawns_with_args_runs_and_sigterm_stops() {
+        let dir = tempfile::tempdir().unwrap();
+        let bin = script(dir.path(), LONG_RUN);
+        let port = mock(false, 200).await;
+        let p = HeadroomProcess::new();
+        let seen = Arc::new(Mutex::new(Vec::new()));
+        let s2 = seen.clone();
+        let st = p
+            .start(&bin, port, move |s| s2.lock().unwrap().push(s))
+            .await;
+        let pid = match st {
+            HeadroomStatus::Running {
+                pid: Some(pid),
+                port: pp,
+                external: false,
+            } => {
+                assert_eq!(pp, port);
+                pid
+            }
+            other => panic!("{other:?}"),
+        };
+        assert_eq!(
+            std::fs::read_to_string(dir.path().join("args"))
+                .unwrap()
+                .trim(),
+            format!("proxy --host 127.0.0.1 --port {port}")
+        );
+        assert!(alive(pid));
+        let st = p.stop().await;
+        assert!(
+            matches!(st, HeadroomStatus::Stopped { crashed: false, .. }),
+            "{st:?}"
+        );
+        assert!(!alive(pid));
+        let seen = seen.lock().unwrap();
+        assert_eq!(seen.first(), Some(&HeadroomStatus::Starting));
+        assert!(seen
+            .iter()
+            .any(|s| matches!(s, HeadroomStatus::Running { .. })));
+        assert!(matches!(
+            seen.last(),
+            Some(HeadroomStatus::Stopped { crashed: false, .. })
+        ));
+    }
+
+    #[tokio::test]
+    async fn crash_after_running_is_reported() {
+        let dir = tempfile::tempdir().unwrap();
+        let bin = script(dir.path(), &format!("echo boom >&2\n{LONG_RUN}"));
+        let port = mock(false, 200).await;
+        let p = HeadroomProcess::new();
+        let st = p.start(&bin, port, |_| {}).await;
+        let HeadroomStatus::Running { pid: Some(pid), .. } = st else {
+            panic!("{st:?}")
+        };
+        wait_lines(&p, 1).await;
+        unsafe {
+            libc::kill(pid as libc::pid_t, libc::SIGKILL);
+        }
+        let st = wait_status(&p, |s| matches!(s, HeadroomStatus::Stopped { .. })).await;
+        match st {
+            HeadroomStatus::Stopped {
+                crashed,
+                last_stderr,
+            } => {
+                assert!(crashed);
+                assert!(last_stderr.iter().any(|l| l == "boom"), "{last_stderr:?}");
+            }
+            _ => unreachable!(),
+        }
+        assert_eq!(p.running_port(), None);
+    }
+
+    #[tokio::test]
+    async fn warmup_http_500_errors_and_kills_child() {
+        let dir = tempfile::tempdir().unwrap();
+        let bin = script(dir.path(), LONG_RUN);
+        let port = mock(false, 500).await;
+        let p = HeadroomProcess::new();
+        let st = p.start(&bin, port, |_| {}).await;
+        assert!(matches!(st, HeadroomStatus::Error { .. }), "{st:?}");
+        let pid = std::fs::read_to_string(dir.path().join("args"))
+            .map(|_| ())
+            .ok();
+        assert!(pid.is_some());
+        assert_eq!(*p.inner.pid.lock().unwrap(), None);
+        // The fake script is the only process with this path; make sure it is gone.
+        let out = std::process::Command::new("pgrep")
+            .args([
+                "-f",
+                &dir.path().join("fake-headroom").display().to_string(),
+            ])
+            .output()
+            .unwrap();
+        assert!(out.stdout.is_empty(), "child still alive");
+    }
+
+    #[tokio::test]
+    async fn exit_during_startup_errors_with_stderr() {
+        let dir = tempfile::tempdir().unwrap();
+        let bin = script(dir.path(), "echo oops >&2\nexit 3");
+        let port = mock(true, 200).await;
+        let p = HeadroomProcess::new();
+        let st = p.start(&bin, port, |_| {}).await;
+        match st {
+            HeadroomStatus::Error { last_stderr, .. } => {
+                assert!(last_stderr.iter().any(|l| l == "oops"), "{last_stderr:?}")
+            }
+            other => panic!("{other:?}"),
+        }
+    }
+
+    #[tokio::test]
+    async fn stderr_ring_keeps_last_50() {
+        let dir = tempfile::tempdir().unwrap();
+        let bin = script(
+            dir.path(),
+            &format!("i=1\nwhile [ $i -le 100 ]; do echo l$i >&2; i=$((i+1)); done\n{LONG_RUN}"),
+        );
+        let port = mock(false, 200).await;
+        let p = HeadroomProcess::new();
+        p.start(&bin, port, |_| {}).await;
+        wait_lines(&p, 50).await;
+        tokio::time::sleep(Duration::from_millis(300)).await;
+        match p.stop().await {
+            HeadroomStatus::Stopped { last_stderr, .. } => {
+                assert_eq!(last_stderr.len(), 50);
+                assert_eq!(last_stderr.first().unwrap(), "l51");
+                assert_eq!(last_stderr.last().unwrap(), "l100");
+            }
+            other => panic!("{other:?}"),
+        }
+    }
+
+    #[tokio::test]
+    async fn stop_during_external_probe_never_spawns() {
+        let dir = tempfile::tempdir().unwrap();
+        let bin = script(dir.path(), LONG_RUN);
+        let l = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = l.local_addr().unwrap().port();
+        drop(l);
+        let p = Arc::new(HeadroomProcess::new());
+        *p.inner.probe_delay.lock().unwrap() = Duration::from_millis(600);
+        let p2 = p.clone();
+        let task = tokio::spawn(async move { p2.start(&bin, port, |_| {}).await });
+        tokio::time::sleep(Duration::from_millis(200)).await;
+        assert_eq!(p.status(), HeadroomStatus::Starting);
+        let st = p.stop().await;
+        assert!(
+            matches!(st, HeadroomStatus::Stopped { crashed: false, .. }),
+            "{st:?}"
+        );
+        let started = task.await.unwrap();
+        assert!(
+            matches!(started, HeadroomStatus::Stopped { .. }),
+            "{started:?}"
+        );
+        tokio::time::sleep(Duration::from_millis(300)).await;
+        assert!(
+            !dir.path().join("marker").exists(),
+            "child was spawned after stop"
+        );
+        assert!(matches!(p.status(), HeadroomStatus::Stopped { .. }));
+    }
+}
+
+/// Tests against the user's real installed headroom. Run explicitly:
+/// `cargo test headroom_real -- --ignored --test-threads=1`
+#[cfg(all(test, unix))]
+mod real_tests {
+    use super::*;
+    use crate::headroom::client::{CompressConfig, CompressRequest};
+
+    fn free_port() -> u16 {
+        let l = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        l.local_addr().unwrap().port()
+    }
+
+    async fn real_bin() -> Option<HeadroomBinary> {
+        let b = detect(&HeadroomConfig::default()).await;
+        if b.is_none() {
+            eprintln!("SKIP: headroom not installed");
+        }
+        b
+    }
+
+    async fn wait_gone(port: u16) -> bool {
+        for _ in 0..20 {
+            if !HeadroomClient::new(port).healthy().await {
+                return true;
+            }
+            tokio::time::sleep(Duration::from_millis(250)).await;
+        }
+        false
+    }
+
+    #[tokio::test]
+    #[ignore]
+    async fn headroom_real_start_compress_stop() {
+        let Some(bin) = real_bin().await else { return };
+        let port = free_port();
+        assert_ne!(port, 8787);
+        let p = HeadroomProcess::new();
+        let st = p.start(&bin, port, |_| {}).await;
+        assert!(
+            matches!(
+                st,
+                HeadroomStatus::Running {
+                    external: false,
+                    pid: Some(_),
+                    ..
+                }
+            ),
+            "{st:?}"
+        );
+        let req = CompressRequest {
+            model: "claude-sonnet-4-5".into(),
+            messages: vec![serde_json::json!({"role":"user","content":"hello there"})],
+            config: CompressConfig::default(),
+        };
+        let r = HeadroomClient::new(port)
+            .compress(&req, Duration::from_secs(60))
+            .await
+            .expect("compress 200");
+        assert!(!r.messages.is_empty());
+        let st = p.stop().await;
+        assert!(
+            matches!(st, HeadroomStatus::Stopped { crashed: false, .. }),
+            "{st:?}"
+        );
+        assert!(
+            wait_gone(port).await,
+            "port {port} still answers after stop"
+        );
+    }
+
+    #[tokio::test]
+    #[ignore]
+    async fn headroom_real_crash_detected() {
+        let Some(bin) = real_bin().await else { return };
+        let port = free_port();
+        let p = HeadroomProcess::new();
+        let st = p.start(&bin, port, |_| {}).await;
+        let HeadroomStatus::Running { pid: Some(pid), .. } = st else {
+            panic!("{st:?}")
+        };
+        unsafe {
+            libc::kill(pid as libc::pid_t, libc::SIGKILL);
+        }
+        let mut crashed = false;
+        for _ in 0..50 {
+            if matches!(p.status(), HeadroomStatus::Stopped { crashed: true, .. }) {
+                crashed = true;
+                break;
+            }
+            tokio::time::sleep(Duration::from_millis(100)).await;
+        }
+        assert!(crashed, "{:?}", p.status());
+        // A SIGKILLed parent may leave workers behind; report whether the port is free.
+        eprintln!(
+            "port still answering after parent SIGKILL: {}",
+            !wait_gone(port).await
+        );
+        p.kill_now();
     }
 }
