@@ -1207,13 +1207,18 @@ pub fn run() {
             {
                 #[cfg(target_os = "linux")]
                 {
-                    // Use Tauri's path API to get correct path (includes app identifier)
-                    // tauri-plugin-deep-link writes to: ~/.local/share/io.github.m3hdi-i.ccswitch-enhanced/applications/cc-switch-handler.desktop
-                    // Only register if .desktop file doesn't exist to avoid overwriting user customizations
+                    // tauri-plugin-deep-link writes `<current_exe file name>-handler.desktop` into
+                    // the shared `$XDG_DATA_HOME/applications` (not scoped by app identifier).
+                    // The binary is `cc-switch-enhanced` (tauri.conf.json mainBinaryName), so this
+                    // never collides with upstream cc-switch's `cc-switch-handler.desktop`.
+                    // Only register if the .desktop file doesn't exist to avoid overwriting user customizations
                     let should_register = app
                         .path()
                         .data_dir()
-                        .map(|d| !d.join("applications/cc-switch-handler.desktop").exists())
+                        .map(|d| {
+                            !d.join("applications/cc-switch-enhanced-handler.desktop")
+                                .exists()
+                        })
                         .unwrap_or(true);
 
                     if should_register {
