@@ -1,0 +1,19 @@
+{
+  "version": "4.0.44-1",
+  "items": [
+    {
+      "type": "new",
+      "zh": "新增可选的 Headroom 压缩，支持 Claude Code、Codex 等",
+      "zh-TW": "新增選用的 Headroom 壓縮，支援 Claude Code、Codex 等",
+      "en": "Optional Headroom compression for Claude Code, Claude Desktop, Codex, Grok Build",
+      "ja": "Headroom 圧縮を追加（Claude Code・Codex など向け、任意）"
+    },
+    {
+      "type": "new",
+      "zh": "可与 CC Switch 并存，独立数据目录，可选一次性导入",
+      "zh-TW": "可與 CC Switch 並存，獨立資料夾，可選一次性匯入",
+      "en": "Runs beside CC Switch with its own data folder and optional one-time import",
+      "ja": "CC Switch と共存し、専用データフォルダと任意の一回限りインポートに対応"
+    }
+  ]
+}

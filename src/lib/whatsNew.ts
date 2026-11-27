@@ -88,11 +88,18 @@ export function resolveWhatsNewLanguage(language: string): WhatsNewLanguage {
     : "en";
 }
 
+/** 本 fork 的版本号带 `-N` 后缀（如 4.0.44-1），官网没有对应页面，链到 fork 的 GitHub Release */
+const FORK_REPO_URL = "https://github.com/m3hdi-i/cc-switch-enhanced";
+const FORK_VERSION_RE = /^\d+\.\d+\.\d+-\d+$/;
+
 /** 官网更新日志：不带版本是列表页。官网只有 zh / en / ja，繁中用简中页面 */
 export function changelogUrl(
   language: WhatsNewLanguage,
   version?: string,
 ): string {
+  if (version && FORK_VERSION_RE.test(version)) {
+    return `${FORK_REPO_URL}/releases/tag/v${version}`;
+  }
   const siteLanguage = language === "zh-TW" ? "zh" : language;
   const base = `https://ccswitch.io/${siteLanguage}/changelog`;
   return version ? `${base}/${version}` : base;
