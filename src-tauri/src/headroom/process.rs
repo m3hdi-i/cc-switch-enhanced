@@ -450,9 +450,7 @@ impl HeadroomProcess {
                 | HeadroomStatus::Starting => {
                     self.inner.stopping.store(true, Ordering::SeqCst);
                 }
-                HeadroomStatus::Running {
-                    external: true, ..
-                } => {
+                HeadroomStatus::Running { external: true, .. } => {
                     // Detach only: the instance is not ours, so nothing is killed.
                     drop(cur);
                     let st = HeadroomStatus::Stopped {
