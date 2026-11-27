@@ -80,7 +80,8 @@ export function DatabaseUpgrade({ payload }: DatabaseUpgradeProps) {
         }
       } catch {
         // 检查失败（如离线）：仍允许尝试升级，避免完全卡死
-        if (!cancelled) setPhase(UPDATER_ENABLED ? "upgradable" : "incompatible");
+        if (!cancelled)
+          setPhase(UPDATER_ENABLED ? "upgradable" : "incompatible");
       }
     })();
     return () => {

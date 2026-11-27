@@ -112,7 +112,9 @@ describe("SettingsPage integration", () => {
     const appInput = await screen.findByPlaceholderText(
       "settings.browsePlaceholderApp",
     );
-    expect((appInput as HTMLInputElement).value).toBe("/home/mock/.cc-switch-enhanced");
+    expect((appInput as HTMLInputElement).value).toBe(
+      "/home/mock/.cc-switch-enhanced",
+    );
   });
 
   it("imports configuration and triggers success callback", async () => {
@@ -173,7 +175,9 @@ describe("SettingsPage integration", () => {
     fireEvent.click(
       screen.getByRole("button", { name: "settings.resetDefault" }),
     );
-    await waitFor(() => expect(appInput.value).toBe("/home/mock/.cc-switch-enhanced"));
+    await waitFor(() =>
+      expect(appInput.value).toBe("/home/mock/.cc-switch-enhanced"),
+    );
   });
 
   it("allows browsing and resetting an app's config directory", async () => {

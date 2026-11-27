@@ -394,7 +394,9 @@ describe("useDirectorySettings", () => {
       await result.current.resetAppConfigDir();
     });
 
-    expect(result.current.resolvedDirs.appConfig).toBe("/home/mock/.cc-switch-enhanced");
+    expect(result.current.resolvedDirs.appConfig).toBe(
+      "/home/mock/.cc-switch-enhanced",
+    );
   });
 
   it("updates openclaw directory when browsing succeeds", async () => {
