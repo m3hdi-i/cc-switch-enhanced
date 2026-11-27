@@ -885,7 +885,7 @@ async fn startup_moves_legacy_takeover_state_over_to_the_modes() {
                 .is_none(),
             "the old version would replay a leftover backup row after a downgrade"
         );
-        let drained = home.dir.path().join(".cc-switch/backups/proxy-live-backup");
+        let drained = home.dir.path().join(".cc-switch-enhanced/backups/proxy-live-backup");
         assert_eq!(
             fs::read_dir(&drained).unwrap().count(),
             1,
@@ -1540,7 +1540,7 @@ async fn codex_official_switch_leaves_a_dormant_route_table() {
     let dormant = &doc["model_providers"]["custom"];
     assert_eq!(
         dormant["base_url"].as_str(),
-        Some("http://127.0.0.1:15721/v1"),
+        Some("http://127.0.0.1:15731/v1"),
         "the dormant table points at the configured local proxy: {text}"
     );
     assert_eq!(

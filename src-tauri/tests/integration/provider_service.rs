@@ -3054,7 +3054,7 @@ fn claude_editor_global_settings_reach_account_dirs() {
     );
 
     // 本机账号表里有一个账号，目录已经建好
-    let app_dir = home.join(".cc-switch");
+    let app_dir = home.join(".cc-switch-enhanced");
     let local_id = "0123456789abcdef0123456789abcdef";
     let config_dir = app_dir
         .join("claude-accounts")
@@ -3498,7 +3498,7 @@ fn claude_editor_never_leaves_the_row_and_live_apart() {
     let (row, base) = open_claude_editor(&state, "a");
     let mut edited = base.clone();
     edited["env"]["ANTHROPIC_AUTH_TOKEN"] = json!("sk-new");
-    let db = rusqlite::Connection::open(home.join(".cc-switch/cc-switch.db")).expect("open db");
+    let db = rusqlite::Connection::open(home.join(".cc-switch-enhanced/cc-switch.db")).expect("open db");
     db.execute_batch(
         "CREATE TRIGGER fail_edit BEFORE UPDATE OF settings_config ON providers \
          BEGIN SELECT RAISE(ABORT, 'injected save failure'); END;",
@@ -3705,7 +3705,7 @@ fn grok_follow_cli_card_drops_the_stash_when_cli_is_already_back() {
     let home = ensure_test_home();
 
     let (auth_path, auth) = write_grok_auth("native-user");
-    let stash_path = home.join(".cc-switch").join("grok-login-stash.json");
+    let stash_path = home.join(".cc-switch-enhanced").join("grok-login-stash.json");
     std::fs::create_dir_all(stash_path.parent().unwrap()).unwrap();
     std::fs::write(
         &stash_path,
@@ -3749,7 +3749,7 @@ fn grok_bound_card_leaves_auth_alone_when_cli_already_uses_the_account() {
 
     assert_eq!(std::fs::read(&auth_path).unwrap(), auth);
     assert!(!home
-        .join(".cc-switch")
+        .join(".cc-switch-enhanced")
         .join("grok-login-stash.json")
         .exists());
 }
@@ -3809,7 +3809,7 @@ fn grok_editor_unbinding_current_card_restores_cli_login() {
         .unwrap(),
     )
     .unwrap();
-    let stash_path = home.join(".cc-switch").join("grok-login-stash.json");
+    let stash_path = home.join(".cc-switch-enhanced").join("grok-login-stash.json");
     std::fs::create_dir_all(stash_path.parent().unwrap()).unwrap();
     std::fs::write(
         &stash_path,

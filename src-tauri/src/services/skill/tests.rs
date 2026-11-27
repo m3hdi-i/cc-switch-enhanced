@@ -2805,7 +2805,7 @@ impl Drop for StorageLocationGuard<'_> {
 }
 
 fn assert_settings_write_isolated(home: &TestHomeGuard) {
-    let config_dir = crate::config::get_home_dir().join(".cc-switch");
+    let config_dir = crate::config::get_home_dir().join(".cc-switch-enhanced");
     assert!(
         config_dir.starts_with(&home.home),
         "settings.json would be written outside the test home: {}",
@@ -3193,7 +3193,7 @@ fn migrate_storage_safely_leaves_an_existing_pi_ssot_alias() {
         .expect("migrate away from alias");
     let new_source = temp
         .path()
-        .join(".cc-switch")
+        .join(".cc-switch-enhanced")
         .join("skills")
         .join("test-skill");
     let pi_skill = temp
@@ -3314,7 +3314,7 @@ fn migrate_storage_retargets_an_equivalent_relative_pi_symlink() {
         .join("test-skill");
     fs::create_dir_all(pi_skill.parent().expect("Pi skills directory"))
         .expect("create Pi skills directory");
-    std::os::unix::fs::symlink(Path::new("../../.cc-switch/skills/test-skill"), &pi_skill)
+    std::os::unix::fs::symlink(Path::new("../../.cc-switch-enhanced/skills/test-skill"), &pi_skill)
         .expect("create relative Pi symlink");
 
     let result =
@@ -3692,7 +3692,7 @@ async fn update_skill_persists_relocated_source_before_metadata_rename() {
             ("weread-skills", "skills", "."),
         ] {
             let home = tempdir().expect("home");
-            let config_dir = home.path().join(".cc-switch");
+            let config_dir = home.path().join(".cc-switch-enhanced");
             fs::create_dir_all(&config_dir).expect("isolated config directory");
             // Keep Windows' legacy-HOME fallback out of this destructive test.
             fs::File::create(config_dir.join("cc-switch.db")).expect("isolated database sentinel");

@@ -860,7 +860,7 @@ impl AppSettings {
         // settings.json 保留用于旧版本迁移和无数据库场景
         Some(
             crate::config::get_home_dir()
-                .join(".cc-switch")
+                .join(".cc-switch-enhanced")
                 .join("settings.json"),
         )
     }

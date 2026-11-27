@@ -81,7 +81,7 @@ fn create_backup(conflicts: &[EnvConflict]) -> Result<BackupInfo, String> {
 /// Get backup directory path
 pub(crate) fn backup_dir() -> PathBuf {
     crate::config::get_home_dir()
-        .join(".cc-switch")
+        .join(".cc-switch-enhanced")
         .join("backups")
 }
 

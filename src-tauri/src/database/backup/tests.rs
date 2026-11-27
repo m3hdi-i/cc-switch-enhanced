@@ -10,7 +10,7 @@ use serial_test::serial;
 async fn wal_import_and_restore_keep_pragmas_and_invalidate_cached_reads() {
     use crate::app_config::AppType;
     let home = TestHomeGuard::new();
-    let db_path = home.temp_dir.path().join(".cc-switch/cc-switch.db");
+    let db_path = home.temp_dir.path().join(".cc-switch-enhanced/cc-switch.db");
     // Real databases may use a non-default page size. Backup into a WAL DB
     // must align the disposable source first, otherwise SQLite returns READONLY.
     Connection::open(&db_path)
@@ -123,7 +123,7 @@ impl TestHomeGuard {
         // Prevent the Windows legacy-HOME fallback without mutating HOME:
         // an existing default DB keeps get_app_config_dir() anchored under
         // CC_SWITCH_TEST_HOME and makes import exercise its safety backup.
-        let config_dir = temp_dir.path().join(".cc-switch");
+        let config_dir = temp_dir.path().join(".cc-switch-enhanced");
         std::fs::create_dir_all(&config_dir).expect("create isolated config directory");
         std::fs::File::create(config_dir.join("cc-switch.db"))
             .expect("create isolated database sentinel");

@@ -65,6 +65,7 @@ mod tray;
 #[cfg(target_os = "windows")]
 mod tray_compat;
 mod tray_panel;
+mod upstream_import;
 mod usage_events;
 mod usage_script;
 mod window_fit;
@@ -653,6 +654,34 @@ pub fn run() {
             // 也能向前端推送 `usage-log-recorded`。
             // 放在日志系统初始化之后，确保 init 的日志能正常输出。
             usage_events::init(app.handle().clone());
+
+            // First launch of the fork: offer to copy the official CC Switch data. This has to
+            // run before the `has_db` check below, because a successful import creates the DB.
+            let imported_from_upstream = {
+                let new_dir = crate::config::get_app_config_dir();
+                let old_dir =
+                    crate::config::get_home_dir().join(crate::upstream_import::UPSTREAM_DIR_NAME);
+                if crate::upstream_import::should_offer_import(&new_dir, &old_dir)
+                    && show_import_from_upstream_dialog(app.handle())
+                {
+                    match crate::upstream_import::import_from_upstream(&old_dir, &new_dir) {
+                        Ok(report) => {
+                            log::info!(
+                                "Imported CC Switch data: {} file(s) copied, {} port(s) rewritten",
+                                report.files_copied,
+                                report.ports_rewritten
+                            );
+                            true
+                        }
+                        Err(e) => {
+                            log::error!("Import from CC Switch failed, starting fresh: {e}");
+                            false
+                        }
+                    }
+                } else {
+                    false
+                }
+            };
 
             // 初始化数据库
             let app_config_dir = crate::config::get_app_config_dir();
@@ -1431,6 +1460,13 @@ pub fn run() {
                 // 定下各应用的直连 / 代理模式（处理旧版遗留的接管状态），再把代理模式的
                 // 应用接上。要排在通用配置片段的自动提取之后：它读的是直连的 live。
                 crate::mode::controller::startup(&state).await;
+                // The imported DB may carry route addresses written for the official app; once
+                // the proxy side is up, rewrite them. Runs only after a launch that imported.
+                if imported_from_upstream {
+                    if let Err(e) = crate::mode::controller::resync_routes(&state).await {
+                        log::warn!("Route resync after import failed: {e}");
+                    }
+                }
                 // #8268 测试版给 agy 装过包装脚本、改过 shell 启动文件，撤掉带标记的部分。
                 if let Err(e) =
                     crate::services::provider::agy_direct::migrate_legacy_launcher(&state.db)
@@ -2306,6 +2342,23 @@ fn show_migration_error_dialog(app: &tauri::AppHandle, error: &str) -> bool {
         .buttons(MessageDialogButtons::OkCancelCustom(
             retry_text.to_string(),
             exit_text.to_string(),
+        ))
+        .blocking_show()
+}
+
+/// Ask whether to copy the official CC Switch data into this fork's data dir.
+/// Returns true when the user chose to import.
+fn show_import_from_upstream_dialog(app: &tauri::AppHandle) -> bool {
+    app.dialog()
+        .message(
+            "Copy your providers and settings from the official CC Switch (~/.cc-switch)? \
+             The original stays untouched.",
+        )
+        .title("Import from CC Switch?")
+        .kind(MessageDialogKind::Info)
+        .buttons(MessageDialogButtons::OkCancelCustom(
+            "Import".to_string(),
+            "Start fresh".to_string(),
         ))
         .blocking_show()
 }

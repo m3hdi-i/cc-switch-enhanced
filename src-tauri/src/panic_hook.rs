@@ -24,7 +24,7 @@ pub fn init_app_config_dir(dir: PathBuf) {
 
 /// 获取默认应用配置目录（不会 panic）
 fn default_app_config_dir() -> PathBuf {
-    crate::config::get_home_dir().join(".cc-switch")
+    crate::config::get_home_dir().join(".cc-switch-enhanced")
 }
 
 /// 获取应用配置目录（优先使用初始化时写入的值；不会 panic）
@@ -247,7 +247,7 @@ mod tests {
     fn test_crash_log_path() {
         let path = get_crash_log_path();
         assert!(path.ends_with("crash.log"));
-        assert!(path.to_string_lossy().contains(".cc-switch"));
+        assert!(path.to_string_lossy().contains(".cc-switch-enhanced"));
     }
 
     #[test]

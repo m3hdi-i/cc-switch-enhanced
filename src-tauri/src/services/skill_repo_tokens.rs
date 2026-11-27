@@ -65,10 +65,10 @@ pub struct RepoTokenStore {
 }
 
 impl RepoTokenStore {
-    /// 本机的那一份：清单在 `~/.cc-switch/` 下（同 settings.json，不受数据目录覆盖影响）。
+    /// 本机的那一份：清单在 `~/.cc-switch-enhanced/` 下（同 settings.json，不受数据目录覆盖影响）。
     pub fn system() -> Self {
         let index_path = crate::config::get_home_dir()
-            .join(".cc-switch")
+            .join(".cc-switch-enhanced")
             .join(INDEX_FILE);
         Self::new(index_path, system_backend())
     }
