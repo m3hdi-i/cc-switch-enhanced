@@ -334,6 +334,10 @@ impl HeadroomRuntime {
                     log::info!("[Headroom] compression skipped: {:?}", resp.skip_reason);
                     return Err("skipped");
                 }
+                // A "compression" that did not shrink the request is not worth applying.
+                if resp.tokens_after >= resp.tokens_before {
+                    return Err("no_gain");
+                }
                 if resp.messages.len() != out.len() {
                     return Err("count");
                 }
@@ -369,6 +373,10 @@ impl HeadroomRuntime {
                 if resp.compression_skipped {
                     log::info!("[Headroom] compression skipped: {:?}", resp.skip_reason);
                     return Err("skipped");
+                }
+                // A "compression" that did not shrink the request is not worth applying.
+                if resp.tokens_after >= resp.tokens_before {
+                    return Err("no_gain");
                 }
                 let mut candidate = out.to_vec();
                 responses_view::apply(&mut candidate, &slots, &resp.messages)?;
@@ -816,6 +824,11 @@ mod tests {
                 let last = m.len() - 1;
                 m[last]["content"][0]["tool_use_id"] = json!("other");
                 ok_reply(m)
+            }),
+            ("no_gain", |req| {
+                Reply::Json(
+                    json!({"messages": fake_compress(req), "tokens_before":50,"tokens_after":50,"compression_skipped":false}),
+                )
             }),
             ("skipped", |req| {
                 Reply::Json(
