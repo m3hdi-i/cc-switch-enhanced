@@ -10,11 +10,21 @@ use crate::app_config::AppType;
 use serde::Serialize;
 use serde_json::Value;
 use std::collections::BTreeMap;
+use std::path::PathBuf;
 use std::sync::{Arc, Mutex, OnceLock};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 use wire::WireFormat;
 
 const DEFAULT_COMPRESS_TIMEOUT: Duration = Duration::from_secs(10);
+/// Minimum gap between attempts to open the ledger after a failure.
+const LEDGER_RETRY_INTERVAL: Duration = Duration::from_secs(60);
+
+/// Lazily opened ledger. A success is cached; a failure is retried later.
+#[derive(Default)]
+struct LedgerSlot {
+    ledger: Option<Arc<Ledger>>,
+    last_failed: Option<Instant>,
+}
 
 /// What `process_request` did to a body.
 #[derive(Debug, Clone, PartialEq)]
@@ -59,7 +69,11 @@ pub struct HeadroomStats {
 /// replay ledger and stats.
 pub struct HeadroomRuntime {
     process: HeadroomProcess,
-    ledger: OnceLock<Option<Arc<Ledger>>>,
+    /// Async mutex: the first request opens the ledger, concurrent ones await it.
+    ledger: tokio::sync::Mutex<LedgerSlot>,
+    /// Test hook: ledger file path instead of the app config dir.
+    ledger_path: Option<PathBuf>,
+    ledger_retry: Duration,
     compress_timeout: Duration,
     stats: Mutex<HeadroomStats>,
     /// Test hook: acts as a Running sidecar on this port.
@@ -70,7 +84,9 @@ pub fn global() -> &'static HeadroomRuntime {
     static G: OnceLock<HeadroomRuntime> = OnceLock::new();
     G.get_or_init(|| HeadroomRuntime {
         process: HeadroomProcess::new(),
-        ledger: OnceLock::new(),
+        ledger: tokio::sync::Mutex::new(LedgerSlot::default()),
+        ledger_path: None,
+        ledger_retry: LEDGER_RETRY_INTERVAL,
         compress_timeout: DEFAULT_COMPRESS_TIMEOUT,
         stats: Mutex::new(HeadroomStats::default()),
         port_override: None,
@@ -113,10 +129,28 @@ impl HeadroomRuntime {
     ) -> HeadroomRuntime {
         HeadroomRuntime {
             process: HeadroomProcess::new(),
-            ledger: OnceLock::from(Some(ledger)),
+            ledger: tokio::sync::Mutex::new(LedgerSlot {
+                ledger: Some(ledger),
+                last_failed: None,
+            }),
+            ledger_path: None,
+            ledger_retry: LEDGER_RETRY_INTERVAL,
             compress_timeout: timeout,
             stats: Mutex::new(HeadroomStats::default()),
             port_override: compress_port,
+        }
+    }
+
+    #[cfg(test)]
+    fn for_ledger_path(path: PathBuf, retry: Duration) -> HeadroomRuntime {
+        HeadroomRuntime {
+            process: HeadroomProcess::new(),
+            ledger: tokio::sync::Mutex::new(LedgerSlot::default()),
+            ledger_path: Some(path),
+            ledger_retry: retry,
+            compress_timeout: DEFAULT_COMPRESS_TIMEOUT,
+            stats: Mutex::new(HeadroomStats::default()),
+            port_override: None,
         }
     }
 
@@ -132,19 +166,41 @@ impl HeadroomRuntime {
         *self.stats.lock().unwrap() = HeadroomStats::default();
     }
 
-    fn ledger(&self) -> Option<Arc<Ledger>> {
-        self.ledger
-            .get_or_init(|| {
-                let path = crate::config::get_app_config_dir().join(LEDGER_FILE);
-                match Ledger::open(&path) {
-                    Ok(l) => Some(Arc::new(l)),
-                    Err(e) => {
-                        log::warn!("[Headroom] cannot open ledger {}: {e}", path.display());
-                        None
-                    }
-                }
-            })
+    /// The ledger, opening it off the async runtime on first use. After a failed
+    /// open, no ledger is returned until `ledger_retry` has passed.
+    async fn ledger(&self) -> Option<Arc<Ledger>> {
+        let mut slot = self.ledger.lock().await;
+        if let Some(l) = &slot.ledger {
+            return Some(l.clone());
+        }
+        if slot
+            .last_failed
+            .is_some_and(|t| t.elapsed() < self.ledger_retry)
+        {
+            return None;
+        }
+        let path = self
+            .ledger_path
             .clone()
+            .unwrap_or_else(|| crate::config::get_app_config_dir().join(LEDGER_FILE));
+        let p = path.clone();
+        let opened = tokio::task::spawn_blocking(move || Ledger::open(&p))
+            .await
+            .map_err(|e| e.to_string())
+            .and_then(|r| r.map_err(|e| e.to_string()));
+        match opened {
+            Ok(l) => {
+                let l = Arc::new(l);
+                slot.ledger = Some(l.clone());
+                slot.last_failed = None;
+                Some(l)
+            }
+            Err(e) => {
+                log::warn!("[Headroom] cannot open ledger {}: {e}", path.display());
+                slot.last_failed = Some(Instant::now());
+                None
+            }
+        }
     }
 
     fn running_port(&self) -> Option<u16> {
@@ -168,7 +224,7 @@ impl HeadroomRuntime {
             return (body, Outcome::NotApplicable);
         };
         let items = items.clone();
-        let Some(ledger) = self.ledger() else {
+        let Some(ledger) = self.ledger().await else {
             return (body, Outcome::NotApplicable);
         };
         let n = items.len();
@@ -969,5 +1025,23 @@ mod tests {
             text.contains(r#""input":{"a":0.1,"b":1e-7,"c":3.141592653589793}"#),
             "{text}"
         );
+    }
+
+    #[tokio::test]
+    async fn ledger_open_failure_is_retried_after_the_gate() {
+        let dir = tempfile::tempdir().unwrap();
+        let sub = dir.path().join("missing");
+        let r = HeadroomRuntime::for_ledger_path(sub.join(LEDGER_FILE), Duration::from_millis(300));
+        // Parent directory missing: open fails, request is not applicable.
+        let (_, o) = run(&r, turn1()).await;
+        assert_eq!(o, Outcome::NotApplicable);
+        std::fs::create_dir(&sub).unwrap();
+        // Inside the retry gate no new attempt is made.
+        assert!(r.ledger().await.is_none());
+        tokio::time::sleep(Duration::from_millis(350)).await;
+        assert!(r.ledger().await.is_some());
+        assert!(sub.join(LEDGER_FILE).exists());
+        // A success is cached.
+        assert!(r.ledger().await.is_some());
     }
 }
