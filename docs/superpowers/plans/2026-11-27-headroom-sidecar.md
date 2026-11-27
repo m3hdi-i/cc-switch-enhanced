@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Rebrand the fork as "CC Switch Enhanced". Add a user-started Headroom sidecar that compresses requests from 4 routed tools without ever busting the provider's prompt cache.
+**Goal:** Rebrand the fork as "CC Switch Enhanced". Add a user-started Headroom sidecar that compresses requests from 4 routed tools without ever busting the provider's prompt cache. Ship it through a tag-triggered Linux + Windows release pipeline.
 
 **Architecture:**
 - A new Rust module `src-tauri/src/headroom/` contains four parts:
@@ -699,7 +699,60 @@ Run: `pnpm typecheck && pnpm test:unit && pnpm format:check`. Expected: PASS. Up
 
 ---
 
-### Task 10: Whole-branch verification
+### Task 10: Release pipeline for the fork (Linux + Windows, no macOS)
+
+The goal: pushing a tag `v<version>` to `m3hdi-i/cc-switch-enhanced` builds `.deb`, `.rpm`, `.AppImage` (x86_64 + arm64), and Windows `.msi` and portable `.zip` (x86_64 + arm64), and publishes them as a GitHub Release. The user decided that no macOS build is needed. GitHub Actions can't run locally, so this task is verified by static checks. The user's first real run is a manual "Run workflow" dry run, which never publishes.
+
+**Files:**
+- Modify: `.github/workflows/release.yml`
+- Delete: `.github/workflows/sync-r2.yml` (it uploads to upstream's Cloudflare R2 storage with upstream's secrets)
+- Delete: `.github/workflows/schema-version.yml` (it auto-closes outside PRs that change upstream's `SCHEMA_VERSION`; not relevant to the fork)
+- Modify: `README.md` (new section "Building releases")
+
+**Interfaces:**
+- Consumes: the product name and repo from Global Constraints; `UPDATER_ENABLED` (Task 2).
+- Produces: the release asset names `CC-Switch-Enhanced-<tag>-Linux-<arch>.{AppImage,deb,rpm}`, `CC-Switch-Enhanced-<tag>-Windows[-arm64].msi` and `CC-Switch-Enhanced-<tag>-Windows[-arm64]-Portable.zip`. The portable folder is `CC-Switch-Enhanced-Portable`.
+
+- [ ] **Step 1: Remove macOS from `release.yml`**
+  - Delete the `macos-binary` and `macos-release` jobs and every step that exists only for them (the Apple keychain, codesign and notarization steps, `lipo`, the macOS `.tar.gz`/`.zip`/`.dmg` asset steps).
+  - `publish-release`: `needs: [release]`.
+  - "Generate latest.json": drop the `*.tar.gz` case, the `mac_url`/`mac_sig` variables, `macOS` from the `missing` check, and the `darwin-aarch64`/`darwin-x86_64` keys.
+  - Release body: drop the macOS download line.
+
+- [ ] **Step 2: Rename assets and drop upstream branding in `release.yml`**
+  - Every `CC-Switch-` asset or folder name becomes `CC-Switch-Enhanced-`. That covers the Windows msi and portable zip, the portable dir, the Linux AppImage/deb/rpm, and the release-body download list.
+  - The portable marker comment text becomes `CC Switch Enhanced`.
+  - The `latest.json` `case` patterns match on suffixes (`*-Windows.msi`, `*-Linux-x86_64.deb`, …), so they still work. Confirm this.
+  - Release body: replace the "Only Official Website … ccswitch.io" line with a line saying this is the CC Switch Enhanced fork, linking to `https://github.com/m3hdi-i/cc-switch-enhanced`, plus a credit line to upstream `https://github.com/farion1231/cc-switch`. Remove any other upstream-only links or sponsor text in the body. Keep the platform download list for Windows and Linux.
+  - Run `rg -n 'farion1231|ccswitch\.io|CC-Switch-[0-9$]|macos|darwin|APPLE_' .github/workflows`. Expected: no hits, except a deliberate upstream credit link.
+
+- [ ] **Step 3: Delete `sync-r2.yml` and `schema-version.yml`**
+
+- [ ] **Step 4: Static validation**
+  - If `actionlint` is on `PATH`, run `actionlint .github/workflows/*.yml`. Expected: no errors.
+  - Otherwise, parse every workflow with the `yaml` or `js-yaml` package already in `node_modules`, e.g. `node -e "require('yaml').parse(require('fs').readFileSync(f,'utf8'))"` for each file. Expected: no exceptions. Then check that every `needs:` entry names a job that still exists.
+  - Say in the report which method was used.
+
+- [ ] **Step 5: README "Building releases" section**
+
+  It covers:
+  1. Enable Actions on the fork, in the repo's Actions tab.
+  2. Create an updater signing key once, locally: `pnpm tauri signer generate -w ~/.tauri/cc-switch-enhanced.key`. Add repo secrets `TAURI_SIGNING_PRIVATE_KEY` (the file's contents) and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`. The build requires them because `.sig` files are produced for every bundle. Never commit the private key.
+  3. Optionally enable in-app updates: put the generated **public** key into `plugins.updater.pubkey` in `src-tauri/tauri.conf.json`, and set `UPDATER_ENABLED = true` in `src-tauri/src/app_update.rs` and `src/lib/updater.ts`.
+  4. Per release:
+     - bump `version` in `package.json`, `src-tauri/Cargo.toml` and `src-tauri/tauri.conf.json`;
+     - add `src/whats-new/<version>.json` (see `src/whats-new/README.md`; `"items": []` skips the popup);
+     - commit, then `git tag v<version> && git push origin v<version>`.
+  5. Dry run: Actions → Release → "Run workflow" on a branch. It builds everything and uploads the workflow artifacts, but never publishes a release.
+  6. The workflow uses the GitHub environment `release`. GitHub creates it on first use; it can be configured to require approval.
+
+- [ ] **Step 6: Commit**
+
+`git rm .github/workflows/sync-r2.yml .github/workflows/schema-version.yml && git commit -am "ci(release): Linux+Windows release for CC Switch Enhanced, drop macOS and upstream R2 sync"`
+
+---
+
+### Task 11: Whole-branch verification
 
 **Files:** none new (fixes only).
 
