@@ -1,0 +1,11 @@
+{
+  "model": "gpt-4o",
+  "messages": [
+    {
+      "role": "tool",
+      "tool_call_id": "c",
+      "content": "[{\"ts\": \"2026-11-27T10:00:00Z\", \"level\": \"INFO\", \"msg\": \"request handled path=/api/items/0 status=200 latency_ms=10\", \"id\": 0}]"
+    }
+  ],
+  "config": {}
+}

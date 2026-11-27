@@ -8,18 +8,20 @@ Version: `headroom, version 0.45.0` (installed via uv). Probe: `python3 -I scrip
 ## Response shape
 `{"messages":[...],"tokens_before","tokens_after","tokens_saved","compression_ratio","transforms_applied":[...],"transforms_summary":{...},"ccr_hashes":[]}`. Default mode is marker-free (`ccr_hashes` empty).
 
-## Case results
+## Case results (re-run after tidy; tokens differ from the first run because the tokenizer/kompress had finished warming)
 | case | compressed | tokens before -> after | frozen prefix identical |
 |---|---|---|---|
-| anthropic_tail_tool_result (frozen=3) | yes (`router:tool_result:smart_crusher`) | 14952 -> 10509 | yes |
-| anthropic_tail_cache_control (frozen=3) | NO (`router:noop`), unchanged | 14952 -> 14952 | yes |
-| anthropic_frozen_prefix (frozen=4, msgs 0-3 big) | yes, tail only | 59689 -> 55246 | yes (msgs 0-3 byte-identical) |
-| chat_tool_role_a (tool only) | yes | 16314 -> 9166 | n/a (frozen 0) |
-| chat_tool_role_b (assistant stub + tool, frozen=1) | yes | 16328 -> 9180 | yes |
-| chat_tool_role_c (user text = BIG) | yes | 16314 -> 9166 | n/a |
-| chat_user_text_small ("hello") | no, unchanged | 9 -> 9 | n/a |
-| responses_slot_compress (variant a, from responses_body_sample output) | yes | 16314 -> 9166 | n/a |
-| determinism (case 1 twice) | outputs byte-identical: yes | | |
+| anthropic_tail_tool_result (frozen=3) | yes (`router:tool_result:smart_crusher`) | 20037 -> 13652 | yes |
+| anthropic_tail_cache_control (frozen=3) | NO (`router:noop`), unchanged | 20037 -> 20037 | yes |
+| anthropic_frozen_prefix (7 msgs, frozen=4) | yes, msgs 4 and 6 only | 60064 -> 47294 | yes (msgs 0-3 byte-identical, incl. big tool_result at idx 2) |
+| anthropic_frozen_prefix_control (same body, frozen=0) | yes, msgs 2, 4 and 6 | 60064 -> 40909 | n/a: msg 2 IS compressed, proving frozen_message_count is what protects it |
+| chat_tool_role_{a,b,c}: a tool only / b stub+tool frozen=1 / c user text | all yes | a 20011 -> 13626; b 20023 -> 13638; c 20008 -> 13623 | b: yes |
+| chat_user_text_small ("hello") | no, unchanged | 8 -> 8 | n/a |
+| responses_slot_compress (variant a, output of responses_body_sample) | yes | 20011 -> 13626 | n/a |
+| responses_body_via_compress (raw Responses body) | HTTP 200, roles system/user/assistant/tool | see fixture | n/a |
+| determinism | byte-identical: yes. Run 1 = `anthropic_tail_tool_result.response.json`, run 2 = `determinism.response2.json` | | |
+
+anthropic_frozen_prefix layout: 0 user text, 1 assistant tool_use1, 2 user tool_result1 (BIG), 3 assistant tool_use2, 4 user tool_result2 (BIG), 5 assistant tool_use3, 6 user tool_result3 (BIG). frozen_message_count stays 4 (messages 0-3). A big tool_result cannot sit at index 3 (assistant role), so the frozen big one is index 2.
 
 Core assumption holds: with `frozen_message_count = N` the first N messages come back byte-identical, including when they contain large tool results.
 
@@ -32,10 +34,10 @@ A `tool_result` block carrying `cache_control: {"type":"ephemeral"}` is NOT comp
 Response messages keep the same `role`/`tool_call_id` keys; read back `messages[i].content`.
 
 ## MIN_COMPRESSIBLE_HINT
-Roughly 1000 characters (~300 tokens) of structured JSON for a worthwhile gain: 20 log objects (2560 chars) 808 -> 466 tokens; 5 objects (635 chars) 206 -> 194 (6%). Even 127 chars of JSON was rewritten (48 -> 46) but the gain is negligible. Prose is compressed poorly (9000 chars 2258 -> 1953). "hello" is returned unchanged. Use a hint of ~1000 chars; below that, skip the call.
+Roughly 1000 characters (~300 tokens) of structured JSON for a worthwhile gain: 20 log objects (2560 chars) 1009 -> 704 tokens; 5 objects (635 chars) 259 -> 220 (15%). 127 chars of JSON was rewritten (59 -> 52) but the gain is negligible. Prose compresses poorly (9000 chars 2009 -> 1703). Reproduced by the `size_*` cases in the probe. "hello" is returned unchanged. Use a hint of ~1000 chars; below that, skip the call.
 
 ## Surprises
 1. Compressed `content` is a JSON-quoted string literal: it begins with a literal `"` and ends with `"`, and newlines are the two-character sequence backslash-n (TOON-style table `"[400]{id:int,...}\n0,INFO,...`). It is not the original JSON text; the consumer should insert it as-is.
-2. Sending a raw Responses body (`input`, `instructions`) to `/v1/compress` works (HTTP 200) but the response returns only a chat-shaped `messages` VIEW (`responses_body_via_compress.*.json`): system (instructions), user text, the function_call as `assistant` with `content` = arguments and `tool_call_id`, and `tool` for the output. `input` is not returned; the reasoning item (encrypted_content) is dropped from the view. Hence the pseudo-message approach (variant a per slot) and re-injection by the caller. Transforms listed `router:protected:system_message`, `smart_crusher`.
+2. Sending a raw Responses body (`input`, `instructions`) to `/v1/compress` works (HTTP 200) but the response returns only a chat-shaped `messages` VIEW (`responses_body_via_compress.*.json`, now a probe case): system (instructions), user text, the function_call as `assistant` with `content` = arguments and `tool_call_id`, and `tool` for the output. `input` is not returned; the reasoning item (encrypted_content) is dropped from the view. Hence the pseudo-message approach (variant a per slot) and re-injection by the caller. Transforms listed `router:protected:system_message`, `smart_crusher`.
 3. Case 3: only the unfrozen tail block is compressed; frozen blocks still count in tokens_before/after.
 4. Health reports `healthy` while kompress is still warming.
