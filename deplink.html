@@ -371,7 +371,7 @@
 
         <main class="main">
             <header class="masthead" id="top">
-                <div class="eyebrow">ccswitch://v1/import</div>
+                <div class="eyebrow">ccswitch-enhanced://v1/import</div>
                 <h1>深链接生成器</h1>
                 <p>生成 CC Switch 的导入链接：用户点一下，就能把供应商、MCP、提示词或 Skill 仓库导入 CC Switch。也可以把收到的链接贴进解析器，看看里面写了什么。</p>
                 <div class="notice neutral">
@@ -757,11 +757,11 @@
             <!-- 解析器 -->
             <section id="parser">
                 <h2>解析器</h2>
-                <p class="lede">贴一条 <code>ccswitch://</code> 链接，查看它会导入什么。会被 CC Switch 拒绝或忽略的参数会标出来。</p>
+                <p class="lede">贴一条 <code>ccswitch-enhanced://</code> 链接，查看它会导入什么。会被 CC Switch 拒绝或忽略的参数会标出来。</p>
                 <div class="card" data-generate="parseDeepLink">
                     <div class="field">
                         <label for="parseUrl">深链接</label>
-                        <textarea class="input mono" id="parseUrl" rows="3" placeholder="ccswitch://v1/import?resource=provider&amp;app=claude&amp;…"></textarea>
+                        <textarea class="input mono" id="parseUrl" rows="3" placeholder="ccswitch-enhanced://v1/import?resource=provider&amp;app=claude&amp;…"></textarea>
                     </div>
                     <div class="actions" style="margin-top: 12px;">
                         <button type="button" class="btn solid" onclick="parseDeepLink()">解析</button>
@@ -833,8 +833,8 @@
 }</pre>
                         </figure>
                         <div class="actions">
-                            <a class="btn solid compact" href="ccswitch://v1/import?resource=provider&amp;app=claude&amp;name=Example%20AI&amp;configFormat=json&amp;config=eyJlbnYiOnsiQU5USFJPUElDX0FVVEhfVE9LRU4iOiJzay10ZXN0LWtleTEyMyIsIkFOVEhST1BJQ19CQVNFX1VSTCI6Imh0dHBzOi8vYXBpLmV4YW1wbGUuY29tIiwiQU5USFJPUElDX01PREVMIjoiZXhhbXBsZS1jaGF0IiwiQU5USFJPUElDX0RFRkFVTFRfSEFJS1VfTU9ERUwiOiJleGFtcGxlLWZhc3QiLCJBTlRIUk9QSUNfREVGQVVMVF9TT05ORVRfTU9ERUwiOiJleGFtcGxlLWNoYXQiLCJBTlRIUk9QSUNfREVGQVVMVF9PUFVTX01PREVMIjoiZXhhbXBsZS1wcm8ifX0%3D"><svg class="i sm"><use href="#i-import" /></svg>在 CC Switch 中打开</a>
-                            <button type="button" class="btn neutral compact" data-link="ccswitch://v1/import?resource=provider&amp;app=claude&amp;name=Example%20AI&amp;configFormat=json&amp;config=eyJlbnYiOnsiQU5USFJPUElDX0FVVEhfVE9LRU4iOiJzay10ZXN0LWtleTEyMyIsIkFOVEhST1BJQ19CQVNFX1VSTCI6Imh0dHBzOi8vYXBpLmV4YW1wbGUuY29tIiwiQU5USFJPUElDX01PREVMIjoiZXhhbXBsZS1jaGF0IiwiQU5USFJPUElDX0RFRkFVTFRfSEFJS1VfTU9ERUwiOiJleGFtcGxlLWZhc3QiLCJBTlRIUk9QSUNfREVGQVVMVF9TT05ORVRfTU9ERUwiOiJleGFtcGxlLWNoYXQiLCJBTlRIUk9QSUNfREVGQVVMVF9PUFVTX01PREVMIjoiZXhhbXBsZS1wcm8ifX0%3D" onclick="copyDeepLink(this.dataset.link, this)"><svg class="i sm"><use href="#i-copy" /></svg><span>复制链接</span></button>
+                            <a class="btn solid compact" href="ccswitch-enhanced://v1/import?resource=provider&amp;app=claude&amp;name=Example%20AI&amp;configFormat=json&amp;config=eyJlbnYiOnsiQU5USFJPUElDX0FVVEhfVE9LRU4iOiJzay10ZXN0LWtleTEyMyIsIkFOVEhST1BJQ19CQVNFX1VSTCI6Imh0dHBzOi8vYXBpLmV4YW1wbGUuY29tIiwiQU5USFJPUElDX01PREVMIjoiZXhhbXBsZS1jaGF0IiwiQU5USFJPUElDX0RFRkFVTFRfSEFJS1VfTU9ERUwiOiJleGFtcGxlLWZhc3QiLCJBTlRIUk9QSUNfREVGQVVMVF9TT05ORVRfTU9ERUwiOiJleGFtcGxlLWNoYXQiLCJBTlRIUk9QSUNfREVGQVVMVF9PUFVTX01PREVMIjoiZXhhbXBsZS1wcm8ifX0%3D"><svg class="i sm"><use href="#i-import" /></svg>在 CC Switch 中打开</a>
+                            <button type="button" class="btn neutral compact" data-link="ccswitch-enhanced://v1/import?resource=provider&amp;app=claude&amp;name=Example%20AI&amp;configFormat=json&amp;config=eyJlbnYiOnsiQU5USFJPUElDX0FVVEhfVE9LRU4iOiJzay10ZXN0LWtleTEyMyIsIkFOVEhST1BJQ19CQVNFX1VSTCI6Imh0dHBzOi8vYXBpLmV4YW1wbGUuY29tIiwiQU5USFJPUElDX01PREVMIjoiZXhhbXBsZS1jaGF0IiwiQU5USFJPUElDX0RFRkFVTFRfSEFJS1VfTU9ERUwiOiJleGFtcGxlLWZhc3QiLCJBTlRIUk9QSUNfREVGQVVMVF9TT05ORVRfTU9ERUwiOiJleGFtcGxlLWNoYXQiLCJBTlRIUk9QSUNfREVGQVVMVF9PUFVTX01PREVMIjoiZXhhbXBsZS1wcm8ifX0%3D" onclick="copyDeepLink(this.dataset.link, this)"><svg class="i sm"><use href="#i-copy" /></svg><span>复制链接</span></button>
                         </div>
                     </article>
 
@@ -856,8 +856,8 @@
                             <div class="foot">URL 参数：<code>apiKey=sk-test-key123</code></div>
                         </figure>
                         <div class="actions">
-                            <a class="btn solid compact" href="ccswitch://v1/import?resource=provider&amp;app=claude&amp;name=Example%20AI&amp;apiKey=sk-test-key123&amp;configFormat=json&amp;config=eyJlbnYiOnsiQU5USFJPUElDX0JBU0VfVVJMIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20iLCJBUElfVElNRU9VVF9NUyI6IjYwMDAwMCJ9fQ%3D%3D"><svg class="i sm"><use href="#i-import" /></svg>在 CC Switch 中打开</a>
-                            <button type="button" class="btn neutral compact" data-link="ccswitch://v1/import?resource=provider&amp;app=claude&amp;name=Example%20AI&amp;apiKey=sk-test-key123&amp;configFormat=json&amp;config=eyJlbnYiOnsiQU5USFJPUElDX0JBU0VfVVJMIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20iLCJBUElfVElNRU9VVF9NUyI6IjYwMDAwMCJ9fQ%3D%3D" onclick="copyDeepLink(this.dataset.link, this)"><svg class="i sm"><use href="#i-copy" /></svg><span>复制链接</span></button>
+                            <a class="btn solid compact" href="ccswitch-enhanced://v1/import?resource=provider&amp;app=claude&amp;name=Example%20AI&amp;apiKey=sk-test-key123&amp;configFormat=json&amp;config=eyJlbnYiOnsiQU5USFJPUElDX0JBU0VfVVJMIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20iLCJBUElfVElNRU9VVF9NUyI6IjYwMDAwMCJ9fQ%3D%3D"><svg class="i sm"><use href="#i-import" /></svg>在 CC Switch 中打开</a>
+                            <button type="button" class="btn neutral compact" data-link="ccswitch-enhanced://v1/import?resource=provider&amp;app=claude&amp;name=Example%20AI&amp;apiKey=sk-test-key123&amp;configFormat=json&amp;config=eyJlbnYiOnsiQU5USFJPUElDX0JBU0VfVVJMIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20iLCJBUElfVElNRU9VVF9NUyI6IjYwMDAwMCJ9fQ%3D%3D" onclick="copyDeepLink(this.dataset.link, this)"><svg class="i sm"><use href="#i-copy" /></svg><span>复制链接</span></button>
                         </div>
                     </article>
 
@@ -883,8 +883,8 @@ base_url = "https://api.example.com/v1"
 wire_api = "responses"</pre>
                         </figure>
                         <div class="actions">
-                            <a class="btn solid compact" href="ccswitch://v1/import?resource=provider&amp;app=codex&amp;name=Example%20AI&amp;configFormat=json&amp;config=eyJhdXRoIjp7Ik9QRU5BSV9BUElfS0VZIjoic2stdGVzdC1rZXkxMjMifSwiY29uZmlnIjoibW9kZWxfcHJvdmlkZXIgPSBcImV4YW1wbGVcIlxubW9kZWwgPSBcImV4YW1wbGUtY29kZXJcIlxuXG5bbW9kZWxfcHJvdmlkZXJzLmV4YW1wbGVdXG5uYW1lID0gXCJFeGFtcGxlIEFJXCJcbmJhc2VfdXJsID0gXCJodHRwczovL2FwaS5leGFtcGxlLmNvbS92MVwiXG53aXJlX2FwaSA9IFwicmVzcG9uc2VzXCIifQ%3D%3D"><svg class="i sm"><use href="#i-import" /></svg>在 CC Switch 中打开</a>
-                            <button type="button" class="btn neutral compact" data-link="ccswitch://v1/import?resource=provider&amp;app=codex&amp;name=Example%20AI&amp;configFormat=json&amp;config=eyJhdXRoIjp7Ik9QRU5BSV9BUElfS0VZIjoic2stdGVzdC1rZXkxMjMifSwiY29uZmlnIjoibW9kZWxfcHJvdmlkZXIgPSBcImV4YW1wbGVcIlxubW9kZWwgPSBcImV4YW1wbGUtY29kZXJcIlxuXG5bbW9kZWxfcHJvdmlkZXJzLmV4YW1wbGVdXG5uYW1lID0gXCJFeGFtcGxlIEFJXCJcbmJhc2VfdXJsID0gXCJodHRwczovL2FwaS5leGFtcGxlLmNvbS92MVwiXG53aXJlX2FwaSA9IFwicmVzcG9uc2VzXCIifQ%3D%3D" onclick="copyDeepLink(this.dataset.link, this)"><svg class="i sm"><use href="#i-copy" /></svg><span>复制链接</span></button>
+                            <a class="btn solid compact" href="ccswitch-enhanced://v1/import?resource=provider&amp;app=codex&amp;name=Example%20AI&amp;configFormat=json&amp;config=eyJhdXRoIjp7Ik9QRU5BSV9BUElfS0VZIjoic2stdGVzdC1rZXkxMjMifSwiY29uZmlnIjoibW9kZWxfcHJvdmlkZXIgPSBcImV4YW1wbGVcIlxubW9kZWwgPSBcImV4YW1wbGUtY29kZXJcIlxuXG5bbW9kZWxfcHJvdmlkZXJzLmV4YW1wbGVdXG5uYW1lID0gXCJFeGFtcGxlIEFJXCJcbmJhc2VfdXJsID0gXCJodHRwczovL2FwaS5leGFtcGxlLmNvbS92MVwiXG53aXJlX2FwaSA9IFwicmVzcG9uc2VzXCIifQ%3D%3D"><svg class="i sm"><use href="#i-import" /></svg>在 CC Switch 中打开</a>
+                            <button type="button" class="btn neutral compact" data-link="ccswitch-enhanced://v1/import?resource=provider&amp;app=codex&amp;name=Example%20AI&amp;configFormat=json&amp;config=eyJhdXRoIjp7Ik9QRU5BSV9BUElfS0VZIjoic2stdGVzdC1rZXkxMjMifSwiY29uZmlnIjoibW9kZWxfcHJvdmlkZXIgPSBcImV4YW1wbGVcIlxubW9kZWwgPSBcImV4YW1wbGUtY29kZXJcIlxuXG5bbW9kZWxfcHJvdmlkZXJzLmV4YW1wbGVdXG5uYW1lID0gXCJFeGFtcGxlIEFJXCJcbmJhc2VfdXJsID0gXCJodHRwczovL2FwaS5leGFtcGxlLmNvbS92MVwiXG53aXJlX2FwaSA9IFwicmVzcG9uc2VzXCIifQ%3D%3D" onclick="copyDeepLink(this.dataset.link, this)"><svg class="i sm"><use href="#i-copy" /></svg><span>复制链接</span></button>
                         </div>
                     </article>
 
@@ -903,8 +903,8 @@ wire_api = "responses"</pre>
 }</pre>
                         </figure>
                         <div class="actions">
-                            <a class="btn solid compact" href="ccswitch://v1/import?resource=provider&amp;app=gemini&amp;name=Example%20Gemini&amp;configFormat=json&amp;config=eyJHRU1JTklfQVBJX0tFWSI6IkFJemFTeS10ZXN0LWtleTEyMyIsIkdPT0dMRV9HRU1JTklfQkFTRV9VUkwiOiJodHRwczovL2FwaS5leGFtcGxlLmNvbSJ9"><svg class="i sm"><use href="#i-import" /></svg>在 CC Switch 中打开</a>
-                            <button type="button" class="btn neutral compact" data-link="ccswitch://v1/import?resource=provider&amp;app=gemini&amp;name=Example%20Gemini&amp;configFormat=json&amp;config=eyJHRU1JTklfQVBJX0tFWSI6IkFJemFTeS10ZXN0LWtleTEyMyIsIkdPT0dMRV9HRU1JTklfQkFTRV9VUkwiOiJodHRwczovL2FwaS5leGFtcGxlLmNvbSJ9" onclick="copyDeepLink(this.dataset.link, this)"><svg class="i sm"><use href="#i-copy" /></svg><span>复制链接</span></button>
+                            <a class="btn solid compact" href="ccswitch-enhanced://v1/import?resource=provider&amp;app=gemini&amp;name=Example%20Gemini&amp;configFormat=json&amp;config=eyJHRU1JTklfQVBJX0tFWSI6IkFJemFTeS10ZXN0LWtleTEyMyIsIkdPT0dMRV9HRU1JTklfQkFTRV9VUkwiOiJodHRwczovL2FwaS5leGFtcGxlLmNvbSJ9"><svg class="i sm"><use href="#i-import" /></svg>在 CC Switch 中打开</a>
+                            <button type="button" class="btn neutral compact" data-link="ccswitch-enhanced://v1/import?resource=provider&amp;app=gemini&amp;name=Example%20Gemini&amp;configFormat=json&amp;config=eyJHRU1JTklfQVBJX0tFWSI6IkFJemFTeS10ZXN0LWtleTEyMyIsIkdPT0dMRV9HRU1JTklfQkFTRV9VUkwiOiJodHRwczovL2FwaS5leGFtcGxlLmNvbSJ9" onclick="copyDeepLink(this.dataset.link, this)"><svg class="i sm"><use href="#i-copy" /></svg><span>复制链接</span></button>
                         </div>
                     </article>
 
@@ -924,8 +924,8 @@ model=example-chat</pre>
                         </figure>
                         <p class="ex-note"><svg class="i sm"><use href="#i-alert" /></svg><span>需要 v4.0.10 及以上。更早的版本会忽略 apiFormat，按 Chat Completions 导入。</span></p>
                         <div class="actions">
-                            <a class="btn solid compact" href="ccswitch://v1/import?resource=provider&amp;app=opencode&amp;name=Example%20AI&amp;endpoint=https%3A%2F%2Fapi.example.com%2Fv1&amp;apiKey=sk-test-key123&amp;apiFormat=anthropic&amp;model=example-chat"><svg class="i sm"><use href="#i-import" /></svg>在 CC Switch 中打开</a>
-                            <button type="button" class="btn neutral compact" data-link="ccswitch://v1/import?resource=provider&amp;app=opencode&amp;name=Example%20AI&amp;endpoint=https%3A%2F%2Fapi.example.com%2Fv1&amp;apiKey=sk-test-key123&amp;apiFormat=anthropic&amp;model=example-chat" onclick="copyDeepLink(this.dataset.link, this)"><svg class="i sm"><use href="#i-copy" /></svg><span>复制链接</span></button>
+                            <a class="btn solid compact" href="ccswitch-enhanced://v1/import?resource=provider&amp;app=opencode&amp;name=Example%20AI&amp;endpoint=https%3A%2F%2Fapi.example.com%2Fv1&amp;apiKey=sk-test-key123&amp;apiFormat=anthropic&amp;model=example-chat"><svg class="i sm"><use href="#i-import" /></svg>在 CC Switch 中打开</a>
+                            <button type="button" class="btn neutral compact" data-link="ccswitch-enhanced://v1/import?resource=provider&amp;app=opencode&amp;name=Example%20AI&amp;endpoint=https%3A%2F%2Fapi.example.com%2Fv1&amp;apiKey=sk-test-key123&amp;apiFormat=anthropic&amp;model=example-chat" onclick="copyDeepLink(this.dataset.link, this)"><svg class="i sm"><use href="#i-copy" /></svg><span>复制链接</span></button>
                         </div>
                     </article>
 
@@ -945,8 +945,8 @@ model=example-chat</pre>
                         </figure>
                         <p class="ex-note"><svg class="i sm"><use href="#i-alert" /></svg><span>需要 v4.0.10 及以上，更早的版本会拒绝导入。</span></p>
                         <div class="actions">
-                            <a class="btn solid compact" href="ccswitch://v1/import?resource=provider&amp;app=pi&amp;name=Example%20AI&amp;endpoint=https%3A%2F%2Fapi.example.com%2Fv1&amp;apiKey=sk-test-key123&amp;apiFormat=openai_chat&amp;model=example-chat"><svg class="i sm"><use href="#i-import" /></svg>在 CC Switch 中打开</a>
-                            <button type="button" class="btn neutral compact" data-link="ccswitch://v1/import?resource=provider&amp;app=pi&amp;name=Example%20AI&amp;endpoint=https%3A%2F%2Fapi.example.com%2Fv1&amp;apiKey=sk-test-key123&amp;apiFormat=openai_chat&amp;model=example-chat" onclick="copyDeepLink(this.dataset.link, this)"><svg class="i sm"><use href="#i-copy" /></svg><span>复制链接</span></button>
+                            <a class="btn solid compact" href="ccswitch-enhanced://v1/import?resource=provider&amp;app=pi&amp;name=Example%20AI&amp;endpoint=https%3A%2F%2Fapi.example.com%2Fv1&amp;apiKey=sk-test-key123&amp;apiFormat=openai_chat&amp;model=example-chat"><svg class="i sm"><use href="#i-import" /></svg>在 CC Switch 中打开</a>
+                            <button type="button" class="btn neutral compact" data-link="ccswitch-enhanced://v1/import?resource=provider&amp;app=pi&amp;name=Example%20AI&amp;endpoint=https%3A%2F%2Fapi.example.com%2Fv1&amp;apiKey=sk-test-key123&amp;apiFormat=openai_chat&amp;model=example-chat" onclick="copyDeepLink(this.dataset.link, this)"><svg class="i sm"><use href="#i-copy" /></svg><span>复制链接</span></button>
                         </div>
                     </article>
                     <article class="ex">
@@ -962,8 +962,8 @@ model=example-chat</pre>
                         </figure>
                         <p class="ex-note"><svg class="i sm"><use href="#i-alert" /></svg><span>需要 v4.0.10 及以上，更早的版本会忽略 iconUrl。图片会被重新画成 96×96 的 PNG 存进 CC Switch，之后不再访问这个地址。</span></p>
                         <div class="actions">
-                            <a class="btn solid compact" href="ccswitch://v1/import?resource=provider&amp;app=claude&amp;name=Example%20AI&amp;endpoint=https%3A%2F%2Fapi.example.com&amp;apiKey=sk-test-key123&amp;iconUrl=https%3A%2F%2Fraw.githubusercontent.com%2Ffarion1231%2Fcc-switch%2Fmain%2Fsrc-tauri%2Ficons%2F128x128.png"><svg class="i sm"><use href="#i-import" /></svg>在 CC Switch 中打开</a>
-                            <button type="button" class="btn neutral compact" data-link="ccswitch://v1/import?resource=provider&amp;app=claude&amp;name=Example%20AI&amp;endpoint=https%3A%2F%2Fapi.example.com&amp;apiKey=sk-test-key123&amp;iconUrl=https%3A%2F%2Fraw.githubusercontent.com%2Ffarion1231%2Fcc-switch%2Fmain%2Fsrc-tauri%2Ficons%2F128x128.png" onclick="copyDeepLink(this.dataset.link, this)"><svg class="i sm"><use href="#i-copy" /></svg><span>复制链接</span></button>
+                            <a class="btn solid compact" href="ccswitch-enhanced://v1/import?resource=provider&amp;app=claude&amp;name=Example%20AI&amp;endpoint=https%3A%2F%2Fapi.example.com&amp;apiKey=sk-test-key123&amp;iconUrl=https%3A%2F%2Fraw.githubusercontent.com%2Ffarion1231%2Fcc-switch%2Fmain%2Fsrc-tauri%2Ficons%2F128x128.png"><svg class="i sm"><use href="#i-import" /></svg>在 CC Switch 中打开</a>
+                            <button type="button" class="btn neutral compact" data-link="ccswitch-enhanced://v1/import?resource=provider&amp;app=claude&amp;name=Example%20AI&amp;endpoint=https%3A%2F%2Fapi.example.com&amp;apiKey=sk-test-key123&amp;iconUrl=https%3A%2F%2Fraw.githubusercontent.com%2Ffarion1231%2Fcc-switch%2Fmain%2Fsrc-tauri%2Ficons%2F128x128.png" onclick="copyDeepLink(this.dataset.link, this)"><svg class="i sm"><use href="#i-copy" /></svg><span>复制链接</span></button>
                         </div>
                     </article>
                 </div>
@@ -1011,8 +1011,8 @@ model=example-chat</pre>
                             <div class="foot">假设接口返回 <code>{"balance": 12.5}</code>，卡片显示剩余 12.5 USD。<code>{{baseUrl}}</code> 是供应商地址原样，地址带 <code>/v1</code> 时拼出来也带。</div>
                         </figure>
                         <div class="actions">
-                            <a class="btn solid compact" href="ccswitch://v1/import?resource=provider&amp;app=claude&amp;name=Example+AI&amp;endpoint=https%3A%2F%2Fapi.example.com&amp;apiKey=sk-test-key123&amp;usageScript=KHsKICByZXF1ZXN0OiB7CiAgICB1cmw6ICJ7e2Jhc2VVcmx9fS91c2VyL2JhbGFuY2UiLAogICAgbWV0aG9kOiAiR0VUIiwKICAgIGhlYWRlcnM6IHsKICAgICAgIkF1dGhvcml6YXRpb24iOiAiQmVhcmVyIHt7YXBpS2V5fX0iCiAgICB9CiAgfSwKICBleHRyYWN0b3I6IGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgaWYgKHJlc3BvbnNlLmVycm9yKSB7CiAgICAgIHJldHVybiB7IGlzVmFsaWQ6IGZhbHNlLCBpbnZhbGlkTWVzc2FnZTogU3RyaW5nKHJlc3BvbnNlLmVycm9yLm1lc3NhZ2UgfHwgcmVzcG9uc2UuZXJyb3IpIH07CiAgICB9CiAgICByZXR1cm4gewogICAgICByZW1haW5pbmc6IE51bWJlcihyZXNwb25zZS5iYWxhbmNlKSwKICAgICAgdW5pdDogIlVTRCIKICAgIH07CiAgfQp9KQ"><svg class="i sm"><use href="#i-import" /></svg>在 CC Switch 中打开</a>
-                            <button type="button" class="btn neutral compact" data-link="ccswitch://v1/import?resource=provider&amp;app=claude&amp;name=Example+AI&amp;endpoint=https%3A%2F%2Fapi.example.com&amp;apiKey=sk-test-key123&amp;usageScript=KHsKICByZXF1ZXN0OiB7CiAgICB1cmw6ICJ7e2Jhc2VVcmx9fS91c2VyL2JhbGFuY2UiLAogICAgbWV0aG9kOiAiR0VUIiwKICAgIGhlYWRlcnM6IHsKICAgICAgIkF1dGhvcml6YXRpb24iOiAiQmVhcmVyIHt7YXBpS2V5fX0iCiAgICB9CiAgfSwKICBleHRyYWN0b3I6IGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgaWYgKHJlc3BvbnNlLmVycm9yKSB7CiAgICAgIHJldHVybiB7IGlzVmFsaWQ6IGZhbHNlLCBpbnZhbGlkTWVzc2FnZTogU3RyaW5nKHJlc3BvbnNlLmVycm9yLm1lc3NhZ2UgfHwgcmVzcG9uc2UuZXJyb3IpIH07CiAgICB9CiAgICByZXR1cm4gewogICAgICByZW1haW5pbmc6IE51bWJlcihyZXNwb25zZS5iYWxhbmNlKSwKICAgICAgdW5pdDogIlVTRCIKICAgIH07CiAgfQp9KQ" onclick="copyDeepLink(this.dataset.link, this)"><svg class="i sm"><use href="#i-copy" /></svg><span>复制链接</span></button>
+                            <a class="btn solid compact" href="ccswitch-enhanced://v1/import?resource=provider&amp;app=claude&amp;name=Example+AI&amp;endpoint=https%3A%2F%2Fapi.example.com&amp;apiKey=sk-test-key123&amp;usageScript=KHsKICByZXF1ZXN0OiB7CiAgICB1cmw6ICJ7e2Jhc2VVcmx9fS91c2VyL2JhbGFuY2UiLAogICAgbWV0aG9kOiAiR0VUIiwKICAgIGhlYWRlcnM6IHsKICAgICAgIkF1dGhvcml6YXRpb24iOiAiQmVhcmVyIHt7YXBpS2V5fX0iCiAgICB9CiAgfSwKICBleHRyYWN0b3I6IGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgaWYgKHJlc3BvbnNlLmVycm9yKSB7CiAgICAgIHJldHVybiB7IGlzVmFsaWQ6IGZhbHNlLCBpbnZhbGlkTWVzc2FnZTogU3RyaW5nKHJlc3BvbnNlLmVycm9yLm1lc3NhZ2UgfHwgcmVzcG9uc2UuZXJyb3IpIH07CiAgICB9CiAgICByZXR1cm4gewogICAgICByZW1haW5pbmc6IE51bWJlcihyZXNwb25zZS5iYWxhbmNlKSwKICAgICAgdW5pdDogIlVTRCIKICAgIH07CiAgfQp9KQ"><svg class="i sm"><use href="#i-import" /></svg>在 CC Switch 中打开</a>
+                            <button type="button" class="btn neutral compact" data-link="ccswitch-enhanced://v1/import?resource=provider&amp;app=claude&amp;name=Example+AI&amp;endpoint=https%3A%2F%2Fapi.example.com&amp;apiKey=sk-test-key123&amp;usageScript=KHsKICByZXF1ZXN0OiB7CiAgICB1cmw6ICJ7e2Jhc2VVcmx9fS91c2VyL2JhbGFuY2UiLAogICAgbWV0aG9kOiAiR0VUIiwKICAgIGhlYWRlcnM6IHsKICAgICAgIkF1dGhvcml6YXRpb24iOiAiQmVhcmVyIHt7YXBpS2V5fX0iCiAgICB9CiAgfSwKICBleHRyYWN0b3I6IGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgaWYgKHJlc3BvbnNlLmVycm9yKSB7CiAgICAgIHJldHVybiB7IGlzVmFsaWQ6IGZhbHNlLCBpbnZhbGlkTWVzc2FnZTogU3RyaW5nKHJlc3BvbnNlLmVycm9yLm1lc3NhZ2UgfHwgcmVzcG9uc2UuZXJyb3IpIH07CiAgICB9CiAgICByZXR1cm4gewogICAgICByZW1haW5pbmc6IE51bWJlcihyZXNwb25zZS5iYWxhbmNlKSwKICAgICAgdW5pdDogIlVTRCIKICAgIH07CiAgfQp9KQ" onclick="copyDeepLink(this.dataset.link, this)"><svg class="i sm"><use href="#i-copy" /></svg><span>复制链接</span></button>
                         </div>
                     </article>
 
@@ -1049,8 +1049,8 @@ model=example-chat</pre>
                             <div class="foot"><code>500000</code> 是 NewAPI 默认的额度换算比例，改过的话按自己的值写。系统访问令牌的权限比 API Key 大，只在用户本人登录后生成的链接里放。</div>
                         </figure>
                         <div class="actions">
-                            <a class="btn solid compact" href="ccswitch://v1/import?resource=provider&amp;app=codex&amp;name=Example+AI&amp;endpoint=https%3A%2F%2Fapi.example.com%2Fv1&amp;apiKey=sk-test-key123&amp;usageScript=KHsKICByZXF1ZXN0OiB7CiAgICB1cmw6ICJ7e2Jhc2VVcmx9fS9hcGkvdXNlci9zZWxmIiwKICAgIG1ldGhvZDogIkdFVCIsCiAgICBoZWFkZXJzOiB7CiAgICAgICJBdXRob3JpemF0aW9uIjogIkJlYXJlciB7e2FjY2Vzc1Rva2VufX0iLAogICAgICAiTmV3LUFwaS1Vc2VyIjogInt7dXNlcklkfX0iCiAgICB9CiAgfSwKICBleHRyYWN0b3I6IGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgaWYgKHJlc3BvbnNlLnN1Y2Nlc3MgJiYgcmVzcG9uc2UuZGF0YSkgewogICAgICByZXR1cm4gewogICAgICAgIHBsYW5OYW1lOiByZXNwb25zZS5kYXRhLmdyb3VwLAogICAgICAgIHJlbWFpbmluZzogcmVzcG9uc2UuZGF0YS5xdW90YSAvIDUwMDAwMCwKICAgICAgICB1c2VkOiByZXNwb25zZS5kYXRhLnVzZWRfcXVvdGEgLyA1MDAwMDAsCiAgICAgICAgdW5pdDogIlVTRCIKICAgICAgfTsKICAgIH0KICAgIHJldHVybiB7IGlzVmFsaWQ6IGZhbHNlLCBpbnZhbGlkTWVzc2FnZTogU3RyaW5nKHJlc3BvbnNlLm1lc3NhZ2UgfHwgIuafpeivouWksei0pSIpIH07CiAgfQp9KQ&amp;usageBaseUrl=https%3A%2F%2Fapi.example.com&amp;usageAccessToken=test-access-token&amp;usageUserId=1&amp;usageAutoInterval=30"><svg class="i sm"><use href="#i-import" /></svg>在 CC Switch 中打开</a>
-                            <button type="button" class="btn neutral compact" data-link="ccswitch://v1/import?resource=provider&amp;app=codex&amp;name=Example+AI&amp;endpoint=https%3A%2F%2Fapi.example.com%2Fv1&amp;apiKey=sk-test-key123&amp;usageScript=KHsKICByZXF1ZXN0OiB7CiAgICB1cmw6ICJ7e2Jhc2VVcmx9fS9hcGkvdXNlci9zZWxmIiwKICAgIG1ldGhvZDogIkdFVCIsCiAgICBoZWFkZXJzOiB7CiAgICAgICJBdXRob3JpemF0aW9uIjogIkJlYXJlciB7e2FjY2Vzc1Rva2VufX0iLAogICAgICAiTmV3LUFwaS1Vc2VyIjogInt7dXNlcklkfX0iCiAgICB9CiAgfSwKICBleHRyYWN0b3I6IGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgaWYgKHJlc3BvbnNlLnN1Y2Nlc3MgJiYgcmVzcG9uc2UuZGF0YSkgewogICAgICByZXR1cm4gewogICAgICAgIHBsYW5OYW1lOiByZXNwb25zZS5kYXRhLmdyb3VwLAogICAgICAgIHJlbWFpbmluZzogcmVzcG9uc2UuZGF0YS5xdW90YSAvIDUwMDAwMCwKICAgICAgICB1c2VkOiByZXNwb25zZS5kYXRhLnVzZWRfcXVvdGEgLyA1MDAwMDAsCiAgICAgICAgdW5pdDogIlVTRCIKICAgICAgfTsKICAgIH0KICAgIHJldHVybiB7IGlzVmFsaWQ6IGZhbHNlLCBpbnZhbGlkTWVzc2FnZTogU3RyaW5nKHJlc3BvbnNlLm1lc3NhZ2UgfHwgIuafpeivouWksei0pSIpIH07CiAgfQp9KQ&amp;usageBaseUrl=https%3A%2F%2Fapi.example.com&amp;usageAccessToken=test-access-token&amp;usageUserId=1&amp;usageAutoInterval=30" onclick="copyDeepLink(this.dataset.link, this)"><svg class="i sm"><use href="#i-copy" /></svg><span>复制链接</span></button>
+                            <a class="btn solid compact" href="ccswitch-enhanced://v1/import?resource=provider&amp;app=codex&amp;name=Example+AI&amp;endpoint=https%3A%2F%2Fapi.example.com%2Fv1&amp;apiKey=sk-test-key123&amp;usageScript=KHsKICByZXF1ZXN0OiB7CiAgICB1cmw6ICJ7e2Jhc2VVcmx9fS9hcGkvdXNlci9zZWxmIiwKICAgIG1ldGhvZDogIkdFVCIsCiAgICBoZWFkZXJzOiB7CiAgICAgICJBdXRob3JpemF0aW9uIjogIkJlYXJlciB7e2FjY2Vzc1Rva2VufX0iLAogICAgICAiTmV3LUFwaS1Vc2VyIjogInt7dXNlcklkfX0iCiAgICB9CiAgfSwKICBleHRyYWN0b3I6IGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgaWYgKHJlc3BvbnNlLnN1Y2Nlc3MgJiYgcmVzcG9uc2UuZGF0YSkgewogICAgICByZXR1cm4gewogICAgICAgIHBsYW5OYW1lOiByZXNwb25zZS5kYXRhLmdyb3VwLAogICAgICAgIHJlbWFpbmluZzogcmVzcG9uc2UuZGF0YS5xdW90YSAvIDUwMDAwMCwKICAgICAgICB1c2VkOiByZXNwb25zZS5kYXRhLnVzZWRfcXVvdGEgLyA1MDAwMDAsCiAgICAgICAgdW5pdDogIlVTRCIKICAgICAgfTsKICAgIH0KICAgIHJldHVybiB7IGlzVmFsaWQ6IGZhbHNlLCBpbnZhbGlkTWVzc2FnZTogU3RyaW5nKHJlc3BvbnNlLm1lc3NhZ2UgfHwgIuafpeivouWksei0pSIpIH07CiAgfQp9KQ&amp;usageBaseUrl=https%3A%2F%2Fapi.example.com&amp;usageAccessToken=test-access-token&amp;usageUserId=1&amp;usageAutoInterval=30"><svg class="i sm"><use href="#i-import" /></svg>在 CC Switch 中打开</a>
+                            <button type="button" class="btn neutral compact" data-link="ccswitch-enhanced://v1/import?resource=provider&amp;app=codex&amp;name=Example+AI&amp;endpoint=https%3A%2F%2Fapi.example.com%2Fv1&amp;apiKey=sk-test-key123&amp;usageScript=KHsKICByZXF1ZXN0OiB7CiAgICB1cmw6ICJ7e2Jhc2VVcmx9fS9hcGkvdXNlci9zZWxmIiwKICAgIG1ldGhvZDogIkdFVCIsCiAgICBoZWFkZXJzOiB7CiAgICAgICJBdXRob3JpemF0aW9uIjogIkJlYXJlciB7e2FjY2Vzc1Rva2VufX0iLAogICAgICAiTmV3LUFwaS1Vc2VyIjogInt7dXNlcklkfX0iCiAgICB9CiAgfSwKICBleHRyYWN0b3I6IGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgaWYgKHJlc3BvbnNlLnN1Y2Nlc3MgJiYgcmVzcG9uc2UuZGF0YSkgewogICAgICByZXR1cm4gewogICAgICAgIHBsYW5OYW1lOiByZXNwb25zZS5kYXRhLmdyb3VwLAogICAgICAgIHJlbWFpbmluZzogcmVzcG9uc2UuZGF0YS5xdW90YSAvIDUwMDAwMCwKICAgICAgICB1c2VkOiByZXNwb25zZS5kYXRhLnVzZWRfcXVvdGEgLyA1MDAwMDAsCiAgICAgICAgdW5pdDogIlVTRCIKICAgICAgfTsKICAgIH0KICAgIHJldHVybiB7IGlzVmFsaWQ6IGZhbHNlLCBpbnZhbGlkTWVzc2FnZTogU3RyaW5nKHJlc3BvbnNlLm1lc3NhZ2UgfHwgIuafpeivouWksei0pSIpIH07CiAgfQp9KQ&amp;usageBaseUrl=https%3A%2F%2Fapi.example.com&amp;usageAccessToken=test-access-token&amp;usageUserId=1&amp;usageAutoInterval=30" onclick="copyDeepLink(this.dataset.link, this)"><svg class="i sm"><use href="#i-copy" /></svg><span>复制链接</span></button>
                         </div>
                     </article>
                     <article class="ex">
@@ -1096,8 +1096,8 @@ model=example-chat</pre>
                             <div class="foot">Codex、Grok Build 的供应商地址带 <code>/v1</code>，Claude Code 的不带，脚本先去掉末尾的 <code>/v1</code> 再拼接，所以各个应用通用，也不用写 <code>usageBaseUrl</code>。响应里还有 <code>rate_limits</code>（5 小时 / 1 天 / 7 天窗口）和 <code>subscription</code>（日 / 周 / 月限额），想在卡片上分行显示，可以让 <code>extractor</code> 返回数组。</div>
                         </figure>
                         <div class="actions">
-                            <a class="btn solid compact" href="ccswitch://v1/import?resource=provider&amp;app=claude&amp;name=Example+AI&amp;endpoint=https%3A%2F%2Fapi.example.com&amp;apiKey=sk-test-key123&amp;usageScript=KHsKICByZXF1ZXN0OiB7CiAgICB1cmw6ICJ7e2Jhc2VVcmx9fSIucmVwbGFjZSgvXC8rJC8sICIiKS5yZXBsYWNlKC9cL3YxJC8sICIiKSArICIvdjEvdXNhZ2UiLAogICAgbWV0aG9kOiAiR0VUIiwKICAgIGhlYWRlcnM6IHsKICAgICAgIkF1dGhvcml6YXRpb24iOiAiQmVhcmVyIHt7YXBpS2V5fX0iLAogICAgICAiVXNlci1BZ2VudCI6ICJjYy1zd2l0Y2gvMS4wIgogICAgfQogIH0sCiAgZXh0cmFjdG9yOiBmdW5jdGlvbiAocmVzcG9uc2UpIHsKICAgIHZhciBxdW90YSA9IHJlc3BvbnNlLnF1b3RhIHx8IHt9OwogICAgdmFyIHJlc3VsdCA9IHsKICAgICAgaXNWYWxpZDogcmVzcG9uc2UuaXNWYWxpZCAhPT0gZmFsc2UsCiAgICAgIHVuaXQ6IHJlc3BvbnNlLnVuaXQgfHwgcXVvdGEudW5pdCB8fCAiVVNEIgogICAgfTsKICAgIGlmICh0eXBlb2YgcmVzcG9uc2UucGxhbk5hbWUgPT09ICJzdHJpbmciKSByZXN1bHQucGxhbk5hbWUgPSByZXNwb25zZS5wbGFuTmFtZTsKICAgIGlmICh0eXBlb2YgcmVzcG9uc2UucmVtYWluaW5nID09PSAibnVtYmVyIiAmJiByZXNwb25zZS5yZW1haW5pbmcgPj0gMCkgewogICAgICByZXN1bHQucmVtYWluaW5nID0gcmVzcG9uc2UucmVtYWluaW5nOwogICAgfQogICAgaWYgKHF1b3RhLmxpbWl0ID4gMCkgewogICAgICByZXN1bHQudXNlZCA9IHF1b3RhLnVzZWQ7CiAgICAgIHJlc3VsdC50b3RhbCA9IHF1b3RhLmxpbWl0OwogICAgfQogICAgaWYgKCFyZXN1bHQuaXNWYWxpZCkgewogICAgICByZXN1bHQuaW52YWxpZE1lc3NhZ2UgPSByZXNwb25zZS5zdGF0dXMKICAgICAgICA%2FIFN0cmluZyhyZXNwb25zZS5zdGF0dXMpCiAgICAgICAgOiAi5p%2Bl6K%2Bi5aSx6LSlIjsKICAgIH0KICAgIHJldHVybiByZXN1bHQ7CiAgfSwKfSk%3D&amp;usageAutoInterval=30"><svg class="i sm"><use href="#i-import" /></svg>在 CC Switch 中打开</a>
-                            <button type="button" class="btn neutral compact" data-link="ccswitch://v1/import?resource=provider&amp;app=claude&amp;name=Example+AI&amp;endpoint=https%3A%2F%2Fapi.example.com&amp;apiKey=sk-test-key123&amp;usageScript=KHsKICByZXF1ZXN0OiB7CiAgICB1cmw6ICJ7e2Jhc2VVcmx9fSIucmVwbGFjZSgvXC8rJC8sICIiKS5yZXBsYWNlKC9cL3YxJC8sICIiKSArICIvdjEvdXNhZ2UiLAogICAgbWV0aG9kOiAiR0VUIiwKICAgIGhlYWRlcnM6IHsKICAgICAgIkF1dGhvcml6YXRpb24iOiAiQmVhcmVyIHt7YXBpS2V5fX0iLAogICAgICAiVXNlci1BZ2VudCI6ICJjYy1zd2l0Y2gvMS4wIgogICAgfQogIH0sCiAgZXh0cmFjdG9yOiBmdW5jdGlvbiAocmVzcG9uc2UpIHsKICAgIHZhciBxdW90YSA9IHJlc3BvbnNlLnF1b3RhIHx8IHt9OwogICAgdmFyIHJlc3VsdCA9IHsKICAgICAgaXNWYWxpZDogcmVzcG9uc2UuaXNWYWxpZCAhPT0gZmFsc2UsCiAgICAgIHVuaXQ6IHJlc3BvbnNlLnVuaXQgfHwgcXVvdGEudW5pdCB8fCAiVVNEIgogICAgfTsKICAgIGlmICh0eXBlb2YgcmVzcG9uc2UucGxhbk5hbWUgPT09ICJzdHJpbmciKSByZXN1bHQucGxhbk5hbWUgPSByZXNwb25zZS5wbGFuTmFtZTsKICAgIGlmICh0eXBlb2YgcmVzcG9uc2UucmVtYWluaW5nID09PSAibnVtYmVyIiAmJiByZXNwb25zZS5yZW1haW5pbmcgPj0gMCkgewogICAgICByZXN1bHQucmVtYWluaW5nID0gcmVzcG9uc2UucmVtYWluaW5nOwogICAgfQogICAgaWYgKHF1b3RhLmxpbWl0ID4gMCkgewogICAgICByZXN1bHQudXNlZCA9IHF1b3RhLnVzZWQ7CiAgICAgIHJlc3VsdC50b3RhbCA9IHF1b3RhLmxpbWl0OwogICAgfQogICAgaWYgKCFyZXN1bHQuaXNWYWxpZCkgewogICAgICByZXN1bHQuaW52YWxpZE1lc3NhZ2UgPSByZXNwb25zZS5zdGF0dXMKICAgICAgICA%2FIFN0cmluZyhyZXNwb25zZS5zdGF0dXMpCiAgICAgICAgOiAi5p%2Bl6K%2Bi5aSx6LSlIjsKICAgIH0KICAgIHJldHVybiByZXN1bHQ7CiAgfSwKfSk%3D&amp;usageAutoInterval=30" onclick="copyDeepLink(this.dataset.link, this)"><svg class="i sm"><use href="#i-copy" /></svg><span>复制链接</span></button>
+                            <a class="btn solid compact" href="ccswitch-enhanced://v1/import?resource=provider&amp;app=claude&amp;name=Example+AI&amp;endpoint=https%3A%2F%2Fapi.example.com&amp;apiKey=sk-test-key123&amp;usageScript=KHsKICByZXF1ZXN0OiB7CiAgICB1cmw6ICJ7e2Jhc2VVcmx9fSIucmVwbGFjZSgvXC8rJC8sICIiKS5yZXBsYWNlKC9cL3YxJC8sICIiKSArICIvdjEvdXNhZ2UiLAogICAgbWV0aG9kOiAiR0VUIiwKICAgIGhlYWRlcnM6IHsKICAgICAgIkF1dGhvcml6YXRpb24iOiAiQmVhcmVyIHt7YXBpS2V5fX0iLAogICAgICAiVXNlci1BZ2VudCI6ICJjYy1zd2l0Y2gvMS4wIgogICAgfQogIH0sCiAgZXh0cmFjdG9yOiBmdW5jdGlvbiAocmVzcG9uc2UpIHsKICAgIHZhciBxdW90YSA9IHJlc3BvbnNlLnF1b3RhIHx8IHt9OwogICAgdmFyIHJlc3VsdCA9IHsKICAgICAgaXNWYWxpZDogcmVzcG9uc2UuaXNWYWxpZCAhPT0gZmFsc2UsCiAgICAgIHVuaXQ6IHJlc3BvbnNlLnVuaXQgfHwgcXVvdGEudW5pdCB8fCAiVVNEIgogICAgfTsKICAgIGlmICh0eXBlb2YgcmVzcG9uc2UucGxhbk5hbWUgPT09ICJzdHJpbmciKSByZXN1bHQucGxhbk5hbWUgPSByZXNwb25zZS5wbGFuTmFtZTsKICAgIGlmICh0eXBlb2YgcmVzcG9uc2UucmVtYWluaW5nID09PSAibnVtYmVyIiAmJiByZXNwb25zZS5yZW1haW5pbmcgPj0gMCkgewogICAgICByZXN1bHQucmVtYWluaW5nID0gcmVzcG9uc2UucmVtYWluaW5nOwogICAgfQogICAgaWYgKHF1b3RhLmxpbWl0ID4gMCkgewogICAgICByZXN1bHQudXNlZCA9IHF1b3RhLnVzZWQ7CiAgICAgIHJlc3VsdC50b3RhbCA9IHF1b3RhLmxpbWl0OwogICAgfQogICAgaWYgKCFyZXN1bHQuaXNWYWxpZCkgewogICAgICByZXN1bHQuaW52YWxpZE1lc3NhZ2UgPSByZXNwb25zZS5zdGF0dXMKICAgICAgICA%2FIFN0cmluZyhyZXNwb25zZS5zdGF0dXMpCiAgICAgICAgOiAi5p%2Bl6K%2Bi5aSx6LSlIjsKICAgIH0KICAgIHJldHVybiByZXN1bHQ7CiAgfSwKfSk%3D&amp;usageAutoInterval=30"><svg class="i sm"><use href="#i-import" /></svg>在 CC Switch 中打开</a>
+                            <button type="button" class="btn neutral compact" data-link="ccswitch-enhanced://v1/import?resource=provider&amp;app=claude&amp;name=Example+AI&amp;endpoint=https%3A%2F%2Fapi.example.com&amp;apiKey=sk-test-key123&amp;usageScript=KHsKICByZXF1ZXN0OiB7CiAgICB1cmw6ICJ7e2Jhc2VVcmx9fSIucmVwbGFjZSgvXC8rJC8sICIiKS5yZXBsYWNlKC9cL3YxJC8sICIiKSArICIvdjEvdXNhZ2UiLAogICAgbWV0aG9kOiAiR0VUIiwKICAgIGhlYWRlcnM6IHsKICAgICAgIkF1dGhvcml6YXRpb24iOiAiQmVhcmVyIHt7YXBpS2V5fX0iLAogICAgICAiVXNlci1BZ2VudCI6ICJjYy1zd2l0Y2gvMS4wIgogICAgfQogIH0sCiAgZXh0cmFjdG9yOiBmdW5jdGlvbiAocmVzcG9uc2UpIHsKICAgIHZhciBxdW90YSA9IHJlc3BvbnNlLnF1b3RhIHx8IHt9OwogICAgdmFyIHJlc3VsdCA9IHsKICAgICAgaXNWYWxpZDogcmVzcG9uc2UuaXNWYWxpZCAhPT0gZmFsc2UsCiAgICAgIHVuaXQ6IHJlc3BvbnNlLnVuaXQgfHwgcXVvdGEudW5pdCB8fCAiVVNEIgogICAgfTsKICAgIGlmICh0eXBlb2YgcmVzcG9uc2UucGxhbk5hbWUgPT09ICJzdHJpbmciKSByZXN1bHQucGxhbk5hbWUgPSByZXNwb25zZS5wbGFuTmFtZTsKICAgIGlmICh0eXBlb2YgcmVzcG9uc2UucmVtYWluaW5nID09PSAibnVtYmVyIiAmJiByZXNwb25zZS5yZW1haW5pbmcgPj0gMCkgewogICAgICByZXN1bHQucmVtYWluaW5nID0gcmVzcG9uc2UucmVtYWluaW5nOwogICAgfQogICAgaWYgKHF1b3RhLmxpbWl0ID4gMCkgewogICAgICByZXN1bHQudXNlZCA9IHF1b3RhLnVzZWQ7CiAgICAgIHJlc3VsdC50b3RhbCA9IHF1b3RhLmxpbWl0OwogICAgfQogICAgaWYgKCFyZXN1bHQuaXNWYWxpZCkgewogICAgICByZXN1bHQuaW52YWxpZE1lc3NhZ2UgPSByZXNwb25zZS5zdGF0dXMKICAgICAgICA%2FIFN0cmluZyhyZXNwb25zZS5zdGF0dXMpCiAgICAgICAgOiAi5p%2Bl6K%2Bi5aSx6LSlIjsKICAgIH0KICAgIHJldHVybiByZXN1bHQ7CiAgfSwKfSk%3D&amp;usageAutoInterval=30" onclick="copyDeepLink(this.dataset.link, this)"><svg class="i sm"><use href="#i-copy" /></svg><span>复制链接</span></button>
                         </div>
                     </article>
                 </div>
@@ -1134,8 +1134,8 @@ model=example-chat</pre>
                                 <div class="foot">已存在同 ID 的服务器：只给它勾上新的应用，不覆盖配置内容。导入即写入客户端配置文件，<code>enabled</code> 参数目前不起作用。</div>
                             </figure>
                             <div class="actions">
-                                <a class="btn solid compact" href="ccswitch://v1/import?resource=mcp&amp;apps=claude%2Ccodex&amp;config=eyJtY3BTZXJ2ZXJzIjp7ImNvbnRleHQ3Ijp7ImNvbW1hbmQiOiJucHgiLCJhcmdzIjpbIi15IiwiQHVwc3Rhc2gvY29udGV4dDctbWNwIl0sImVudiI6e319LCJzZXF1ZW50aWFsLXRoaW5raW5nIjp7ImNvbW1hbmQiOiJucHgiLCJhcmdzIjpbIi15IiwiQG1vZGVsY29udGV4dHByb3RvY29sL3NlcnZlci1zZXF1ZW50aWFsLXRoaW5raW5nIl0sImVudiI6e319fX0%3D"><svg class="i sm"><use href="#i-import" /></svg>在 CC Switch 中打开</a>
-                                <button type="button" class="btn neutral compact" data-link="ccswitch://v1/import?resource=mcp&amp;apps=claude%2Ccodex&amp;config=eyJtY3BTZXJ2ZXJzIjp7ImNvbnRleHQ3Ijp7ImNvbW1hbmQiOiJucHgiLCJhcmdzIjpbIi15IiwiQHVwc3Rhc2gvY29udGV4dDctbWNwIl0sImVudiI6e319LCJzZXF1ZW50aWFsLXRoaW5raW5nIjp7ImNvbW1hbmQiOiJucHgiLCJhcmdzIjpbIi15IiwiQG1vZGVsY29udGV4dHByb3RvY29sL3NlcnZlci1zZXF1ZW50aWFsLXRoaW5raW5nIl0sImVudiI6e319fX0%3D" onclick="copyDeepLink(this.dataset.link, this)"><svg class="i sm"><use href="#i-copy" /></svg><span>复制链接</span></button>
+                                <a class="btn solid compact" href="ccswitch-enhanced://v1/import?resource=mcp&amp;apps=claude%2Ccodex&amp;config=eyJtY3BTZXJ2ZXJzIjp7ImNvbnRleHQ3Ijp7ImNvbW1hbmQiOiJucHgiLCJhcmdzIjpbIi15IiwiQHVwc3Rhc2gvY29udGV4dDctbWNwIl0sImVudiI6e319LCJzZXF1ZW50aWFsLXRoaW5raW5nIjp7ImNvbW1hbmQiOiJucHgiLCJhcmdzIjpbIi15IiwiQG1vZGVsY29udGV4dHByb3RvY29sL3NlcnZlci1zZXF1ZW50aWFsLXRoaW5raW5nIl0sImVudiI6e319fX0%3D"><svg class="i sm"><use href="#i-import" /></svg>在 CC Switch 中打开</a>
+                                <button type="button" class="btn neutral compact" data-link="ccswitch-enhanced://v1/import?resource=mcp&amp;apps=claude%2Ccodex&amp;config=eyJtY3BTZXJ2ZXJzIjp7ImNvbnRleHQ3Ijp7ImNvbW1hbmQiOiJucHgiLCJhcmdzIjpbIi15IiwiQHVwc3Rhc2gvY29udGV4dDctbWNwIl0sImVudiI6e319LCJzZXF1ZW50aWFsLXRoaW5raW5nIjp7ImNvbW1hbmQiOiJucHgiLCJhcmdzIjpbIi15IiwiQG1vZGVsY29udGV4dHByb3RvY29sL3NlcnZlci1zZXF1ZW50aWFsLXRoaW5raW5nIl0sImVudiI6e319fX0%3D" onclick="copyDeepLink(this.dataset.link, this)"><svg class="i sm"><use href="#i-copy" /></svg><span>复制链接</span></button>
                             </div>
                         </article>
                     </div>
@@ -1161,8 +1161,8 @@ model=example-chat</pre>
     你是一位有经验的代码审查员。审查代码时，先指出会导致错误的问题，再给出修改建议。</pre>
                             </figure>
                             <div class="actions">
-                                <a class="btn solid compact" href="ccswitch://v1/import?resource=prompt&amp;app=claude&amp;name=%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%9F%A5%E4%B8%93%E5%AE%B6&amp;content=IyDku6PnoIHlrqHmn6XkuJPlrrYKCuS9oOaYr%2BS4gOS9jeaciee7j%2BmqjOeahOS7o%2BeggeWuoeafpeWRmOOAguWuoeafpeS7o%2BeggeaXtu%2B8jOWFiOaMh%2BWHuuS8muWvvOiHtOmUmeivr%2BeahOmXrumimO%2B8jOWGjee7meWHuuS%2FruaUueW7uuiuruOAgg%3D%3D&amp;description=%E4%B8%93%E6%B3%A8%E4%BB%A3%E7%A0%81%E8%B4%A8%E9%87%8F"><svg class="i sm"><use href="#i-import" /></svg>在 CC Switch 中打开</a>
-                                <button type="button" class="btn neutral compact" data-link="ccswitch://v1/import?resource=prompt&amp;app=claude&amp;name=%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%9F%A5%E4%B8%93%E5%AE%B6&amp;content=IyDku6PnoIHlrqHmn6XkuJPlrrYKCuS9oOaYr%2BS4gOS9jeaciee7j%2BmqjOeahOS7o%2BeggeWuoeafpeWRmOOAguWuoeafpeS7o%2BeggeaXtu%2B8jOWFiOaMh%2BWHuuS8muWvvOiHtOmUmeivr%2BeahOmXrumimO%2B8jOWGjee7meWHuuS%2FruaUueW7uuiuruOAgg%3D%3D&amp;description=%E4%B8%93%E6%B3%A8%E4%BB%A3%E7%A0%81%E8%B4%A8%E9%87%8F" onclick="copyDeepLink(this.dataset.link, this)"><svg class="i sm"><use href="#i-copy" /></svg><span>复制链接</span></button>
+                                <a class="btn solid compact" href="ccswitch-enhanced://v1/import?resource=prompt&amp;app=claude&amp;name=%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%9F%A5%E4%B8%93%E5%AE%B6&amp;content=IyDku6PnoIHlrqHmn6XkuJPlrrYKCuS9oOaYr%2BS4gOS9jeaciee7j%2BmqjOeahOS7o%2BeggeWuoeafpeWRmOOAguWuoeafpeS7o%2BeggeaXtu%2B8jOWFiOaMh%2BWHuuS8muWvvOiHtOmUmeivr%2BeahOmXrumimO%2B8jOWGjee7meWHuuS%2FruaUueW7uuiuruOAgg%3D%3D&amp;description=%E4%B8%93%E6%B3%A8%E4%BB%A3%E7%A0%81%E8%B4%A8%E9%87%8F"><svg class="i sm"><use href="#i-import" /></svg>在 CC Switch 中打开</a>
+                                <button type="button" class="btn neutral compact" data-link="ccswitch-enhanced://v1/import?resource=prompt&amp;app=claude&amp;name=%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%9F%A5%E4%B8%93%E5%AE%B6&amp;content=IyDku6PnoIHlrqHmn6XkuJPlrrYKCuS9oOaYr%2BS4gOS9jeaciee7j%2BmqjOeahOS7o%2BeggeWuoeafpeWRmOOAguWuoeafpeS7o%2BeggeaXtu%2B8jOWFiOaMh%2BWHuuS8muWvvOiHtOmUmeivr%2BeahOmXrumimO%2B8jOWGjee7meWHuuS%2FruaUueW7uuiuruOAgg%3D%3D&amp;description=%E4%B8%93%E6%B3%A8%E4%BB%A3%E7%A0%81%E8%B4%A8%E9%87%8F" onclick="copyDeepLink(this.dataset.link, this)"><svg class="i sm"><use href="#i-copy" /></svg><span>复制链接</span></button>
                             </div>
                         </article>
                     </div>
@@ -1187,8 +1187,8 @@ model=example-chat</pre>
     branch=main</pre>
                             </figure>
                             <div class="actions">
-                                <a class="btn solid compact" href="ccswitch://v1/import?resource=skill&amp;repo=example%2Fclaude-skills&amp;branch=main"><svg class="i sm"><use href="#i-import" /></svg>在 CC Switch 中打开</a>
-                                <button type="button" class="btn neutral compact" data-link="ccswitch://v1/import?resource=skill&amp;repo=example%2Fclaude-skills&amp;branch=main" onclick="copyDeepLink(this.dataset.link, this)"><svg class="i sm"><use href="#i-copy" /></svg><span>复制链接</span></button>
+                                <a class="btn solid compact" href="ccswitch-enhanced://v1/import?resource=skill&amp;repo=example%2Fclaude-skills&amp;branch=main"><svg class="i sm"><use href="#i-import" /></svg>在 CC Switch 中打开</a>
+                                <button type="button" class="btn neutral compact" data-link="ccswitch-enhanced://v1/import?resource=skill&amp;repo=example%2Fclaude-skills&amp;branch=main" onclick="copyDeepLink(this.dataset.link, this)"><svg class="i sm"><use href="#i-copy" /></svg><span>复制链接</span></button>
                             </div>
                         </article>
                     </div>
@@ -1714,7 +1714,7 @@ api_backend = "responses"`;
             if (usageAccessToken) params.append('usageAccessToken', usageAccessToken);
             if (usageUserId) params.append('usageUserId', usageUserId);
 
-            const deepLink = `ccswitch://v1/import?${params.toString()}`;
+            const deepLink = `ccswitch-enhanced://v1/import?${params.toString()}`;
 
             // 显示结果
             document.getElementById('linkText').textContent = deepLink;
@@ -1833,7 +1833,7 @@ api_backend = "responses"`;
                 const configB64 = utf8_to_b64(config);
 
                 // 构建深链接
-                const url = `ccswitch://v1/import?resource=mcp&apps=${encodeURIComponent(apps)}&config=${encodeURIComponent(configB64)}`;
+                const url = `ccswitch-enhanced://v1/import?resource=mcp&apps=${encodeURIComponent(apps)}&config=${encodeURIComponent(configB64)}`;
 
                 // 显示结果
                 document.getElementById('mcpUrl').textContent = url;
@@ -1872,7 +1872,7 @@ api_backend = "responses"`;
             const contentB64 = utf8_to_b64(content);
 
             // 构建深链接
-            let url = `ccswitch://v1/import?resource=prompt&app=${app}&name=${encodeURIComponent(name)}&content=${encodeURIComponent(contentB64)}`;
+            let url = `ccswitch-enhanced://v1/import?resource=prompt&app=${app}&name=${encodeURIComponent(name)}&content=${encodeURIComponent(contentB64)}`;
 
             if (description) {
                 url += `&description=${encodeURIComponent(description)}`;
@@ -1911,7 +1911,7 @@ api_backend = "responses"`;
             }
 
             // 构建深链接
-            const url = `ccswitch://v1/import?resource=skill&repo=${encodeURIComponent(repo)}&branch=${encodeURIComponent(branch)}`;
+            const url = `ccswitch-enhanced://v1/import?resource=skill&repo=${encodeURIComponent(repo)}&branch=${encodeURIComponent(branch)}`;
 
             // 显示结果
             document.getElementById('skillUrl').textContent = url;
@@ -1980,8 +1980,8 @@ api_backend = "responses"`;
 
             try {
                 const url = new URL(urlInput);
-                if (url.protocol !== 'ccswitch:') {
-                    notify('不是深链接：必须以 ccswitch:// 开头');
+                if (url.protocol !== 'ccswitch-enhanced:') {
+                    notify('不是深链接：必须以 ccswitch-enhanced:// 开头');
                     return;
                 }
 

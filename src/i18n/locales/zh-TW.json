@@ -1,6 +1,6 @@
 {
   "app": {
-    "title": "CC Switch",
+    "title": "CC Switch Enhanced",
     "description": "Claude Code / Codex / Gemini CLI 全方位輔助工具"
   },
   "common": {
@@ -52,9 +52,9 @@
     "required": "必填"
   },
   "firstRunNotice": {
-    "title": "歡迎使用 CC Switch",
-    "bodyDefault": "CC Switch 可以協助您在 Claude Code / Codex / Gemini CLI 的多個供應商之間一鍵切換。如果您之前已經設定過這些工具，CC Switch 會自動將現有設定儲存為名為 default 的供應商，確保您的設定不會遺失。",
-    "bodyOfficial": "清單中還預設了「官方 (Official)」供應商，隨時點擊即可切換回官方預設設定。切換前 CC Switch 會自動將目前設定備份回 default，可以放心來回切換。這就是 CC Switch 的運作方式。",
+    "title": "歡迎使用 CC Switch Enhanced",
+    "bodyDefault": "CC Switch Enhanced 可以協助您在 Claude Code / Codex / Gemini CLI 的多個供應商之間一鍵切換。如果您之前已經設定過這些工具，CC Switch Enhanced 會自動將現有設定儲存為名為 default 的供應商，確保您的設定不會遺失。",
+    "bodyOfficial": "清單中還預設了「官方 (Official)」供應商，隨時點擊即可切換回官方預設設定。切換前 CC Switch Enhanced 會自動將目前設定備份回 default，可以放心來回切換。這就是 CC Switch Enhanced 的運作方式。",
     "confirm": "我了解了"
   },
   "apiKeyInput": {
@@ -120,8 +120,8 @@
     "stackBadgeNoModels": "這家沒有設定模型，不會出現在模型選擇器裡",
     "stackSaved": "已儲存，重新啟動 {{client}} 後生效",
     "stackSavedLive": "已儲存，{{client}} 裡立即生效",
-    "stackReselectHint": "CC Switch 每次改寫用戶端設定後，如果模型選擇器裡選的是聚合的模型，需要重新選一次",
-    "stackPartial": "已部分寫入，將在下次操作或重新啟動 CC Switch 時補完",
+    "stackReselectHint": "CC Switch Enhanced 每次改寫用戶端設定後，如果模型選擇器裡選的是聚合的模型，需要重新選一次",
+    "stackPartial": "已部分寫入，將在下次操作或重新啟動 CC Switch Enhanced 時補完",
     "stackFailed": "聚合的模型儲存失敗：{{error}}",
     "stackDefaultCannotRemove": "預設供應商不能移除，請先把別的供應商設為預設",
     "stackDefaultHint": "它是預設供應商：列表裡的第一個模型負責 Claude Code 啟動和背景任務",
@@ -140,9 +140,9 @@
       "nothingUsable": "Codex 內建列表：裡面沒有能用的模型，請把 Codex 升級到最新版"
     },
     "routeOwnsCatalog": "聚合的模型不會出現在 Codex 中：路由供應商使用自己的模型目錄檔案（model_catalog_json）",
-    "adoptCatalog": "改用 CC Switch 的模型目錄",
-    "adoptCatalogDone": "已改用 CC Switch 的模型目錄，重新啟動 Codex 後生效",
-    "adoptCatalogFailed": "改用 CC Switch 的模型目錄失敗：{{error}}",
+    "adoptCatalog": "改用 CC Switch Enhanced 的模型目錄",
+    "adoptCatalogDone": "已改用 CC Switch Enhanced 的模型目錄，重新啟動 Codex 後生效",
+    "adoptCatalogFailed": "改用 CC Switch Enhanced 的模型目錄失敗：{{error}}",
     "blockedByProxyHint": "路由模式下無法切換至官方供應商",
     "editProvider": "編輯供應商",
     "editProviderHint": "更新設定後將立即套用至目前供應商。",
@@ -191,7 +191,7 @@
       "title": "要在哪個目錄開啟終端機？",
       "description": "會在你選的目錄裡開啟一個終端機，並用「{{name}}」的設定啟動 {{app}}。一般選你的專案資料夾。",
       "isolationTitle": "這個終端機是隔離的",
-      "isolationBody": "它固定使用「{{name}}」，之後在 CC Switch 裡切換供應商不會影響它；它也不會改動 CC Switch 裡正在使用的供應商。",
+      "isolationBody": "它固定使用「{{name}}」，之後在 CC Switch Enhanced 裡切換供應商不會影響它；它也不會改動 CC Switch Enhanced 裡正在使用的供應商。",
       "isolationBodyAgy": "「{{name}}」的 Key 和位址只傳給這個終端機裡的 agy，不寫進任何檔案；在別的終端機裡直接執行 agy 仍是 Google 登入。",
       "noDir": "還沒選目錄",
       "choose": "選擇資料夾…",
@@ -229,8 +229,8 @@
         "modelHelp": "填模型清單裡的顯示名稱，可點「取得模型清單」選擇。只對那次工作階段生效。",
         "keyFieldsHint": "模型、Key 和位址都只在「開啟終端機」時使用，不寫進 Antigravity 自己的設定。",
         "envFile": "啟動環境變數",
-        "envFileHint": "從卡片「開啟終端機」啟動 agy 時，CC Switch 只把 API Key 和請求位址傳給那一個 agy 行程，不寫進任何檔案。其他環境變數不會套用。",
-        "configJson": "模型設定（CC Switch 格式）",
+        "envFileHint": "從卡片「開啟終端機」啟動 agy 時，CC Switch Enhanced 只把 API Key 和請求位址傳給那一個 agy 行程，不寫進任何檔案。其他環境變數不會套用。",
+        "configJson": "模型設定（CC Switch Enhanced 格式）",
         "configJsonHint": "這裡僅支援模型設定，其他 Antigravity 選項請在 agy 中調整；MCP 在 MCP 面板中管理。",
         "account": "帳號",
         "accountFollow": "跟隨 agy 目前登入",
@@ -401,14 +401,14 @@
       "officialBucket": "官方訂閱",
       "thirdPartyBucket": "第三方供應商",
       "migrationFinished": "已遷入 {{count}} 個舊會話，重新啟動 Codex 後即可繼續",
-      "migrationFailed": "遷入舊會話失敗：{{error}}。下次啟動 CC Switch 會自動重試"
+      "migrationFailed": "遷入舊會話失敗：{{error}}。下次啟動 CC Switch Enhanced 會自動重試"
     }
   },
   "confirm": {
     "deleteProvider": "刪除供應商",
     "deleteProviderMessage": "確定要刪除供應商「{{name}}」嗎？此操作無法復原。",
     "removeProvider": "移除供應商",
-    "removeProviderMessage": "確定要從設定中移除供應商「{{name}}」嗎？\n\n移除後該供應商將不再生效，但設定資料會保留在 CC Switch 中，您可以隨時重新新增。",
+    "removeProviderMessage": "確定要從設定中移除供應商「{{name}}」嗎？\n\n移除後該供應商將不再生效，但設定資料會保留在 CC Switch Enhanced 中，您可以隨時重新新增。",
     "piDefaultProviderWarning": "Pi 的全域預設目前指向此供應商。繼續後，Pi 會嘗試其他可用模型；你可以在 Pi 中使用 /model 重新選擇，或使用 /login 登入其他供應商。",
     "proxy": {
       "title": "啟用本地路由服務",
@@ -462,13 +462,13 @@
       "goToApps": "前往「應用」",
       "updates": "各應用的新版本",
       "checkToolUpdates": "啟動時檢查各應用的新版本",
-      "checkToolUpdatesHelp": "開啟後，每次啟動 CC Switch 會查一次已安裝的命令列應用有沒有新版本，查到了就在側欄「應用」上顯示一個圓點。不會自動升級。",
+      "checkToolUpdatesHelp": "開啟後，每次啟動 CC Switch Enhanced 會查一次已安裝的命令列應用有沒有新版本，查到了就在側欄「應用」上顯示一個圓點。不會自動升級。",
       "windowAndTerminal": "視窗與終端機",
       "trayStyle": "系統匣樣式",
       "trayStylePanel": "面板",
       "trayStyleMenu": "選單",
       "trayStyleHelp": "點系統匣圖示時彈出什麼（Windows 上左鍵一律開啟主視窗，右鍵彈出所選樣式）。面板：各應用使用中的供應商、額度與用量，可以搜尋、切換。選單：系統原生選單。切換後立即生效。",
-      "minimizeToTrayHelp": "開啟時，點關閉按鈕只隱藏視窗，CC Switch 留在系統匣裡繼續執行（輕量模式在系統匣選單裡）；關閉時點關閉按鈕直接結束。",
+      "minimizeToTrayHelp": "開啟時，點關閉按鈕只隱藏視窗，CC Switch Enhanced 留在系統匣裡繼續執行（輕量模式在系統匣選單裡）；關閉時點關閉按鈕直接結束。",
       "terminalHelp": "點供應商卡片上的「開啟終端機」時用哪個終端機。選的終端機無法使用時，改用系統預設終端機。"
     },
     "tabGeneral": "通用",
@@ -502,7 +502,7 @@
       },
       "globalProxy": {
         "title": "全域出站代理伺服器",
-        "description": "設定 CC Switch 存取外部 API 時使用的代理伺服器"
+        "description": "設定 CC Switch Enhanced 存取外部 API 時使用的代理伺服器"
       },
       "data": {
         "title": "資料管理",
@@ -532,7 +532,7 @@
       },
       "privacyFilter": {
         "title": "隱私過濾器",
-        "description": "開啟後，代理轉發請求前會把使用者輸入和系統提示中的個人資訊（電子郵件、手機號碼、身分證、銀行卡、IP）和金鑰（API Key、Token、密碼、私鑰等）替換為 [電子郵件]、[金鑰] 等佔位符；關閉後請求原樣轉發。佔位符跟隨介面語言。本機規則比對，替換不可逆，作用於路由和聚合模式；直連模式下請求不經過 CC Switch，不會被過濾。模型回覆、思考區塊、工具呼叫參數和圖片不受影響；工具結果預設不處理，可用下方子開關開啟。迴環位址（如 127.0.0.1）不算 IP。移植自 packyme/privacy-filter。",
+        "description": "開啟後，代理轉發請求前會把使用者輸入和系統提示中的個人資訊（電子郵件、手機號碼、身分證、銀行卡、IP）和金鑰（API Key、Token、密碼、私鑰等）替換為 [電子郵件]、[金鑰] 等佔位符；關閉後請求原樣轉發。佔位符跟隨介面語言。本機規則比對，替換不可逆，作用於路由和聚合模式；直連模式下請求不經過 CC Switch Enhanced，不會被過濾。模型回覆、思考區塊、工具呼叫參數和圖片不受影響；工具結果預設不處理，可用下方子開關開啟。迴環位址（如 127.0.0.1）不算 IP。移植自 packyme/privacy-filter。",
         "enabled": "啟用隱私過濾",
         "filterToolResults": "同時過濾工具結果",
         "filterToolResultsDescription": "檔案內容、命令輸出等工具結果也會被替換。模型只能看到佔位符：Edit / apply_patch 可能因對不上原文而失敗，整檔重寫時佔位符可能被寫回你的真實檔案。請確認能接受後再開啟。"
@@ -579,7 +579,7 @@
     "themeDark": "月之暗面",
     "themeSystem": "跟隨系統",
     "importExport": "SQL 匯入匯出",
-    "importExportHint": "匯入/匯出資料庫 SQL 備份（僅支援匯入由 CC Switch 匯出的備份），便於備份或遷移。",
+    "importExportHint": "匯入/匯出資料庫 SQL 備份（僅支援匯入由 CC Switch Enhanced 匯出的備份），便於備份或遷移。",
     "exportConfig": "匯出 SQL 備份",
     "selectConfigFile": "選擇 SQL 檔案",
     "noFileSelected": "尚未選擇設定檔。",
@@ -659,15 +659,15 @@
         },
         "codexHistoryUnifyRestore": {
           "name": "Codex 工作階段統一還原備份",
-          "hint": "執行「還原備份」前留下的工作階段副本，CC Switch 不會再讀取。"
+          "hint": "執行「還原備份」前留下的工作階段副本，CC Switch Enhanced 不會再讀取。"
         },
         "codexHistoryProviderMigration": {
           "name": "Codex 工作階段分組遷移備份",
-          "hint": "工作階段分組遷移前留下的副本，CC Switch 不會再讀取。"
+          "hint": "工作階段分組遷移前留下的副本，CC Switch Enhanced 不會再讀取。"
         },
         "liveFirstWrite": {
           "name": "設定檔首次寫入備份",
-          "hint": "CC Switch 第一次改寫各用戶端設定檔前的原始檔案。刪除後無法再找回改寫前的原檔，下次寫入時會重新備份當時的檔案。"
+          "hint": "CC Switch Enhanced 第一次改寫各用戶端設定檔前的原始檔案。刪除後無法再找回改寫前的原檔，下次寫入時會重新備份當時的檔案。"
         },
         "hermes": {
           "name": "Hermes 設定備份",
@@ -679,7 +679,7 @@
         },
         "proxyLiveBackup": {
           "name": "舊版路由接管備份",
-          "hint": "升級時從舊版路由接管備份轉存出的設定副本，CC Switch 不會再讀取。"
+          "hint": "升級時從舊版路由接管備份轉存出的設定副本，CC Switch Enhanced 不會再讀取。"
         },
         "envVars": {
           "name": "環境變數清理備份",
@@ -909,7 +909,7 @@
     "windowBehavior": "視窗行為",
     "windowBehaviorHint": "設定視窗最小化與 Claude 外掛程式連動策略。",
     "launchOnStartup": "開機自動啟動",
-    "launchOnStartupDescription": "隨系統啟動自動執行 CC Switch",
+    "launchOnStartupDescription": "隨系統啟動自動執行 CC Switch Enhanced",
     "silentStartup": "靜默啟動",
     "silentStartupDescription": "程式啟動時不顯示主視窗，僅在系統匣執行",
     "autoLaunchFailed": "設定開機自動啟動失敗",
@@ -932,7 +932,7 @@
     "codexAuth": "Codex 應用增強",
     "codexQuotaProtection": {
       "title": "官方額度保護",
-      "help": "達到任一使用率門檻時暫停新的官方請求，第三方模型仍可使用。僅保護經過 CC Switch 本機路由的 Codex 官方請求。使用率直接讀取官方回應中自帶的額度資訊，正常使用時不會多發請求；只有剛開始使用或閒置約 5 分鐘後，才會先單獨查詢一次。查不到額度（網路問題、登入過期等）時照常放行，不會誤擋。已放行的請求和其他應用程式仍可能把額度用過門檻；暫停期間不會因正常額度耗盡而進入 Luna Reserve。",
+      "help": "達到任一使用率門檻時暫停新的官方請求，第三方模型仍可使用。僅保護經過 CC Switch Enhanced 本機路由的 Codex 官方請求。使用率直接讀取官方回應中自帶的額度資訊，正常使用時不會多發請求；只有剛開始使用或閒置約 5 分鐘後，才會先單獨查詢一次。查不到額度（網路問題、登入過期等）時照常放行，不會誤擋。已放行的請求和其他應用程式仍可能把額度用過門檻；暫停期間不會因正常額度耗盡而進入 Luna Reserve。",
       "thresholds": "暫停官方請求的使用率",
       "fiveHour": "五小時使用率（%）",
       "weekly": "每週使用率（%）",
@@ -957,7 +957,7 @@
     "codexStackClassicSubagentsDescription": "主、子 agent 不在同一家供應商時必須開啟，否則子 agent 收不到任務。",
     "codexStackClassicSubagentsForcedV2": "Codex 的 config.toml 裡開啟了 [features] multi_agent_v2，它比這個開關優先，開關不會生效",
     "codexSessionCompression": "壓縮 Codex 歷史對話",
-    "codexSessionCompressionDescription": "開啟後，Codex 每次啟動時會在背景把 7 天以上沒動過的對話檔案壓縮保存，明顯減少佔用的磁碟空間；在這些對話上繼續對話時 Codex 會自動解壓。CC Switch 照常顯示和統計壓縮過的對話，只是列表裡不顯示它們最後一則回覆的預覽。這是 Codex 還在開發中的功能，開啟後 Codex 每次啟動會顯示一條提示；需要較新版本的 Codex，重新啟動 Codex 後生效。關閉後不再壓縮，已壓縮的對話保持原樣",
+    "codexSessionCompressionDescription": "開啟後，Codex 每次啟動時會在背景把 7 天以上沒動過的對話檔案壓縮保存，明顯減少佔用的磁碟空間；在這些對話上繼續對話時 Codex 會自動解壓。CC Switch Enhanced 照常顯示和統計壓縮過的對話，只是列表裡不顯示它們最後一則回覆的預覽。這是 Codex 還在開發中的功能，開啟後 Codex 每次啟動會顯示一條提示；需要較新版本的 Codex，重新啟動 Codex 後生效。關閉後不再壓縮，已壓縮的對話保持原樣",
     "codexSessionCompressionUsage": "對話目錄目前佔用 {{size}}",
     "codexSessionCompressionFailed": "修改 Codex 對話壓縮設定失敗",
     "unifyCodexHistoryRestoreCompleted": "已按備份還原官方會話歷史（{{files}} 個會話檔案、{{rows}} 條索引記錄）",
@@ -1003,8 +1003,8 @@
       }
     },
     "configDirectoryDescription": "在 WSL 等環境使用 Claude Code 或 Codex 的時候，可手動指定為 WSL 裡的設定目錄，供應商資料與主環境保持一致。",
-    "appConfigDir": "CC Switch 設定目錄",
-    "appConfigDirDescription": "自訂 CC Switch 的設定儲存位置（指定至雲端同步資料夾即可雲端同步設定）",
+    "appConfigDir": "CC Switch Enhanced 設定目錄",
+    "appConfigDirDescription": "自訂 CC Switch Enhanced 的設定儲存位置（指定至雲端同步資料夾即可雲端同步設定）",
     "browsePlaceholderApp": "例如：C:\\Users\\Administrator\\.cc-switch",
     "claudeConfigDirDescription": "覆寫 Claude 設定目錄 (settings.json)。真正自訂目錄會在目錄內存放 Claude MCP 的 .claude.json；預設 ~/.claude 目錄仍使用 Claude 預設的 ~/.claude.json。",
     "codexConfigDirDescription": "覆寫 Codex 設定目錄。",
@@ -1028,6 +1028,7 @@
     "browseDirectory": "瀏覽目錄",
     "resetDefault": "還原預設目錄（需儲存後生效）",
     "checkForUpdates": "檢查更新",
+    "updatesDisabled": "此版本已停用更新",
     "updateTo": "更新至 v{{version}}",
     "updating": "更新中...",
     "checking": "檢查中...",
@@ -1045,7 +1046,7 @@
     "viewCurrentReleaseNotes": "檢視目前版本更新日誌",
     "officialWebsite": "官方網站",
     "github": "GitHub",
-    "starPrompt": "如果 CC Switch 幫到了你，請在 GitHub 點個 Star，這對我們意義重大",
+    "starPrompt": "如果 CC Switch Enhanced 幫到了你，請在 GitHub 點個 Star，這對我們意義重大",
     "starOnGithub": "去點 Star",
     "manualInstallCommands": "手動安裝指令",
     "manualUninstallCommands": "手動解除安裝指令",
@@ -1108,7 +1109,7 @@
     "toolUpgradeConfirmBtn": "確認更新",
     "toolUpgradeUnanchoredHint": "無法判定命令列實際使用的安裝位置；將執行預設更新指令（可能安裝至 PATH 中第一個 npm）。",
     "toolUpgradeUnmanagedTitle": "以下工具已略過更新",
-    "toolUpgradeUnmanagedDetail": "{{tool}}（{{path}}）不是透過 npm 或可辨識的安裝程式安裝的，CC Switch 無法判斷如何更新它。請使用你原本的安裝方式更新（例如 winget、Scoop 或重新執行官方安裝指令碼）。",
+    "toolUpgradeUnmanagedDetail": "{{tool}}（{{path}}）不是透過 npm 或可辨識的安裝程式安裝的，CC Switch Enhanced 無法判斷如何更新它。請使用你原本的安裝方式更新（例如 winget、Scoop 或重新執行官方安裝指令碼）。",
     "toolUpgradeDesktopManagedDetail": "這個 OpenCode CLI 由 OpenCode Desktop 隨附，並會隨 Desktop 應用程式一起更新。",
     "envBadge": {
       "wsl": "WSL",
@@ -1123,7 +1124,7 @@
     "importFailedError": "匯入設定失敗：{{message}}",
     "exportFailedError": "匯出設定失敗：",
     "restartRequired": "需要重新啟動應用程式",
-    "restartRequiredMessage": "修改 CC Switch 設定目錄後需要重新啟動應用程式才能生效，是否立即重新啟動？",
+    "restartRequiredMessage": "修改 CC Switch Enhanced 設定目錄後需要重新啟動應用程式才能生效，是否立即重新啟動？",
     "restartNow": "立即重新啟動",
     "restartLater": "稍後重新啟動",
     "restartFailed": "應用程式重新啟動失敗，請手動關閉後重新開啟。",
@@ -1172,13 +1173,13 @@
     "ipDiagnostics": {
       "title": "IP 檢測",
       "scope": "檢查所選網路路徑的出口資訊。取樣無法驗證 DNS 或瀏覽器隔離，也無法預測帳號限制。",
-      "exitScope": "這裡測的是 CC Switch 經所選路徑存取檢測服務時的出口，不一定等於其他應用程式的出口：直連模式下，Claude Code、Codex 等用戶端使用各自的代理設定；代理工具依網域分流時，存取 AI 服務和存取檢測服務也可能走不同節點。",
+      "exitScope": "這裡測的是 CC Switch Enhanced 經所選路徑存取檢測服務時的出口，不一定等於其他應用程式的出口：直連模式下，Claude Code、Codex 等用戶端使用各自的代理設定；代理工具依網域分流時，存取 AI 服務和存取檢測服務也可能走不同節點。",
       "route": "檢測網路",
       "saved": "已儲存的全域代理",
       "custom": "臨時代理",
       "proxyUrl": "臨時代理位址",
       "explicitRoute": "檢測透過此代理傳送，不修改已儲存的設定。代理失敗時不會退回直連。",
-      "systemRoute": "未指定代理：遵循 CC Switch 的系統代理行為，可能透過系統代理或直連。",
+      "systemRoute": "未指定代理：遵循 CC Switch Enhanced 的系統代理行為，可能透過系統代理或直連。",
       "settingsError": "無法讀取已儲存的代理，請重試或選擇臨時代理。",
       "privacy": "僅在點擊檢測後執行。請求 icanhazip.com 和 ipify.org，再將測得的 IP 提交給 ipwho.is 查詢位置及網路資訊。",
       "run": "檢測 IP",
@@ -1238,7 +1239,7 @@
     "deleteSessionHint": "請在 WorkBuddy 中刪除，以同時更新它的工作階段清單和歷史紀錄。",
     "empty": {
       "title": "尚未新增 WorkBuddy 供應商",
-      "description": "CC Switch 把供應商作為自訂模型寫進 ~/.workbuddy/models.json，不會改動你在 WorkBuddy 中新增的模型，因此無需匯入。點擊右上角的 +，從預設或自訂設定新增供應商。"
+      "description": "CC Switch Enhanced 把供應商作為自訂模型寫進 ~/.workbuddy/models.json，不會改動你在 WorkBuddy 中新增的模型，因此無需匯入。點擊右上角的 +，從預設或自訂設定新增供應商。"
     },
     "form": {
       "providerKeyHint": "只能使用小寫字母、數字和連字號，用來標記 models.json 裡哪些項目屬於這個供應商。",
@@ -1374,7 +1375,7 @@
     },
     "current": {
       "readFailed": "無法讀取 Pi 供應商設定",
-      "stateUnavailableHint": "CC Switch 讀取到 Pi 供應商設定前，供應商變更會暫時停用。"
+      "stateUnavailableHint": "CC Switch Enhanced 讀取到 Pi 供應商設定前，供應商變更會暫時停用。"
     },
     "prompts": {
       "globalTab": "提示庫",
@@ -1427,7 +1428,7 @@
       "libraryLabel": "Pi 的提示庫",
       "systemFilesLabel": "Pi 的系統提示檔案",
       "templatesLabel": "Pi 的提示詞範本",
-      "externalTitle": "AGENTS.md 在 CC Switch 之外改過",
+      "externalTitle": "AGENTS.md 在 CC Switch Enhanced 之外改過",
       "externalDetail": "內容（{{size}}）和提示庫裡的每一條都不同，所以沒有哪條顯示為已啟用；啟用別的之前會先存進提示庫。",
       "saveToLibrary": "存進提示庫",
       "reloadAfterDelete": "已開啟的 Pi 閒置時執行 /reload 後生效。",
@@ -1514,7 +1515,7 @@
     "expandContent": "展開完整內容",
     "collapseContent": "收起",
     "helpTitle": "工作階段從哪裡來",
-    "helpBody": "CC Switch 讀取各個應用保存在本機的工作階段記錄，位置見右上角 ⋯ 裡的「工作階段記錄在哪裡」。Claude Desktop 沒有單獨的工作階段記錄。",
+    "helpBody": "CC Switch Enhanced 讀取各個應用保存在本機的工作階段記錄，位置見右上角 ⋯ 裡的「工作階段記錄在哪裡」。Claude Desktop 沒有單獨的工作階段記錄。",
     "moreActions": "工作階段的更多操作",
     "refreshList": "重新整理列表",
     "listRefreshed": "已重新整理工作階段列表",
@@ -1522,7 +1523,7 @@
     "preferredTerminal": "偏好終端機",
     "whereMenu": "工作階段記錄在哪裡",
     "whereTitle": "工作階段記錄在哪裡",
-    "whereLead": "CC Switch 從這些位置讀取工作階段。Claude Desktop 沒有單獨的工作階段記錄。",
+    "whereLead": "CC Switch Enhanced 從這些位置讀取工作階段。Claude Desktop 沒有單獨的工作階段記錄。",
     "whereNote": "在設定裡改過設定目錄的應用，按改過的目錄讀取。",
     "appPrefix": "應用：",
     "chooseApp": "選擇應用",
@@ -1569,7 +1570,7 @@
     "hermesLimit": "Hermes 只顯示最近 500 個工作階段",
     "emptyApp": "還沒有 {{app}} 的工作階段記錄",
     "emptyAll": "還沒有工作階段記錄",
-    "emptyAppHint": "CC Switch 讀取 {{path}} 下的工作階段資料",
+    "emptyAppHint": "CC Switch Enhanced 讀取 {{path}} 下的工作階段資料",
     "emptySearch": "沒有標題、目錄或首末訊息符合「{{query}}」的工作階段",
     "clearSearchAction": "清除搜尋",
     "emptySearchEnableContent": "搜尋訊息內文",
@@ -1816,49 +1817,49 @@
       "tokenplus": "TokenPlus，讓 AI 程式開發更穩、更省、更省心：一個 Key 暢用多家模型，智慧切換保障穩定、價格優選與快取最佳化節省成本，帳單、團隊和資料安全一站管理。",
       "kimi": "Kimi 新使用者首次成功儲值，即可獲贈儲值金額 10% 的 API 額度，最高贈送 ¥1000。",
       "a6api": "A6API 是一家 Token 聚合站，內建即時價格排行自動篩選全網最低價，滑順穩定不卡頓，簡易操作省去比價繁瑣，註冊獲得體驗金！",
-      "sudocode": "SudoCode 讓 Claude Code 與 Codex 共用一個 API 入口，主控台依模型列出每次請求的 Token 用量與費用。CC Switch 使用者註冊後加入 QQ 群 1030742788，即可領取價值人民幣 ¥10 的日卡。",
-      "packycode": "PackyCode 是 CC Switch 的官方合作夥伴，使用此連結註冊並在儲值時填寫「cc-switch」優惠碼，可以享受 9 折優惠",
-      "apikeyfun": "APIKEY.FUN 為 CC Switch 的使用者提供了特別優惠，透過專屬連結註冊，可享受最高儲值永久 95 折優惠。",
-      "apinebula": "APINEBULA 為 CC Switch 使用者提供特別優惠：使用專屬連結註冊並在儲值時填寫「ccswitch」優惠碼，可享 9 折優惠。",
+      "sudocode": "SudoCode 讓 Claude Code 與 Codex 共用一個 API 入口，主控台依模型列出每次請求的 Token 用量與費用。CC Switch Enhanced 使用者註冊後加入 QQ 群 1030742788，即可領取價值人民幣 ¥10 的日卡。",
+      "packycode": "PackyCode 是 CC Switch Enhanced 的官方合作夥伴，使用此連結註冊並在儲值時填寫「cc-switch」優惠碼，可以享受 9 折優惠",
+      "apikeyfun": "APIKEY.FUN 為 CC Switch Enhanced 的使用者提供了特別優惠，透過專屬連結註冊，可享受最高儲值永久 95 折優惠。",
+      "apinebula": "APINEBULA 為 CC Switch Enhanced 使用者提供特別優惠：使用專屬連結註冊並在儲值時填寫「ccswitch」優惠碼，可享 9 折優惠。",
       "patewayai": "PatewayAI 是一家面向資深 AI 開發者的 API 中轉服務商，完整支援 Claude、GPT 系列以及各類中國主流模型。所有模型均來自官方高品質渠道，絕無稀釋、絕無偽造，計費明細透明可查。經濟模式低至 0.5 折，透過此連結註冊即可獲得免費 1 美元試用額度，還可參與不定時行銷活動領取免費額度。平台同時支援企業級並行、專屬管理後台、正式合約與發票，並提供最高 150 美元的雙向邀請儲值推薦獎勵。",
       "claudecn": "ClaudeCN 是一家實體企業營運的企業級 AI 中繼平台，支援企業採購流程，可對公打款、簽約，服務合規有保障。",
-      "runapi": "RunAPI 為 CC Switch 的使用者提供了特別福利，透過此連結註冊，首次儲值即可享受 9 折優惠。",
+      "runapi": "RunAPI 為 CC Switch Enhanced 的使用者提供了特別福利，透過此連結註冊，首次儲值即可享受 9 折優惠。",
       "opencode_go": "OpenCode Go 提供多款程式設計模型的訂閱服務，可透過此連結查看方案詳情並訂閱。",
       "dmxapi": "Claude Code 專屬模型 3.4 折優惠進行中！",
-      "cubence": "Cubence 是 CC Switch 的官方合作夥伴，使用此連結註冊並在儲值時填寫「CCSWITCH」優惠碼，每次儲值均可享受 9 折優惠",
+      "cubence": "Cubence 是 CC Switch Enhanced 的官方合作夥伴，使用此連結註冊並在儲值時填寫「CCSWITCH」優惠碼，每次儲值均可享受 9 折優惠",
       "aigocode": "訂閱制 AI 程式設計平台，不只按 token 計費。一個帳號包月暢用 Claude Code、Codex、Gemini，中國境內直連、回應快。透過此連結訂閱額外贈送 10% 額度！",
-      "rightcode": "RightCode 是 CC Switch 的官方合作夥伴，使用此連結註冊每次儲值均可贈送 5% 額外額度！",
-      "aicodemirror": "AICodeMirror 是 CC Switch 的官方合作夥伴，使用此連結註冊可享受 8 折優惠！",
-      "aicoding": "AI Coding 為 CC Switch 的使用者提供了特殊優惠，首次儲值可以享受 9 折優惠！",
-      "crazyrouter": "CrazyRouter 為 CC Switch 的使用者提供了特殊優惠，首次儲值贈送 30% 額外額度！",
-      "sssaicode": "SSAI Code 為 CC Switch 的使用者提供了特殊優惠，每次儲值贈送額外 $10 額度！",
-      "siliconflow": "矽基流動是 CC Switch 的官方合作夥伴",
-      "ucloud": "優雲智算為 CC Switch 的使用者提供了特殊優惠，透過此連結註冊，可以獲得 5 元平台體驗金！",
-      "micu": "Micu 是 CC Switch 的官方合作夥伴",
-      "shengsuanyun": "勝算雲為 CC Switch 的使用者提供了特別福利，使用此連結註冊的新使用者可獲 10 元模力及首儲 10% 贈送！",
-      "doubaoseed": "豆包大模型為 CC Switch 的使用者提供了專屬福利：透過此連結註冊即可取得豆包全系列文本模型 50 萬 tokens 推理額度以及 Seedance 2.0 的 500 萬 tokens 免費額度",
-      "volcengine_agentplan": "火山方舟 Agent Plan 為 CC Switch 的使用者提供了專屬福利：透過此連結訂閱方舟 Agent Plan，新客戶首兩個月享 2.5 折優惠，再用專屬邀請碼 6J6FV5N2 領取獎勵疊加 9.5 折，低至 9.4 元/月！",
-      "volcengine_codingplan": "火山方舟 Coding Plan 為 CC Switch 的使用者提供了專屬福利：透過此連結訂閱方舟 Coding Plan，新客戶首兩個月享 2.5 折優惠，再用專屬邀請碼 6J6FV5N2 領取獎勵疊加 9.5 折，低至 9.4 元/月！",
+      "rightcode": "RightCode 是 CC Switch Enhanced 的官方合作夥伴，使用此連結註冊每次儲值均可贈送 5% 額外額度！",
+      "aicodemirror": "AICodeMirror 是 CC Switch Enhanced 的官方合作夥伴，使用此連結註冊可享受 8 折優惠！",
+      "aicoding": "AI Coding 為 CC Switch Enhanced 的使用者提供了特殊優惠，首次儲值可以享受 9 折優惠！",
+      "crazyrouter": "CrazyRouter 為 CC Switch Enhanced 的使用者提供了特殊優惠，首次儲值贈送 30% 額外額度！",
+      "sssaicode": "SSAI Code 為 CC Switch Enhanced 的使用者提供了特殊優惠，每次儲值贈送額外 $10 額度！",
+      "siliconflow": "矽基流動是 CC Switch Enhanced 的官方合作夥伴",
+      "ucloud": "優雲智算為 CC Switch Enhanced 的使用者提供了特殊優惠，透過此連結註冊，可以獲得 5 元平台體驗金！",
+      "micu": "Micu 是 CC Switch Enhanced 的官方合作夥伴",
+      "shengsuanyun": "勝算雲為 CC Switch Enhanced 的使用者提供了特別福利，使用此連結註冊的新使用者可獲 10 元模力及首儲 10% 贈送！",
+      "doubaoseed": "豆包大模型為 CC Switch Enhanced 的使用者提供了專屬福利：透過此連結註冊即可取得豆包全系列文本模型 50 萬 tokens 推理額度以及 Seedance 2.0 的 500 萬 tokens 免費額度",
+      "volcengine_agentplan": "火山方舟 Agent Plan 為 CC Switch Enhanced 的使用者提供了專屬福利：透過此連結訂閱方舟 Agent Plan，新客戶首兩個月享 2.5 折優惠，再用專屬邀請碼 6J6FV5N2 領取獎勵疊加 9.5 折，低至 9.4 元/月！",
+      "volcengine_codingplan": "火山方舟 Coding Plan 為 CC Switch Enhanced 的使用者提供了專屬福利：透過此連結訂閱方舟 Coding Plan，新客戶首兩個月享 2.5 折優惠，再用專屬邀請碼 6J6FV5N2 領取獎勵疊加 9.5 折，低至 9.4 元/月！",
       "byteplus": "透過此連結註冊即可取得每個模型 50 萬 tokens 的免費推理額度。",
       "subrouter": "SubRouter 是中轉站聚合平台，一個 Key 可接入多個模型與供應商。",
       "qiniu": "七牛雲是多協定 AI 中轉平台，一個 Key 即可呼叫原生 Claude、GPT、Gemini 模型，相容 Anthropic、OpenAI、Gemini 多種介面。",
-      "haoai": "hao.ai 是面向開發者與團隊的高速、穩定大模型統一 API 閘道：一個 Key 即可接入 GPT、Claude、Grok 等主流模型，相容 OpenAI、Anthropic 協定，提供模型路由、故障回退與完整呼叫日誌，價格低至官方參考價的 1.5 折。CC Switch 使用者透過此連結註冊，首單可享 5% 贈送額度！",
-      "stringai": "弦界 StringAI 是高性價比、高效穩定的模型 API 平台，一站式接入 AI 程式設計、圖像生成、語音合成和影片生成四大能力。CC Switch 使用者專屬福利：透過此連結註冊，首儲 3.74 美元送 3.74 美元額外獎勵額度！",
-      "fenno": "Fenno.ai 是穩定高效的 API 中轉服務商，可接入多種主流模型。CC Switch 使用者專屬福利：透過此連結訂閱 1.99 刀 /50 刀額度的 Trial 方案，有效期 7 天！",
-      "teamorouter": "TeamoRouter 讓 Claude Code 一把 Key 直接使用 Opus 5.5、Sonnet 5.5、Fable 5.1，Opus 5.5 約為官方價 2.8 折，按量計費，原生 Anthropic 協定。CC Switch 使用者透過此連結註冊，首次儲值 $10 / $20 / $50 額外多送 10% 額度！",
+      "haoai": "hao.ai 是面向開發者與團隊的高速、穩定大模型統一 API 閘道：一個 Key 即可接入 GPT、Claude、Grok 等主流模型，相容 OpenAI、Anthropic 協定，提供模型路由、故障回退與完整呼叫日誌，價格低至官方參考價的 1.5 折。CC Switch Enhanced 使用者透過此連結註冊，首單可享 5% 贈送額度！",
+      "stringai": "弦界 StringAI 是高性價比、高效穩定的模型 API 平台，一站式接入 AI 程式設計、圖像生成、語音合成和影片生成四大能力。CC Switch Enhanced 使用者專屬福利：透過此連結註冊，首儲 3.74 美元送 3.74 美元額外獎勵額度！",
+      "fenno": "Fenno.ai 是穩定高效的 API 中轉服務商，可接入多種主流模型。CC Switch Enhanced 使用者專屬福利：透過此連結訂閱 1.99 刀 /50 刀額度的 Trial 方案，有效期 7 天！",
+      "teamorouter": "TeamoRouter 讓 Claude Code 一把 Key 直接使用 Opus 5.5、Sonnet 5.5、Fable 5.1，Opus 5.5 約為官方價 2.8 折，按量計費，原生 Anthropic 協定。CC Switch Enhanced 使用者透過此連結註冊，首次儲值 $10 / $20 / $50 額外多送 10% 額度！",
       "ppio": "PPIO 是中國領先的獨立 Agentic Cloud 服務商，一個 API Key 調用全部旗艦開源模型。透過此連結註冊並完成實名認證，即可獲得 ¥10 代金券。",
       "xycai": "XycAi 企業級 Token 工廠：200+ 全球模型一鍵接入，SLA 自動賠付，異常快取 100% 退還！",
       "9527code": "9527 CODE 是企業級滿血 AI 中轉平台，為 Claude Code、Codex 等主流模型提供高速穩定的中轉服務。持續營運一年，服務穩定性達 99.9%，提供 7×24 小時人工技術支援。新人福利聯絡客服贈送體驗額度，推薦返現無上限！",
       "soleapi": "SoleAPI 是面向開發者與企業的 AI 模型閘道，一個 API Key 直達 Claude、GPT、Gemini 等 30+ 主流模型，原生相容 OpenAI 與 Anthropic 協定，智慧選路毫秒級故障切換，可用性 99.99%，7×24 技術支援。透過專屬連結註冊即送體驗額度，邀請好友儲值持續返現！",
       "fluxa": "FluxA 與百度智能雲聯合推出 AgenticPlan，讓 AI Agent 能自主購買、管理和使用模型、API 與工具。內含百度千帆 TokenPlan，低至 6 折，可使用 DeepSeek V4、GLM 5.2、Kimi 等旗艦模型，並獲贈 FluxA AgentMarket API 呼叫額度，解鎖搜尋、資料抓取、社群媒體、金融、加密、生圖、影片等 13000+ 付費 API。",
       "88api": "88API 是由香港企業營運的一站式多模型 API 平台，透過統一介面接入文字、圖片、語音和影片模型，支援國際主流付款方式，可開立發票，提供企業級穩定服務。透過專屬連結註冊可獲得專屬贈送額度！",
-      "modelflare": "Modelflare 是穩定、低成本的 AI 模型閘道，一個 Key 即可呼叫 GPT、Claude、Gemini、Grok 等主流模型。CC Switch 使用者專享福利：首次儲值使用優惠碼「CCSWITCH」可享 9 折優惠！",
+      "modelflare": "Modelflare 是穩定、低成本的 AI 模型閘道，一個 Key 即可呼叫 GPT、Claude、Gemini、Grok 等主流模型。CC Switch Enhanced 使用者專享福利：首次儲值使用優惠碼「CCSWITCH」可享 9 折優惠！",
       "alltokens": "AllTokens 秉持「穩定為基，真實為本」，致力於讓每一次 AI 呼叫都穩定、真實、值得託付：服務可靠、計費透明，一個平台接入 GPT、Claude、Gemini、Grok、DeepSeek、GLM、Kimi 等主流模型，按量計費、支援額度上限。註冊即送 1 美元體驗金！",
       "alltokens_si": "AllTokens SI 秉持「穩定為基，真實為本」，是專為企業打造的 AI Token 中轉與團隊協作平台：成員、金鑰、用量與餘額統一納入企業控制台，以清晰的權限與額度設定，讓團隊協作有據可查、安心可控。",
-      "openmodel": "OpenModel 為 Codex 和 Claude Code 提供客戶端專屬折扣，所支援的模型透過 Codex 呼叫最高優惠 90%、透過 Claude Code 呼叫最高優惠 60%。CC Switch 使用者透過此連結註冊並使用優惠碼「cc-switch」，即可享受首次儲值九折優惠！",
-      "grooroute": "GrooRoute Pro 是可靠流暢的 AI API 中轉服務平台，接入 OpenAI、Claude、DeepSeek 等主流大模型，支援按量計費與訂閱方案。CC Switch 使用者透過此連結註冊即可獲得免費 5 元體驗額度！",
-      "buytoken": "BuyToken 提供 Claude Code、Codex、DeepSeek 等各類中轉服務，支援企業級並發、可極速開票，專注做穩定長久站。CC Switch 使用者透過此連結註冊可得 3 元體驗額度，首充享 9 折！",
-      "vapi": "V-API 是三年老品牌，為個人、開發者和企業提供穩定、快速、安全的高品質大語言模型 API 服務，支援合約簽署、正規開票（普票 / 專票）。CC Switch 使用者透過此連結註冊，首單立減 2 元並享 9 折優惠！",
+      "openmodel": "OpenModel 為 Codex 和 Claude Code 提供客戶端專屬折扣，所支援的模型透過 Codex 呼叫最高優惠 90%、透過 Claude Code 呼叫最高優惠 60%。CC Switch Enhanced 使用者透過此連結註冊並使用優惠碼「cc-switch」，即可享受首次儲值九折優惠！",
+      "grooroute": "GrooRoute Pro 是可靠流暢的 AI API 中轉服務平台，接入 OpenAI、Claude、DeepSeek 等主流大模型，支援按量計費與訂閱方案。CC Switch Enhanced 使用者透過此連結註冊即可獲得免費 5 元體驗額度！",
+      "buytoken": "BuyToken 提供 Claude Code、Codex、DeepSeek 等各類中轉服務，支援企業級並發、可極速開票，專注做穩定長久站。CC Switch Enhanced 使用者透過此連結註冊可得 3 元體驗額度，首充享 9 折！",
+      "vapi": "V-API 是三年老品牌，為個人、開發者和企業提供穩定、快速、安全的高品質大語言模型 API 服務，支援合約簽署、正規開票（普票 / 專票）。CC Switch Enhanced 使用者透過此連結註冊，首單立減 2 元並享 9 折優惠！",
       "ospreyai": "ACS OspreyAI 是面向開發者和企業的一站式多模型 API 服務平台。一個 API Key 即可呼叫 Claude、Gemini、GPT、GLM、Kimi、Qwen、DeepSeek、騰訊混元等國內外主流模型。平台相容 OpenAI、Anthropic 等主流 API 協定，也可用於 Claude Code、Codex、OpenCode、Pi、Hermes 等主流 AI 工具。海外模型較官方價格可節省 20%—40%，國內模型可節省 30%—50%。支援統一儲值、統一帳單、用量查詢和模型靈活切換，適用於 AI 應用開發、內容生產及自動化工作流程等場景。透過此連結建立帳號，即可獲取優惠，快速接入國內外主流大模型。"
     },
     "presets": {
@@ -2159,8 +2160,8 @@
     "remove": {
       "titleOne": "刪除帳號「{{login}}」？",
       "titleAll": "刪除全部 {{service}} 帳號？",
-      "leadOne": "會刪除這個帳號儲存在 CC Switch 裡的登入憑證，無法復原。",
-      "leadAll": "會刪除這 {{count}} 個帳號儲存在 CC Switch 裡的登入憑證，無法復原。",
+      "leadOne": "會刪除這個帳號儲存在 CC Switch Enhanced 裡的登入憑證，無法復原。",
+      "leadAll": "會刪除這 {{count}} 個帳號儲存在 CC Switch Enhanced 裡的登入憑證，無法復原。",
       "brokenOne": "這些供應商會無法使用，直到重新登入或改選別的帳號：",
       "brokenAll": "這些供應商會無法使用，直到重新登入：",
       "moved": "這些供應商用的是預設帳號，刪除後改用新的預設帳號：",
@@ -2323,7 +2324,7 @@
     "headerName": "請求標頭",
     "headerValue": "值",
     "headerNamePlaceholder": "X-Title",
-    "headerValuePlaceholder": "CC Switch",
+    "headerValuePlaceholder": "CC Switch Enhanced",
     "removeHeader": "刪除請求標頭",
     "noHeaders": "暫無自訂請求標頭",
     "extraOptions": "額外選項",
@@ -2619,11 +2620,11 @@
     "modelsDevDefaultHint": "預設展示最新發布的 {{shown}} 個模型（共 {{total}} 個），輸入關鍵字可全量搜尋",
     "modelsDevAutoSync": {
       "title": "自動同步 models.dev 定價",
-      "description": "開啟後，CC Switch 會在啟動時定期擷取所選模型的最新價格，並儲存到本機定價檔案。",
+      "description": "開啟後，CC Switch Enhanced 會在啟動時定期擷取所選模型的最新價格，並儲存到本機定價檔案。",
       "enabled": "已開啟",
       "disabled": "已關閉",
       "enableConfirmTitle": "開啟自動同步定價？",
-      "enableConfirmMessage": "開啟後，CC Switch 會在啟動時定期從 models.dev 更新所選模型的價格（最多每 6 小時一次）。相同模型 ID 的軟體內建價格和手動設定價格都會被覆寫。",
+      "enableConfirmMessage": "開啟後，CC Switch Enhanced 會在啟動時定期從 models.dev 更新所選模型的價格（最多每 6 小時一次）。相同模型 ID 的軟體內建價格和手動設定價格都會被覆寫。",
       "enableConfirmAction": "開啟自動同步",
       "configure": "選擇模型",
       "configureTitle": "選擇自動同步定價的模型",
@@ -2793,7 +2794,7 @@
     "sources": {
       "scanTitle": "自動掃描工作階段日誌",
       "scanHelpTitle": "工作階段日誌是什麼",
-      "scanHelp": "各應用程式寫在本機的工作階段記錄。CC Switch 從中讀取用量，不開路由也有資料。",
+      "scanHelp": "各應用程式寫在本機的工作階段記錄。CC Switch Enhanced 從中讀取用量，不開路由也有資料。",
       "coverage": "涵蓋 {{total}} 個應用程式：{{apps}}",
       "cadenceOn": "啟動時掃描一次，背景每 10 分鐘一次；開啟用量頁時立即掃描，之後依所選間隔掃描",
       "cadenceOff": "自動掃描已關閉，只在點「立即同步」時掃描",
@@ -2934,7 +2935,7 @@
   },
   "dbUpgrade": {
     "title": "資料庫版本過新",
-    "description": "目前資料庫由較新版本的 CC Switch 建立，需要升級應用後才能繼續使用。升級不會刪除你的資料。",
+    "description": "目前資料庫由較新版本的 CC Switch Enhanced 建立，需要升級應用後才能繼續使用。升級不會刪除你的資料。",
     "versionInfo": "資料庫版本 v{{db}} · 應用支援 v{{supported}}",
     "dbPath": "資料庫檔案",
     "checking": "正在檢查可用更新…",
@@ -3110,7 +3111,7 @@
     "name": "名稱",
     "namePlaceholder": "例如 團隊編碼規範",
     "description": "說明",
-    "descriptionPlaceholder": "選填，只在 CC Switch 裡顯示",
+    "descriptionPlaceholder": "選填，只在 CC Switch Enhanced 裡顯示",
     "content": "正文",
     "contentPlaceholder": "# {{filename}}\n\n用 Markdown 寫給 {{appName}} 的長期說明…",
     "loadFailed": "載入提示詞失敗",
@@ -3170,7 +3171,7 @@
     "deleteBlocked": "啟用中的不能刪除，先停用",
     "emptyTitle": "{{app}} 還沒有提示詞",
     "emptyTarget": "啟用的那條會寫進 {{path}}。",
-    "emptyFile": "{{path}} 裡已有 {{size}} 內容，還不在 CC Switch 裡",
+    "emptyFile": "{{path}} 裡已有 {{size}} 內容，還不在 CC Switch Enhanced 裡",
     "importExisting": "匯入現有內容",
     "formDescription": "名稱、說明和寫進 {{file}} 的正文",
     "requiredMark": "（必填）",
@@ -3211,7 +3212,7 @@
       "savedActive": "已儲存「{{name}}」，已覆寫 {{path}}",
       "savedActivePi": "已儲存「{{name}}」，已寫入 AGENTS.md",
       "deleted": "已刪除「{{name}}」",
-      "deletedSub": "只從 CC Switch 裡刪除，{{path}} 沒有改動",
+      "deletedSub": "只從 CC Switch Enhanced 裡刪除，{{path}} 沒有改動",
       "deletedPiSub": "只從提示庫刪除，AGENTS.md 沒有改動",
       "restored": "已恢復「{{name}}」",
       "imported": "已匯入 {{path}} 的內容，檔案沒有改動",
@@ -3528,7 +3529,7 @@
     "installSuccess": "技能 {{name}} 已安裝",
     "installFailed": "安裝失敗",
     "uninstallSuccess": "技能 {{name}} 已解除安裝",
-    "uninstallPiPreserved": "無法確認該 Pi 副本由 CC Switch 管理，已保留：{{path}}",
+    "uninstallPiPreserved": "無法確認該 Pi 副本由 CC Switch Enhanced 管理，已保留：{{path}}",
     "uninstallPiCleanupIncomplete": "Pi 清理未能完成，請手動檢查 Pi Skills 目錄中是否有殘留副本。",
     "uninstallFailed": "解除安裝失敗",
     "update": "更新",
@@ -3640,10 +3641,10 @@
     "noInstalledDescription": "從儲存庫發現並安裝技能，或匯入已有的技能",
     "discover": "發現技能",
     "import": "匯入已有",
-    "importDescription": "選擇要匯入至 CC Switch 統一管理的技能",
+    "importDescription": "選擇要匯入至 CC Switch Enhanced 統一管理的技能",
     "importSuccess": "成功匯入 {{count}} 個技能",
     "importSelected": "匯入已選 ({{count}})",
-    "noUnmanagedFound": "未發現需要匯入的技能。所有技能已在 CC Switch 統一管理中。",
+    "noUnmanagedFound": "未發現需要匯入的技能。所有技能已在 CC Switch Enhanced 統一管理中。",
     "unmanagedAvailable": "發現可匯入的技能",
     "foundIn": "發現於",
     "local": "本地",
@@ -3699,7 +3700,7 @@
       "resyncPartial": "{{count}} 個應用沒有同步完整：{{apps}}",
       "resyncSkillItem": "{{directory}}：{{error}}",
       "locationTitle": "主副本放在",
-      "locationCcSwitch": "CC Switch 目錄",
+      "locationCcSwitch": "CC Switch Enhanced 目錄",
       "locationUnified": "通用目錄",
       "openFolder": "打開",
       "openFolderAria": "打開 {{path}}",
@@ -3707,7 +3708,7 @@
       "move": "移動並切換",
       "moving": "正在移動…",
       "moveConfirmTitle": "把 {{count}} 個 Skill 移到 {{path}}？",
-      "moveConfirmBody": "會逐個移動主副本，再讓各應用裡的連結指向新位置。移動完成前請不要退出 CC Switch。",
+      "moveConfirmBody": "會逐個移動主副本，再讓各應用裡的連結指向新位置。移動完成前請不要退出 CC Switch Enhanced。",
       "moveConfirmButton": "移動並切換",
       "moveDone": "已把 {{count}} 個 Skill 移到 {{path}}",
       "movePartial": "移動了 {{migrated}} 個 Skill，{{errors}} 個失敗，請查看日誌",
@@ -3723,7 +3724,7 @@
   },
   "deeplink": {
     "confirmImport": "確認匯入供應商設定",
-    "confirmImportDescription": "以下設定將匯入至 CC Switch",
+    "confirmImportDescription": "以下設定將匯入至 CC Switch Enhanced",
     "importPrompt": "匯入提示詞",
     "importPromptDescription": "請確認是否匯入此系統提示詞",
     "importMcp": "匯入 MCP Servers",
@@ -3990,7 +3991,7 @@
         "authTitle": "Codex 可能仍快取著切換前的帳號；重新啟動背景服務才能載入新登入",
         "title": "Codex 還在用舊的模型清單，切換後的模型不會出現",
         "unverifiedTitle": "切換前就開著的 Codex 可能還在用之前的帳號或模型清單",
-        "unverifiedHint": "CC Switch 看不到桌面版和編輯器擴充功能是否在執行；沒開著的話直接關掉這則提示即可。",
+        "unverifiedHint": "CC Switch Enhanced 看不到桌面版和編輯器擴充功能是否在執行；沒開著的話直接關掉這則提示即可。",
         "daemon": "命令列：重開 codex 不夠，要重新啟動背景的守護行程。",
         "others": "桌面版：要完全結束再重開（macOS 上按 ⌘Q，只關視窗不行）；編輯器擴充功能要重開編輯器視窗。",
         "restart": "重新啟動 Codex 守護行程",
@@ -4063,7 +4064,7 @@
     "unreachable": "{{providerName}} 無法連通: {{message}}",
     "unreachableHint": "無法建立連線（DNS / 連線 / TLS / 逾時）。請檢查 base_url 與網路。",
     "hint": {
-      "blocked": "系統拒絕了這次連線，通常是防火牆或安全軟體攔截了 CC Switch。請在防火牆裡允許 CC Switch 連網，連線區域網路位址也需要放行。",
+      "blocked": "系統拒絕了這次連線，通常是防火牆或安全軟體攔截了 CC Switch Enhanced。請在防火牆裡允許 CC Switch Enhanced 連網，連線區域網路位址也需要放行。",
       "refused": "位址可以到達，但這個連接埠上沒有服務在執行。請確認服務已經啟動、連接埠填寫正確。",
       "timeout": "連線逾時。請檢查網路和位址是否正確；也可能是防火牆或安全軟體攔截了連線但沒有回應。",
       "dns": "網域名稱解析失敗。請檢查位址裡的網域有沒有寫錯，或者網路、DNS 是否正常。",
@@ -4073,12 +4074,12 @@
   },
   "backgroundTask": {
     "updateCheckFailed": {
-      "title": "檢查 CC Switch 更新失敗",
-      "description": "CC Switch 啟動時會存取 dl.ccswitch.io（備用 github.com）查詢有沒有新版本，這次沒有成功：{{detail}}。不影響其他功能；如果是網路或防火牆攔截了，可以忽略。"
+      "title": "檢查 CC Switch Enhanced 更新失敗",
+      "description": "CC Switch Enhanced 啟動時會存取 dl.ccswitch.io（備用 github.com）查詢有沒有新版本，這次沒有成功：{{detail}}。不影響其他功能；如果是網路或防火牆攔截了，可以忽略。"
     },
     "modelsDevSyncFailed": {
       "title": "同步模型定價失敗",
-      "description": "CC Switch 會定期從 models.dev 取得模型價格，用來計算用量費用，這次沒有成功：{{detail}}。不影響其他功能。"
+      "description": "CC Switch Enhanced 會定期從 models.dev 取得模型價格，用來計算用量費用，這次沒有成功：{{detail}}。不影響其他功能。"
     },
     "networkError": "連不上伺服器",
     "mute": "不再提示",
@@ -4405,7 +4406,7 @@
     "appsTitle": "應用：安裝、升級、在側欄顯示哪些",
     "appsHasUpdate": "應用 · 有可用更新",
     "settings": "設定",
-    "settingsHasUpdate": "設定 · CC Switch 有新版本",
+    "settingsHasUpdate": "設定 · CC Switch Enhanced 有新版本",
     "mode": {
       "route": "路由",
       "stack": "聚合"
@@ -4431,9 +4432,9 @@
     "columnVersion": "版本",
     "columnVisible": "顯示",
     "visibleHelp": "關掉後，這個應用不再出現在側欄、系統匣選單、MCP / Skills 的應用欄，以及提示詞和工作階段的應用下拉選單裡。只是不顯示：它的供應商、MCP 等設定都還在，它自己的設定檔也不會被改動。",
-    "desktopHelp": "Claude Desktop 是桌面應用，不能在這裡安裝或升級；CC Switch 透過它的設定檔接入。",
-    "workbuddyHelp": "WorkBuddy 是桌面應用程式，無法在這裡安裝或升級，它會自行更新；CC Switch 透過它的設定檔（~/.workbuddy/models.json）接入。",
-    "zcodeHelp": "ZCode 是桌面應用程式，無法在此安裝或升級，由它自行更新。CC Switch 透過設定檔（~/.zcode/v2/provider_config.json）與它對接。",
+    "desktopHelp": "Claude Desktop 是桌面應用，不能在這裡安裝或升級；CC Switch Enhanced 透過它的設定檔接入。",
+    "workbuddyHelp": "WorkBuddy 是桌面應用程式，無法在這裡安裝或升級，它會自行更新；CC Switch Enhanced 透過它的設定檔（~/.workbuddy/models.json）接入。",
+    "zcodeHelp": "ZCode 是桌面應用程式，無法在此安裝或升級，由它自行更新。CC Switch Enhanced 透過設定檔（~/.zcode/v2/provider_config.json）與它對接。",
     "desktopUnsupported": "目前系統不支援",
     "desktopConnected": "已接入",
     "desktopNotConnected": "未接入",
@@ -4547,18 +4548,18 @@
       "routeTitle": "讓 {{app}} 使用路由模式？",
       "stackTitle": "讓 {{app}} 使用聚合模式？",
       "switchTitle": "把 {{app}} 從「{{from}}」切換到「{{to}}」？",
-      "routeLead": "請求會先經過本機的 CC Switch，再轉給你選的供應商。",
+      "routeLead": "請求會先經過本機的 CC Switch Enhanced，再轉給你選的供應商。",
       "stackLead": "預設供應商承接不帶前綴的請求。",
       "routeTo": "路由到",
       "stackDefault": "預設供應商",
       "officialOption": "{{name}}（官方）",
       "stackOfficialNote": "如果你在用官方訂閱，請把官方帳號設為預設供應商。",
-      "routeNoteFile": "會改寫 {{file}} 裡的位址和金鑰；真實金鑰留在 CC Switch 裡，其他設定不動。",
+      "routeNoteFile": "會改寫 {{file}} 裡的位址和金鑰；真實金鑰留在 CC Switch Enhanced 裡，其他設定不動。",
       "routeNoteSwitch": "之後在「路由」分頁裡換供應商，不再改寫設定檔。",
-      "routeNoteKeepRunning": "CC Switch 需要保持執行；結束時自動寫回直連，下次啟動再接上。",
+      "routeNoteKeepRunning": "CC Switch Enhanced 需要保持執行；結束時自動寫回直連，下次啟動再接上。",
       "desktopRouteNoteModels": "Claude Desktop 的模型清單換成路由那家的模型；之後換路由那家會改寫設定檔。",
       "desktopRouteNoteRestart": "{{app}} 只在啟動時讀設定，確認後要重新啟動 {{app}} 才生效。",
-      "desktopRouteNoteKeepRunning": "CC Switch 需要保持執行，{{app}} 的請求才能轉出去。",
+      "desktopRouteNoteKeepRunning": "CC Switch Enhanced 需要保持執行，{{app}} 的請求才能轉出去。",
       "stackNoteMembers": "另有 {{names}} 共 {{count}} 個模型，會以 ccs- 前綴出現在 /model 裡。",
       "desktopStackNoteMembers": "另有 {{names}} 共 {{count}} 個模型，會加進 Claude Desktop 的模型清單，顯示為「供應商 / 模型」。",
       "stackNoteEmpty": "還沒有加入其他供應商，切換後只有預設供應商；可以之後在「聚合」分頁裡加入。",
@@ -4568,7 +4569,7 @@
       "leaveStackNote": "以 ccs- 開頭的聚合模型會從 /model 裡消失；聚合名單不會刪，切回聚合模式就回來。正在用其中某個的話，要在 /model 裡換回一般模型。",
       "desktopLeaveStackNote": "聚合的模型會從 Claude Desktop 的模型清單撤下，重新啟動後生效；聚合名單不會刪，切回聚合模式就回來。正在用其中某個的話，要換回一般模型。",
       "exitTitle": "把 {{app}} 從「{{from}}」切回直連？",
-      "exitLead": "{{app}} 會直接連線 {{provider}}，請求不再經過 CC Switch。",
+      "exitLead": "{{app}} 會直接連線 {{provider}}，請求不再經過 CC Switch Enhanced。",
       "exitNoteFile": "會把 {{file}} 裡的位址和金鑰改回 {{provider}} 的，其他設定不動。",
       "exitNoteRouteKept": "路由目標、故障轉移佇列和設定都會保留，下次開始路由時恢復。",
       "desktopExitNoteRouteKept": "路由目標會保留，下次開始路由時恢復。",
@@ -4582,8 +4583,8 @@
     },
     "help": {
       "title": "連線模式的差別",
-      "direct": "直連：CC Switch 不經手任何請求，用戶端直接連所選供應商，體驗最原生。",
-      "route": "路由：請求經本機 CC Switch 轉發，可熱切換供應商，並支援故障轉移、格式轉換等進階功能。",
+      "direct": "直連：CC Switch Enhanced 不經手任何請求，用戶端直接連所選供應商，體驗最原生。",
+      "route": "路由：請求經本機 CC Switch Enhanced 轉發，可熱切換供應商，並支援故障轉移、格式轉換等進階功能。",
       "stack": "聚合：多家供應商的模型同列在 /model，在用戶端內即可無感切換。"
     }
   },
@@ -4675,7 +4676,7 @@
     "clientHost": "連線位址",
     "clientHostHint": "用戶端連路由用的位址；留空依監聽位址",
     "clientHostInvalid": "請輸入用戶端能存取的 IP 位址或主機名稱",
-    "clientHostHelp": "CC Switch 寫入用戶端設定的代理主機（含 Claude Desktop 的閘道位址）。留空時依監聽位址推導。用戶端無法透過本機回送存取時填寫，例如 WSL2（NAT 模式）中的 Claude Desktop 工作階段：將監聽位址設為 0.0.0.0，在此填入 WSL 能存取的 Windows IP（如 vEthernet (WSL) 介面卡的位址），並在防火牆中放行連接埠。",
+    "clientHostHelp": "CC Switch Enhanced 寫入用戶端設定的代理主機（含 Claude Desktop 的閘道位址）。留空時依監聽位址推導。用戶端無法透過本機回送存取時填寫，例如 WSL2（NAT 模式）中的 Claude Desktop 工作階段：將監聽位址設為 0.0.0.0，在此填入 WSL 能存取的 Windows IP（如 vEthernet (WSL) 介面卡的位址），並在防火牆中放行連接埠。",
     "logging": "記錄請求用量",
     "loggingHelp": "關閉後，用量統計裡沒有經路由的請求明細。",
     "usingApps": "正在使用路由的應用 · {{count}}",
@@ -4760,7 +4761,7 @@
     },
     "ompDiscovery": {
       "title": "Oh My Pi 的實際載入範圍",
-      "help": "Oh My Pi 除了 ~/.omp/agent 自己的設定，還會從其他 Agent 的目錄發現 MCP 伺服器、技能、命令、鉤子、規則和設定（如 Claude 的 ~/.claude、Codex 的 ~/.codex 等）。要讓 Oh My Pi 的實際生效內容與 CC Switch 介面一致，請在 ~/.omp/agent/config.yml 用 disabledProviders 停用不需要的發現來源（id 與文件一致，如 claude、codex、gemini、opencode、github、agents）。",
+      "help": "Oh My Pi 除了 ~/.omp/agent 自己的設定，還會從其他 Agent 的目錄發現 MCP 伺服器、技能、命令、鉤子、規則和設定（如 Claude 的 ~/.claude、Codex 的 ~/.codex 等）。要讓 Oh My Pi 的實際生效內容與 CC Switch Enhanced 介面一致，請在 ~/.omp/agent/config.yml 用 disabledProviders 停用不需要的發現來源（id 與文件一致，如 claude、codex、gemini、opencode、github、agents）。",
       "docsLink": "怎樣讓 Oh My Pi 不讀取其他 Agent 的設定"
     }
   },
@@ -4770,7 +4771,7 @@
     "connection": {
       "unchecked": "未檢查",
       "connected": "連線成功",
-      "authRequired": "伺服器可連線，但需要登入授權（如 OAuth）。CC Switch 檢測時不帶用戶端自己的登入憑證：用戶端裡已登入即可正常使用；如果在請求標頭裡設定了權杖，請確認它仍然有效",
+      "authRequired": "伺服器可連線，但需要登入授權（如 OAuth）。CC Switch Enhanced 檢測時不帶用戶端自己的登入憑證：用戶端裡已登入即可正常使用；如果在請求標頭裡設定了權杖，請確認它仍然有效",
       "disconnected": "連線失敗",
       "checking": "正在檢查連線",
       "disabled": "未啟用"
@@ -4790,7 +4791,7 @@
     "failNoticeTitle": "無法寫入 {{app}} 的設定",
     "failNoticeBody": "{{error}}。修好檔案後點「重試」。",
     "loadFailed": "讀取 MCP 列表失敗",
-    "noFilesChanged": "CC Switch 沒有改動任何檔案。",
+    "noFilesChanged": "CC Switch Enhanced 沒有改動任何檔案。",
     "emptyTitle": "還沒有 MCP 伺服器",
     "emptyBody": "已經在應用裡設定過的 MCP，可以直接匯入",
     "importHelpTitle": "匯入會讀哪些設定",
@@ -4810,8 +4811,8 @@
     "disableEverywhere": "全部關閉",
     "deleteEllipsis": "刪除",
     "deleteTitle": "刪除 {{id}}？",
-    "deleteBodyApps": "會從 CC Switch 以及 {{apps}} 的設定檔裡刪除這一項，無法復原。",
-    "deleteBody": "會從 CC Switch 裡刪除這一項，無法復原。",
+    "deleteBodyApps": "會從 CC Switch Enhanced 以及 {{apps}} 的設定檔裡刪除這一項，無法復原。",
+    "deleteBody": "會從 CC Switch Enhanced 裡刪除這一項，無法復原。",
     "toast": {
       "written": "已寫入 {{app}}",
       "rowAllOn": "{{id}} 已在全部 {{count}} 個應用啟用",
@@ -4830,7 +4831,7 @@
       "title": "匯入完成",
       "added": "新增 {{count}} 個 MCP：{{names}}。",
       "none": "沒有發現新的 MCP。",
-      "sameName": "已有的同名 MCP 只打開了對應應用的開關，設定仍以 CC Switch 裡的為準。",
+      "sameName": "已有的同名 MCP 只打開了對應應用的開關，設定仍以 CC Switch Enhanced 裡的為準。",
       "failedTitle": "有應用沒有讀到",
       "filesTitle": "讀取了哪些檔案",
       "claudeNote": "（頂層 mcpServers）",
@@ -4932,7 +4933,7 @@
       "metaHint": "顯示名稱、描述、標籤、首頁、文件",
       "displayName": "顯示名稱",
       "displayNameHelpTitle": "顯示名稱用在哪",
-      "displayNameHelp": "只在 CC Switch 裡顯示，不寫進應用的設定。",
+      "displayNameHelp": "只在 CC Switch Enhanced 裡顯示，不寫進應用的設定。",
       "description": "描述",
       "tags": "標籤",
       "tagsPlaceholder": "用逗號分隔，例如 docs, web",
@@ -4944,7 +4945,7 @@
   "skillsPage": {
     "noun": "Skill",
     "helpTitle": "Skills 怎麼同步",
-    "help": "主副本放在 CC Switch 的目錄裡，再同步到你勾選的應用。Claude Desktop、OpenClaw 不支援 Skills，所以表格裡沒有這兩欄。",
+    "help": "主副本放在 CC Switch Enhanced 的目錄裡，再同步到你勾選的應用。Claude Desktop、OpenClaw 不支援 Skills，所以表格裡沒有這兩欄。",
     "add": "新增 Skill",
     "addMenu": {
       "discover": "在探索裡瀏覽",
@@ -4963,7 +4964,7 @@
     "lastChecked": "上次檢查：{{when}}",
     "justNow": "剛剛",
     "banner": {
-      "unmanaged": "本機有 {{count}} 個 Skill 不在 CC Switch 管理中。",
+      "unmanaged": "本機有 {{count}} 個 Skill 不在 CC Switch Enhanced 管理中。",
       "reviewImport": "查看並匯入",
       "ignore": "忽略",
       "close": "關閉提示"
@@ -5014,7 +5015,7 @@
     "confirm": {
       "uninstallOne": "解除安裝 {{name}}？",
       "uninstallMany": "解除安裝 {{count}} 個 Skill？",
-      "uninstallBody": "會從所有應用中移除，並刪除 CC Switch 裡的主副本。解除安裝前會自動備份到 {{path}}。",
+      "uninstallBody": "會從所有應用中移除，並刪除 CC Switch Enhanced 裡的主副本。解除安裝前會自動備份到 {{path}}。",
       "uninstallManyButton": "解除安裝 {{count}} 個",
       "updateAll": "更新 {{count}} 個 Skill？",
       "updateBody": "更新會用倉庫裡的內容取代本機目錄。本機改過的地方只保留在備份裡（{{path}}）。",
@@ -5084,14 +5085,14 @@
     "import": {
       "title": "匯入本機已有的 Skill",
       "helpTitle": "哪些算本機已有",
-      "help": "有 SKILL.md、但還不歸 CC Switch 管理的目錄。",
-      "lead": "匯入會複製一份到 CC Switch 的目錄，原來的檔案不動。",
+      "help": "有 SKILL.md、但還不歸 CC Switch Enhanced 管理的目錄。",
+      "lead": "匯入會複製一份到 CC Switch Enhanced 的目錄，原來的檔案不動。",
       "searchPlaceholder": "搜尋名稱或位置",
       "searchAria": "搜尋要匯入的 Skill",
       "selectAll": "全選",
       "selectNone": "全不選",
       "foundIn": "發現於：{{places}}",
-      "foundCcSwitch": "CC Switch 目錄",
+      "foundCcSwitch": "CC Switch Enhanced 目錄",
       "appsTitle": "匯入後在這些應用裡啟用",
       "appsHelpTitle": "預設勾選哪些應用",
       "appsHelp": "預設勾選「發現於」裡的應用，只在發現它的應用裡啟用；另外勾選的應用，所有匯入的 Skill 都會啟用。Pi 按目錄判斷，不在這裡選。",
@@ -5112,7 +5113,7 @@
   "pluginsPage": {
     "title": "外掛",
     "helpTitle": "外掛",
-    "help": "安裝、啟用、移除 Claude Code、Codex、Grok Build、MiniMax Code、OpenClaw、Pi 和 Antigravity CLI 的外掛。CC Switch 呼叫各應用程式自帶的命令列，效果和在終端機執行它的外掛指令相同。Pi 的外掛就是 Pi 套件，目錄取自 npm。",
+    "help": "安裝、啟用、移除 Claude Code、Codex、Grok Build、MiniMax Code、OpenClaw、Pi 和 Antigravity CLI 的外掛。CC Switch Enhanced 呼叫各應用程式自帶的命令列，效果和在終端機執行它的外掛指令相同。Pi 的外掛就是 Pi 套件，目錄取自 npm。",
     "appAria": "應用程式",
     "viewAria": "外掛檢視",
     "viewInstalled": "已安裝",
@@ -5174,7 +5175,7 @@
       "installed": "已安裝 {{name}}",
       "installedNeedsConfig": "已安裝但預設停用。請在 {{app}} 中執行 /plugin 設定其 MCP 伺服器後再啟用。",
       "installFailed": "安裝 {{name}} 失敗",
-      "installNeedsTerminal": "這個外掛安裝時要在本機執行市集宣告的命令，CC Switch 不會替你同意。請在終端機裡執行 {{command}}，確認後再回來重新整理。",
+      "installNeedsTerminal": "這個外掛安裝時要在本機執行市集宣告的命令，CC Switch Enhanced 不會替你同意。請在終端機裡執行 {{command}}，確認後再回來重新整理。",
       "authRequired": "{{app}} 需要先登入帳號。請在終端機裡執行 {{command}} 登入，再回來重試。",
       "pluginInUse": "該外掛正被其他 {{app}} / {{cli}} 行程佔用（如執行中的工作階段、Hub 或背景服務）。請關閉執行中的工作階段或相關行程後重試。",
       "uninstalled": "已解除安裝 {{name}}",
@@ -5185,7 +5186,7 @@
       "updated": "已更新 {{name}}",
       "upToDate": "{{name}} 已是最新版本",
       "updateFailed": "更新 {{name}} 失敗",
-      "updateNeedsReinstall": "這個外掛裝在舊版 Antigravity 使用的目錄裡，CC Switch 無法替它更新。解除安裝後在「探索」裡重新安裝，就能裝上最新版本。",
+      "updateNeedsReinstall": "這個外掛裝在舊版 Antigravity 使用的目錄裡，CC Switch Enhanced 無法替它更新。解除安裝後在「探索」裡重新安裝，就能裝上最新版本。",
       "refreshed": "外掛市集已重新整理",
       "refreshFailed": "重新整理外掛市集失敗",
       "marketAdded": "已加入市集 {{source}}",
@@ -5196,7 +5197,7 @@
   },
   "newLayoutNotice": {
     "title": "介面改版了",
-    "body": "CC Switch 這一版重新設計了介面，常用功能的位置有變化：\n• 模式移到了每個應用頁的頂部\n• 用量統計和授權中心移到了左側邊欄\n想了解全部變化，可以看看這一版的更新說明。",
+    "body": "CC Switch Enhanced 這一版重新設計了介面，常用功能的位置有變化：\n• 模式移到了每個應用頁的頂部\n• 用量統計和授權中心移到了左側邊欄\n想了解全部變化，可以看看這一版的更新說明。",
     "viewReleaseNotes": "查看更新說明",
     "confirm": "我知道了"
   },
@@ -5223,7 +5224,7 @@
       "xaiHelp": "用於 Claude Code、Claude Desktop、Codex 的 xAI 預設。沒指定帳號的供應商用「預設」帳號。",
       "agyHelp": "Antigravity CLI（agy）的官方登入。agy 同時只能登入一個帳號，「切換」會把 agy 的登入換成選中的帳號，之後新開的 agy 都用它。agy 裡原本登入的帳號會自動收進這裡，切走也不會遺失。",
       "codebuddyHelp": "CodeBuddy 的官方登入（國內版、國際版都在這裡）。要切換帳號，請在帳號的「…」裡選「將 CodeBuddy 切換到這個帳號」，或在供應商列表裡新增綁定它的「CodeBuddy 官方登入」卡。「新增帳號」會開啟終端機執行 codebuddy，登入後這裡自動收錄；已登入時會先讓 CodeBuddy 暫時登出原來的帳號，放棄可恢復。權杖由 CodeBuddy 自己續期。",
-      "workbuddyHelp": "WorkBuddy 桌面端的官方登入。CC Switch 不能替 WorkBuddy 登入，只能收錄它目前登入的帳號（整組登入檔案的快照）。要切換帳號，請在帳號的「…」裡選「將 WorkBuddy 切換到這個帳號」，或在供應商列表裡加入綁定它的「WorkBuddy 官方登入」卡（同一時間只有一張在「已加入」）。快照只在這台電腦上有效，不會隨雲端同步。",
+      "workbuddyHelp": "WorkBuddy 桌面端的官方登入。CC Switch Enhanced 不能替 WorkBuddy 登入，只能收錄它目前登入的帳號（整組登入檔案的快照）。要切換帳號，請在帳號的「…」裡選「將 WorkBuddy 切換到這個帳號」，或在供應商列表裡加入綁定它的「WorkBuddy 官方登入」卡（同一時間只有一張在「已加入」）。快照只在這台電腦上有效，不會隨雲端同步。",
       "claudeHelpTerminal": "Claude Code 的官方訂閱帳號（Pro / Max / Team）。設定裡覆寫了 Claude 設定目錄，切卡不會切換 Claude Code 的登入；在官方卡上選一個帳號，再從卡片「開啟終端機」使用。",
       "claudeHelpWsl": "Claude Code 的官方訂閱帳號（Pro / Max / Team）。Claude 設定目錄在 WSL 裡時暫不支援，後續會跟進。",
       "claudeHelp": "Claude Code 的官方訂閱帳號（Pro / Max / Team）。在 Claude 官方卡上選一個帳號，切到這張卡後，Claude Code 的登入會即時換成這個帳號；想同時用幾個帳號，從卡片「開啟終端機」。登入權杖只留在本機，不上傳、不重新整理、不登出。第一次切換會自動收進 Claude Code 目前登入的帳號；切換帳號後 Remote Control 會中斷，提示快取要重建。"
@@ -5292,14 +5293,14 @@
       "uncollected": "CodeBuddy 目前登入的是 {{login}}，還沒收錄到這裡。",
       "importCurrent": "收錄目前帳號",
       "unrecognized": "無法辨識 CodeBuddy 的登入檔格式",
-      "unrecognizedNote": "可能由 WorkBuddy 加密託管。CC Switch 不會改動它，也無法切換帳號。",
+      "unrecognizedNote": "可能由 WorkBuddy 加密託管。CC Switch Enhanced 不會改動它，也無法切換帳號。",
       "statusLoadFailed": "無法讀取 CodeBuddy 帳號，請重試。",
       "empty": "還沒有 CodeBuddy 帳號。點「新增帳號」登入，或收錄 CodeBuddy 目前登入的帳號。",
       "login": "登入新帳號",
       "current": "CodeBuddy 使用中",
       "pendingNote": "已在終端機開啟 codebuddy，依提示登入（沒有出現登入畫面就輸入 /login），完成後這裡會自動收錄。",
       "reopenTerminal": "重新開啟終端機",
-      "removeNote": "只刪除 CC Switch 裡的副本，不會讓 CodeBuddy 登出。",
+      "removeNote": "只刪除 CC Switch Enhanced 裡的副本，不會讓 CodeBuddy 登出。",
       "localOnly": "帳號副本只儲存在這台電腦上，不會隨雲端同步，換電腦後需要重新收錄。",
       "quota": {
         "credits": "積分",
@@ -5313,9 +5314,9 @@
     "workbuddy": {
       "addedOn": "{{date}}收錄",
       "expiredNote": "登入已過期，點「重新登入」後在 WorkBuddy 裡登入這個帳號",
-      "reauthPrepared": "WorkBuddy 開啟後會停在登入頁。請登入 {{login}}，登入後 CC Switch 會用新的登入取代它的快照。",
+      "reauthPrepared": "WorkBuddy 開啟後會停在登入頁。請登入 {{login}}，登入後 CC Switch Enhanced 會用新的登入取代它的快照。",
       "reauthRunningTitle": "WorkBuddy 正在執行，無法讓它停在登入頁",
-      "reauthRunningBody": "可以先完全結束 WorkBuddy（含選單列/系統匣）再點「重新登入」；也可以直接在 WorkBuddy 裡登出目前帳號、重新登入 {{login}}，CC Switch 會自動取代它的快照。",
+      "reauthRunningBody": "可以先完全結束 WorkBuddy（含選單列/系統匣）再點「重新登入」；也可以直接在 WorkBuddy 裡登出目前帳號、重新登入 {{login}}，CC Switch Enhanced 會自動取代它的快照。",
       "reauthOtherAdded": "登入的不是 {{target}}，已將 {{login}} 收錄為新帳號。",
       "reauthOtherUpdated": "登入的不是 {{target}}，{{login}} 已在清單裡，副本已更新。",
       "statusLoadFailed": "無法讀取 WorkBuddy 帳號，請重試。",
@@ -5329,7 +5330,7 @@
         "_raw": "{{plan}}"
       },
       "importNow": "收錄",
-      "removeNote": "只刪除 CC Switch 裡的快照，不會讓 WorkBuddy 登出。",
+      "removeNote": "只刪除 CC Switch Enhanced 裡的快照，不會讓 WorkBuddy 登出。",
       "localOnly": "快照只在這台電腦上有效（登入憑證綁定本機），不會隨雲端同步，換電腦後需要重新收錄。",
       "runningTitle": "WorkBuddy 正在執行",
       "runningBody": "切換帳號或登入另一個帳號前，請先完全結束 WorkBuddy（含選單列／系統匣），否則它會把目前的登入寫回去。",
@@ -5337,7 +5338,7 @@
       "unrecognizedBody": "登入檔案的格式可能變了，暫時無法收錄。在供應商列表切換到別的帳號前會把它原樣暫存。",
       "notImportedTitle": "WorkBuddy 目前登入的帳號尚未收錄",
       "alreadyTitle": "目前登入的帳號已在清單中（副本已更新）",
-      "alreadyBody": "要新增另一個帳號：先完全結束 WorkBuddy，點「登入另一個帳號」（CC Switch 只在本機讓 WorkBuddy 停在登入頁，不會在伺服器端登出目前帳號），在 WorkBuddy 裡登入另一個帳號，再回來點「新增帳號」。",
+      "alreadyBody": "要新增另一個帳號：先完全結束 WorkBuddy，點「登入另一個帳號」（CC Switch Enhanced 只在本機讓 WorkBuddy 停在登入頁，不會在伺服器端登出目前帳號），在 WorkBuddy 裡登入另一個帳號，再回來點「新增帳號」。",
       "signedOutTitle": "WorkBuddy 目前沒有登入",
       "signedOutBody": "在 WorkBuddy 裡登入後，回到這裡點「新增帳號」收錄。",
       "prepareNewLogin": "登入另一個帳號",
@@ -5356,7 +5357,7 @@
       "loginMaybeExpired": "登入可能已過期，切換前請重新登入",
       "statusLoadFailed": "無法讀取 Claude 帳號，請重試。",
       "empty": "還沒有新增 Claude 帳號。要在多個訂閱帳號之間切換時在這裡登入。",
-      "removeNote": "只刪除 CC Switch 為這個帳號儲存的登入，不會讓它在其他地方登出；Claude Code 目前的登入（~/.claude）不受影響。綁定它的卡片會改用 Claude Code 目前的登入。",
+      "removeNote": "只刪除 CC Switch Enhanced 為這個帳號儲存的登入，不會讓它在其他地方登出；Claude Code 目前的登入（~/.claude）不受影響。綁定它的卡片會改用 Claude Code 目前的登入。",
       "wslUnsupported": "Claude 設定目錄在 WSL 裡，暫不支援新增和切換 Claude 帳號。"
     },
     "openBrowser": {
@@ -5386,7 +5387,7 @@
       "cancelled": "登入已取消或被其他登入取代，請重新登入。",
       "success": "Kimi Code 登入成功，已新增官方模型。",
       "removeConfirm": "刪除 {{name}}？會從 Kimi Code 裡刪掉這個帳號的供應商和模型，並刪除它的本機登入憑證和卡片。其他帳號不受影響。",
-      "dismissConfirm": "把 {{name}} 移出列表？這是 Kimi Code 自己的登入，CC Switch 不會替它登出，憑證和模型都會保留；如需登出，請在 Kimi Code 裡執行 /logout。之後重新登入會讓它回到列表。",
+      "dismissConfirm": "把 {{name}} 移出列表？這是 Kimi Code 自己的登入，CC Switch Enhanced 不會替它登出，憑證和模型都會保留；如需登出，請在 Kimi Code 裡執行 /logout。之後重新登入會讓它回到列表。",
       "primaryHidden": "Kimi Code 自己的登入已移出列表，重新登入同一帳號即可找回",
       "removeCurrentHint": "這個帳號正在使用，請先切換到其他帳號再刪除",
       "manageAccounts": "管理 Kimi 帳號",
@@ -5432,7 +5433,7 @@
     },
     "current": {
       "readFailed": "無法讀取 Oh My Pi 供應商設定",
-      "stateUnavailableHint": "CC Switch 讀取到 Oh My Pi 供應商設定前，供應商變更會暫時停用。"
+      "stateUnavailableHint": "CC Switch Enhanced 讀取到 Oh My Pi 供應商設定前，供應商變更會暫時停用。"
     },
     "form": {
       "discoveryType": "模型自動探索",
@@ -5455,7 +5456,7 @@
       "invalidMcp": "Oh My Pi MCP JSON 格式無效，根節點和 mcpServers 必須為物件。",
       "invalidYaml": "Oh My Pi YAML 無效，根節點和 providers 必須是映射。",
       "invalidProvider": "Oh My Pi 供應商設定無效，請檢查必填欄位、API 格式和欄位類型。",
-      "manualEdit": "此 YAML 使用了 CC Switch 無法安全編輯的格式或語法，請手動編輯 models.yml。",
+      "manualEdit": "此 YAML 使用了 CC Switch Enhanced 無法安全編輯的格式或語法，請手動編輯 models.yml。",
       "duplicateProvider": "此 Oh My Pi 供應商識別碼已存在。",
       "renameProvider": "Oh My Pi 供應商識別碼不能重新命名。",
       "providerMissing": "此 Oh My Pi 供應商已不在儲存的清單中。",
@@ -5542,8 +5543,8 @@
     "toggleHelp": "在背景下載新版本，下載完成後詢問是否安裝，不會未經確認就安裝。",
     "unsupported": "可攜版和 Linux 的 deb / rpm 安裝套件不支援自動更新",
     "readyTitle": "新版本 v{{version}} 已下載完成",
-    "readyBody": "現在安裝嗎？CC Switch 會重新啟動。",
-    "readyBodyRouting": "現在安裝嗎？CC Switch 會重新啟動，正在經本地路由的請求會中斷。",
+    "readyBody": "現在安裝嗎？CC Switch Enhanced 會重新啟動。",
+    "readyBodyRouting": "現在安裝嗎？CC Switch Enhanced 會重新啟動，正在經本地路由的請求會中斷。",
     "later": "稍後",
     "installNow": "安裝並重新啟動",
     "installFailed": "安裝更新失敗",
@@ -5552,9 +5553,9 @@
   },
   "unreadableEntry": {
     "title": "「{{name}}」的資料無法讀取",
-    "hint": "可能由較新版本的 CC Switch 寫入。資料已原樣保留，無法編輯或啟用；升級後即可恢復，也可以刪除。",
+    "hint": "可能由較新版本的 CC Switch Enhanced 寫入。資料已原樣保留，無法編輯或啟用；升級後即可恢復，也可以刪除。",
     "confirmTitle": "刪除無法讀取的項目",
-    "confirmMessage": "刪除「{{name}}」？只刪除 CC Switch 中的這筆記錄，不變更各應用自己的設定檔。"
+    "confirmMessage": "刪除「{{name}}」？只刪除 CC Switch Enhanced 中的這筆記錄，不變更各應用自己的設定檔。"
   },
   "zcode": {
     "addModel": "新增模型",

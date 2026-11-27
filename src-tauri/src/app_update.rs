@@ -78,6 +78,10 @@ pub fn auto_install_supported() -> bool {
     !is_portable() && platform_supports_self_install()
 }
 
+/// Master switch for app self-updates. Stays false until a signing key of this fork is set up
+/// (see README). Mirrored by `UPDATER_ENABLED` in `src/lib/updater.ts`.
+pub const UPDATER_ENABLED: bool = false;
+
 fn enabled() -> bool {
     crate::settings::get_settings().auto_update_enabled
 }
@@ -181,6 +185,9 @@ impl Drop for DownloadingFlag {
 /// 检查并下载最新版本，放进缓存，然后通知前端和托盘。已经下好同一版本就直接返回。
 /// 同时只跑一份：正在下载时再调用，返回当前缓存（可能为空）。
 pub async fn download_latest(app: &AppHandle) -> Result<Option<ReadyUpdate>, String> {
+    if !UPDATER_ENABLED {
+        return Ok(None);
+    }
     if DOWNLOADING.swap(true, Ordering::SeqCst) {
         return Ok(ready());
     }
@@ -227,7 +234,7 @@ pub async fn download_latest(app: &AppHandle) -> Result<Option<ReadyUpdate>, Str
 /// 开发构建不跑：dev 和正式版共用 `~/.cc-switch/settings.json`，开着开关的话每次 `pnpm dev`
 /// 都会下一遍正式安装包，而 dev 二进制根本装不了。需要时在关于页手动触发。
 pub fn spawn_background_loop(app: AppHandle) {
-    if cfg!(debug_assertions) {
+    if !UPDATER_ENABLED || cfg!(debug_assertions) {
         return;
     }
     tauri::async_runtime::spawn(async move {

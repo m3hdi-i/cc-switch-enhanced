@@ -1,6 +1,6 @@
 {
   "app": {
-    "title": "CC Switch",
+    "title": "CC Switch Enhanced",
     "description": "Der All-in-One-Assistent für Claude Code, Codex & Gemini CLI"
   },
   "common": {
@@ -52,9 +52,9 @@
     "required": "erforderlich"
   },
   "firstRunNotice": {
-    "title": "Willkommen bei CC Switch",
-    "bodyDefault": "Mit CC Switch wechseln Sie mit einem Klick zwischen mehreren Anbietern für Claude Code / Codex / Gemini CLI. Wenn Sie diese Tools bereits konfiguriert hatten, hat CC Switch Ihre bestehende Einrichtung als Anbieter mit dem Namen „default“ gespeichert, sodass keine Ihrer bisherigen Konfigurationen verloren geht.",
-    "bodyOfficial": "In der Liste finden Sie außerdem eine Voreinstellung „Official“ – klicken Sie darauf, wenn Sie jederzeit zur offiziellen Standardeinstellung zurückwechseln möchten. CC Switch sichert Ihre aktuelle Konfiguration vor dem Wechsel automatisch unter „default“, sodass Sie frei hin- und herwechseln können. So funktioniert CC Switch 😊",
+    "title": "Willkommen bei CC Switch Enhanced",
+    "bodyDefault": "Mit CC Switch Enhanced wechseln Sie mit einem Klick zwischen mehreren Anbietern für Claude Code / Codex / Gemini CLI. Wenn Sie diese Tools bereits konfiguriert hatten, hat CC Switch Enhanced Ihre bestehende Einrichtung als Anbieter mit dem Namen „default“ gespeichert, sodass keine Ihrer bisherigen Konfigurationen verloren geht.",
+    "bodyOfficial": "In der Liste finden Sie außerdem eine Voreinstellung „Official“ – klicken Sie darauf, wenn Sie jederzeit zur offiziellen Standardeinstellung zurückwechseln möchten. CC Switch Enhanced sichert Ihre aktuelle Konfiguration vor dem Wechsel automatisch unter „default“, sodass Sie frei hin- und herwechseln können. So funktioniert CC Switch Enhanced 😊",
     "confirm": "Verstanden"
   },
   "apiKeyInput": {
@@ -120,8 +120,8 @@
     "stackBadgeNoModels": "Für diesen Anbieter sind keine Modelle konfiguriert, daher erscheint nichts im Modellwähler",
     "stackSaved": "Gespeichert. Starten Sie {{client}} neu, um die Änderung zu übernehmen",
     "stackSavedLive": "Gespeichert. Gilt in {{client}} sofort",
-    "stackReselectHint": "Wählen Sie das aggregierte Modell im Modellwähler erneut aus, sobald CC Switch die Client-Konfiguration neu schreibt",
-    "stackPartial": "Teilweise geschrieben; wird bei der nächsten Änderung oder beim Neustart von CC Switch abgeschlossen",
+    "stackReselectHint": "Wählen Sie das aggregierte Modell im Modellwähler erneut aus, sobald CC Switch Enhanced die Client-Konfiguration neu schreibt",
+    "stackPartial": "Teilweise geschrieben; wird bei der nächsten Änderung oder beim Neustart von CC Switch Enhanced abgeschlossen",
     "stackFailed": "Aggregierte Modelle konnten nicht gespeichert werden: {{error}}",
     "stackDefaultCannotRemove": "Der Standardanbieter kann nicht entfernt werden; legen Sie zuerst einen anderen Anbieter als Standard fest",
     "stackDefaultHint": "Dies ist der Standardanbieter: Das erste Modell in seiner Liste übernimmt den Start und die Hintergrundaufgaben von Claude Code",
@@ -140,9 +140,9 @@
       "nothingUsable": "Integrierte Codex-Liste: Sie enthält keine nutzbaren Modelle. Aktualisieren Sie Codex auf die neueste Version"
     },
     "routeOwnsCatalog": "Aggregierte Modelle erscheinen nicht in Codex: Der geroutete Anbieter verwendet eine eigene Modellkatalog-Datei (model_catalog_json)",
-    "adoptCatalog": "Modellkatalog von CC Switch verwenden",
-    "adoptCatalogDone": "Der Modellkatalog von CC Switch wird jetzt verwendet. Starten Sie Codex neu, um die Änderung zu übernehmen",
-    "adoptCatalogFailed": "Wechsel zum Modellkatalog von CC Switch fehlgeschlagen: {{error}}",
+    "adoptCatalog": "Modellkatalog von CC Switch Enhanced verwenden",
+    "adoptCatalogDone": "Der Modellkatalog von CC Switch Enhanced wird jetzt verwendet. Starten Sie Codex neu, um die Änderung zu übernehmen",
+    "adoptCatalogFailed": "Wechsel zum Modellkatalog von CC Switch Enhanced fehlgeschlagen: {{error}}",
     "blockedByProxyHint": "Im Routing-Modus ist kein Wechsel zu einem offiziellen Anbieter möglich",
     "editProvider": "Anbieter bearbeiten",
     "editProviderHint": "Die Konfiguration wird nach der Aktualisierung sofort auf den aktuellen Anbieter angewendet.",
@@ -191,7 +191,7 @@
       "title": "Terminal in welchem Ordner öffnen?",
       "description": "Ein Terminal wird im gewählten Ordner geöffnet und startet {{app}} mit den Einstellungen von „{{name}}“. Meist wählen Sie Ihren Projektordner.",
       "isolationTitle": "Dieses Terminal ist isoliert",
-      "isolationBody": "Es bleibt bei „{{name}}“: Ein späterer Anbieterwechsel in CC Switch wirkt sich nicht darauf aus, und es ändert nicht den Anbieter, den CC Switch gerade verwendet.",
+      "isolationBody": "Es bleibt bei „{{name}}“: Ein späterer Anbieterwechsel in CC Switch Enhanced wirkt sich nicht darauf aus, und es ändert nicht den Anbieter, den CC Switch Enhanced gerade verwendet.",
       "isolationBodyAgy": "Schlüssel und Endpunkt von „{{name}}“ gehen nur an agy in diesem Terminal und werden nie in eine Datei geschrieben; wenn Sie agy direkt in einem anderen Terminal ausführen, wird weiterhin Ihre Google-Anmeldung verwendet.",
       "noDir": "Kein Ordner ausgewählt",
       "choose": "Ordner auswählen …",
@@ -229,7 +229,7 @@
         "modelHelp": "Verwenden Sie den Anzeigenamen aus der Modellliste (Modelle abrufen). Gilt nur für diese Sitzung.",
         "keyFieldsHint": "Modell, Schlüssel und Endpunkt werden nur von „Terminal öffnen“ verwendet und nie in die eigenen Einstellungen von Antigravity geschrieben.",
         "envFile": "Umgebungsvariablen des Starters",
-        "envFileHint": "Wenn agy über „Terminal öffnen“ der Karte gestartet wird, übergibt CC Switch API-Schlüssel und Endpunkt nur an diesen einen agy-Prozess und schreibt sie nie in eine Datei. Andere Umgebungsvariablen werden nicht angewendet.",
+        "envFileHint": "Wenn agy über „Terminal öffnen“ der Karte gestartet wird, übergibt CC Switch Enhanced API-Schlüssel und Endpunkt nur an diesen einen agy-Prozess und schreibt sie nie in eine Datei. Andere Umgebungsvariablen werden nicht angewendet.",
         "configJson": "Modellkonfiguration (CC-Switch-Format)",
         "configJsonHint": "Hier werden nur Modelleinstellungen unterstützt. Ändern Sie andere Antigravity-Optionen in agy; verwalten Sie MCP im MCP-Bereich.",
         "account": "Konto",
@@ -401,14 +401,14 @@
       "officialBucket": "dem offiziellen Abonnement",
       "thirdPartyBucket": "Drittanbietern",
       "migrationFinished": "{{count}} alte Sitzungen migriert. Starten Sie Codex neu, um sie fortzusetzen.",
-      "migrationFailed": "Alte Sitzungen konnten nicht migriert werden: {{error}}. CC Switch versucht es beim nächsten Start erneut."
+      "migrationFailed": "Alte Sitzungen konnten nicht migriert werden: {{error}}. CC Switch Enhanced versucht es beim nächsten Start erneut."
     }
   },
   "confirm": {
     "deleteProvider": "Anbieter löschen",
     "deleteProviderMessage": "Möchten Sie den Anbieter „{{name}}“ wirklich löschen? Dieser Vorgang kann nicht rückgängig gemacht werden.",
     "removeProvider": "Anbieter entfernen",
-    "removeProviderMessage": "Möchten Sie den Anbieter „{{name}}“ wirklich aus der Konfiguration entfernen?\n\nNach dem Entfernen ist dieser Anbieter nicht mehr aktiv, die Konfigurationsdaten bleiben aber in CC Switch erhalten. Sie können ihn jederzeit erneut hinzufügen.",
+    "removeProviderMessage": "Möchten Sie den Anbieter „{{name}}“ wirklich aus der Konfiguration entfernen?\n\nNach dem Entfernen ist dieser Anbieter nicht mehr aktiv, die Konfigurationsdaten bleiben aber in CC Switch Enhanced erhalten. Sie können ihn jederzeit erneut hinzufügen.",
     "piDefaultProviderWarning": "Der globale Standard von Pi verweist derzeit auf diesen Anbieter. Wenn Sie fortfahren, versucht Pi, ein anderes verfügbares Modell zu verwenden; wählen Sie mit /model eines aus oder melden Sie sich mit /login bei einem anderen Anbieter an.",
     "proxy": {
       "title": "Lokales Routing aktivieren",
@@ -422,7 +422,7 @@
     },
     "unifyCodexHistory": {
       "title": "Einheitlicher Codex-Sitzungsverlauf",
-      "message": "Wenn aktiviert, läuft das offizielle Abonnement unter der gemeinsamen Anbieter-ID „custom“. Offizielle und Drittanbieter-Sitzungen bilden damit eine Gruppe: Neuere Codex-Versionen können beide fortsetzen, und die Fortsetzungsliste der CLI zeigt sie gemeinsam an.\n\nSie können auch Ihre vorhandenen offiziellen Sitzungen migrieren; in diesem Fall verschiebt CC Switch bei jedem Start außerdem alle zurückgebliebenen offiziellen Sitzungen (zuvor wird in ~/.cc-switch/backups gesichert; beim Deaktivieren können Sie sie wiederherstellen). Nicht migrierte Sitzungen bleiben in neueren Codex-Versionen schreibgeschützt. Starten Sie Codex nach der Migration neu.\n\nHinweis: Das Fortsetzen einer alten Sitzung über Anbietergrenzen hinweg kann fehlschlagen, weil das andere Backend den verschlüsselten encrypted_content des Reasonings nicht entschlüsseln kann.",
+      "message": "Wenn aktiviert, läuft das offizielle Abonnement unter der gemeinsamen Anbieter-ID „custom“. Offizielle und Drittanbieter-Sitzungen bilden damit eine Gruppe: Neuere Codex-Versionen können beide fortsetzen, und die Fortsetzungsliste der CLI zeigt sie gemeinsam an.\n\nSie können auch Ihre vorhandenen offiziellen Sitzungen migrieren; in diesem Fall verschiebt CC Switch Enhanced bei jedem Start außerdem alle zurückgebliebenen offiziellen Sitzungen (zuvor wird in ~/.cc-switch/backups gesichert; beim Deaktivieren können Sie sie wiederherstellen). Nicht migrierte Sitzungen bleiben in neueren Codex-Versionen schreibgeschützt. Starten Sie Codex nach der Migration neu.\n\nHinweis: Das Fortsetzen einer alten Sitzung über Anbietergrenzen hinweg kann fehlschlagen, weil das andere Backend den verschlüsselten encrypted_content des Reasonings nicht entschlüsseln kann.",
       "migrateExisting": "Auch vorhandenen offiziellen Sitzungsverlauf migrieren",
       "confirm": "Verstanden, aktivieren"
     },
@@ -462,13 +462,13 @@
       "goToApps": "Apps öffnen",
       "updates": "Neue Versionen Ihrer Apps",
       "checkToolUpdates": "Beim Start nach neuen Versionen Ihrer Apps suchen",
-      "checkToolUpdatesHelp": "Wenn aktiviert, prüft CC Switch bei jedem Start Ihre installierten Kommandozeilen-Apps auf neue Versionen und zeigt bei einem Fund einen Punkt bei „Apps“ in der Seitenleiste an. Es wird nichts automatisch aktualisiert.",
+      "checkToolUpdatesHelp": "Wenn aktiviert, prüft CC Switch Enhanced bei jedem Start Ihre installierten Kommandozeilen-Apps auf neue Versionen und zeigt bei einem Fund einen Punkt bei „Apps“ in der Seitenleiste an. Es wird nichts automatisch aktualisiert.",
       "windowAndTerminal": "Fenster und Terminal",
       "trayStyle": "Tray-Stil",
       "trayStylePanel": "Panel",
       "trayStyleMenu": "Menü",
       "trayStyleHelp": "Was sich beim Klick auf das Tray-Symbol öffnet (unter Windows öffnet ein Linksklick immer das Hauptfenster und ein Rechtsklick den gewählten Stil). Panel: der aktive Anbieter, das Kontingent und die Nutzung jeder App, mit Suche und Wechsel. Menü: das native Systemmenü. Wirkt sofort.",
-      "minimizeToTrayHelp": "Wenn aktiviert, blendet die Schließen-Schaltfläche das Fenster nur aus und CC Switch läuft weiter im System-Tray (der Lightweight-Modus befindet sich im Tray-Menü). Wenn deaktiviert, beendet die Schließen-Schaltfläche die App.",
+      "minimizeToTrayHelp": "Wenn aktiviert, blendet die Schließen-Schaltfläche das Fenster nur aus und CC Switch Enhanced läuft weiter im System-Tray (der Lightweight-Modus befindet sich im Tray-Menü). Wenn deaktiviert, beendet die Schließen-Schaltfläche die App.",
       "terminalHelp": "Das Terminal, das „Terminal öffnen“ auf Anbieterkarten verwendet. Ist es nicht verfügbar, wird das Standardterminal des Systems verwendet."
     },
     "tabGeneral": "Allgemein",
@@ -502,7 +502,7 @@
       },
       "globalProxy": {
         "title": "Globaler ausgehender Proxy",
-        "description": "Proxy für den Zugriff von CC Switch auf externe APIs konfigurieren"
+        "description": "Proxy für den Zugriff von CC Switch Enhanced auf externe APIs konfigurieren"
       },
       "data": {
         "title": "Datenverwaltung",
@@ -532,7 +532,7 @@
       },
       "privacyFilter": {
         "title": "Datenschutzfilter",
-        "description": "Wenn aktiviert, ersetzt der Proxy personenbezogene Daten (E-Mail, Telefonnummer, Ausweisnummer, Bankkarte, IP) und Geheimnisse (API-Schlüssel, Tokens, Passwörter, private Schlüssel) in Benutzereingaben und System-Prompts vor der Weiterleitung durch Platzhalter wie [EMAIL] und [SECRET]. Wenn deaktiviert, werden Anfragen unverändert weitergeleitet. Die Platzhalter folgen der Sprache der Oberfläche. Dies ist ein lokaler, regelbasierter Filter, und Ersetzungen lassen sich nicht rückgängig machen. Er gilt im Routing- und im Aggregationsmodus; im Direktmodus laufen Anfragen nicht über CC Switch und werden nicht gefiltert. Modellantworten, Thinking-Blöcke, Argumente von Tool-Aufrufen und Bilder bleiben unverändert; Tool-Ergebnisse bleiben standardmäßig unverändert und lassen sich mit dem Schalter unten einbeziehen. Loopback-Adressen wie 127.0.0.1 zählen nicht als IPs. Portiert von packyme/privacy-filter.",
+        "description": "Wenn aktiviert, ersetzt der Proxy personenbezogene Daten (E-Mail, Telefonnummer, Ausweisnummer, Bankkarte, IP) und Geheimnisse (API-Schlüssel, Tokens, Passwörter, private Schlüssel) in Benutzereingaben und System-Prompts vor der Weiterleitung durch Platzhalter wie [EMAIL] und [SECRET]. Wenn deaktiviert, werden Anfragen unverändert weitergeleitet. Die Platzhalter folgen der Sprache der Oberfläche. Dies ist ein lokaler, regelbasierter Filter, und Ersetzungen lassen sich nicht rückgängig machen. Er gilt im Routing- und im Aggregationsmodus; im Direktmodus laufen Anfragen nicht über CC Switch Enhanced und werden nicht gefiltert. Modellantworten, Thinking-Blöcke, Argumente von Tool-Aufrufen und Bilder bleiben unverändert; Tool-Ergebnisse bleiben standardmäßig unverändert und lassen sich mit dem Schalter unten einbeziehen. Loopback-Adressen wie 127.0.0.1 zählen nicht als IPs. Portiert von packyme/privacy-filter.",
         "enabled": "Datenschutzfilter aktivieren",
         "filterToolResults": "Auch Tool-Ergebnisse filtern",
         "filterToolResultsDescription": "Tool-Ergebnisse wie Dateiinhalte und Befehlsausgaben werden ebenfalls ersetzt. Das Modell sieht dann nur Platzhalter: Edit / apply_patch können fehlschlagen, weil sie nicht mehr zum Originaltext passen, und ein vollständiges Neuschreiben einer Datei kann Platzhalter in Ihre echten Dateien schreiben. Aktivieren Sie dies nur, wenn Sie das in Kauf nehmen."
@@ -579,7 +579,7 @@
     "themeDark": "Dark Side of the Moon",
     "themeSystem": "System",
     "importExport": "SQL-Import/-Export",
-    "importExportHint": "SQL-Sicherungen der Datenbank für Migration oder Wiederherstellung importieren oder exportieren (der Import unterstützt nur von CC Switch exportierte Sicherungen).",
+    "importExportHint": "SQL-Sicherungen der Datenbank für Migration oder Wiederherstellung importieren oder exportieren (der Import unterstützt nur von CC Switch Enhanced exportierte Sicherungen).",
     "exportConfig": "SQL-Sicherung exportieren",
     "selectConfigFile": "SQL-Datei auswählen",
     "noFileSelected": "Keine Konfigurationsdatei ausgewählt.",
@@ -659,15 +659,15 @@
         },
         "codexHistoryUnifyRestore": {
           "name": "Wiederherstellungssicherungen der Codex-Sitzungsvereinheitlichung",
-          "hint": "Sitzungskopien, die vor der Ausführung von „Sicherung wiederherstellen“ aufbewahrt werden. CC Switch liest sie nie wieder."
+          "hint": "Sitzungskopien, die vor der Ausführung von „Sicherung wiederherstellen“ aufbewahrt werden. CC Switch Enhanced liest sie nie wieder."
         },
         "codexHistoryProviderMigration": {
           "name": "Sicherungen der Codex-Sitzungsgruppen-Migration",
-          "hint": "Kopien, die vor der Migration der Sitzungsgruppen aufbewahrt werden. CC Switch liest sie nie wieder."
+          "hint": "Kopien, die vor der Migration der Sitzungsgruppen aufbewahrt werden. CC Switch Enhanced liest sie nie wieder."
         },
         "liveFirstWrite": {
           "name": "Sicherungen vor dem ersten Schreiben der Konfiguration",
-          "hint": "Ursprüngliche Konfigurationsdateien des Clients aus der Zeit, bevor CC Switch sie zum ersten Mal neu geschrieben hat. Nach dem Löschen sind diese Originale weg; beim nächsten Schreiben wird die Datei im dann aktuellen Zustand gesichert."
+          "hint": "Ursprüngliche Konfigurationsdateien des Clients aus der Zeit, bevor CC Switch Enhanced sie zum ersten Mal neu geschrieben hat. Nach dem Löschen sind diese Originale weg; beim nächsten Schreiben wird die Datei im dann aktuellen Zustand gesichert."
         },
         "hermes": {
           "name": "Hermes-Konfigurationssicherungen",
@@ -679,7 +679,7 @@
         },
         "proxyLiveBackup": {
           "name": "Alte Sicherungen der Routing-Übernahme",
-          "hint": "Konfigurationskopien, die beim Upgrade aus den alten Sicherungen der Routing-Übernahme verschoben wurden. CC Switch liest sie nie wieder."
+          "hint": "Konfigurationskopien, die beim Upgrade aus den alten Sicherungen der Routing-Übernahme verschoben wurden. CC Switch Enhanced liest sie nie wieder."
         },
         "envVars": {
           "name": "Sicherungen der Umgebungsvariablen-Bereinigung",
@@ -909,7 +909,7 @@
     "windowBehavior": "Fensterverhalten",
     "windowBehaviorHint": "Richtlinien für das Minimieren des Fensters und die Integration des Claude-Plugins konfigurieren.",
     "launchOnStartup": "Beim Systemstart starten",
-    "launchOnStartupDescription": "CC Switch beim Start des Systems automatisch ausführen",
+    "launchOnStartupDescription": "CC Switch Enhanced beim Start des Systems automatisch ausführen",
     "silentStartup": "Stiller Start",
     "silentStartupDescription": "Im Hintergrund starten, ohne das Hauptfenster anzuzeigen",
     "autoLaunchFailed": "Autostart konnte nicht eingerichtet werden",
@@ -932,7 +932,7 @@
     "codexAuth": "Erweiterungen für die Codex-App",
     "codexQuotaProtection": {
       "title": "Schutz des offiziellen Kontingents",
-      "help": "Pausiert neue offizielle Anfragen, sobald einer der beiden Nutzungsschwellenwerte erreicht ist; Modelle von Drittanbietern bleiben verfügbar. Erfasst nur offizielle Codex-Anfragen über das lokale Routing von CC Switch. Die Nutzung wird aus den Kontingentinformationen gelesen, die offizielle Antworten ohnehin enthalten, sodass die normale Nutzung keine zusätzlichen Anfragen erzeugt; nur die erste Anfrage oder eine Anfrage nach etwa 5 Minuten Leerlauf löst eine separate Kontingentabfrage aus. Kann die Nutzung nicht ermittelt werden (Netzwerkprobleme, abgelaufene Anmeldung usw.), werden Anfragen wie gewohnt durchgelassen statt blockiert. Bereits zugelassene Anfragen und andere Apps können die Nutzung dennoch über einen Schwellenwert hinaus treiben; solange pausiert ist, aktiviert eine Erschöpfung des normalen Kontingents die Luna Reserve nicht.",
+      "help": "Pausiert neue offizielle Anfragen, sobald einer der beiden Nutzungsschwellenwerte erreicht ist; Modelle von Drittanbietern bleiben verfügbar. Erfasst nur offizielle Codex-Anfragen über das lokale Routing von CC Switch Enhanced. Die Nutzung wird aus den Kontingentinformationen gelesen, die offizielle Antworten ohnehin enthalten, sodass die normale Nutzung keine zusätzlichen Anfragen erzeugt; nur die erste Anfrage oder eine Anfrage nach etwa 5 Minuten Leerlauf löst eine separate Kontingentabfrage aus. Kann die Nutzung nicht ermittelt werden (Netzwerkprobleme, abgelaufene Anmeldung usw.), werden Anfragen wie gewohnt durchgelassen statt blockiert. Bereits zugelassene Anfragen und andere Apps können die Nutzung dennoch über einen Schwellenwert hinaus treiben; solange pausiert ist, aktiviert eine Erschöpfung des normalen Kontingents die Luna Reserve nicht.",
       "thresholds": "Nutzungsgrenzen für offizielle Anfragen",
       "fiveHour": "5-Stunden-Nutzung (%)",
       "weekly": "Wochennutzung (%)",
@@ -957,7 +957,7 @@
     "codexStackClassicSubagentsDescription": "Muss aktiviert sein, wenn der Haupt-Agent und ein Sub-Agent unterschiedliche Anbieter verwenden, sonst kann der Sub-Agent seine Aufgabe nicht empfangen.",
     "codexStackClassicSubagentsForcedV2": "Die Codex-config.toml aktiviert [features] multi_agent_v2, das Vorrang vor dieser Einstellung hat; sie hat daher keine Wirkung.",
     "codexSessionCompression": "Alte Codex-Sitzungen komprimieren",
-    "codexSessionCompressionDescription": "Wenn aktiviert, komprimiert Codex bei jedem Start im Hintergrund Sitzungsdateien, die seit 7 Tagen unverändert sind, was viel Speicherplatz spart. Codex dekomprimiert eine Sitzung automatisch, wenn Sie sie fortsetzen. CC Switch listet und zählt komprimierte Sitzungen weiterhin; die Liste zeigt lediglich keine Vorschau ihrer letzten Antwort. Dies ist eine noch in Entwicklung befindliche Codex-Funktion: Codex zeigt bei jedem Start einen Hinweis an, solange sie aktiv ist. Erfordert eine aktuelle Codex-Version und wirkt nach einem Neustart von Codex. Beim Ausschalten wird nicht mehr komprimiert; bereits komprimierte Sitzungen bleiben unverändert.",
+    "codexSessionCompressionDescription": "Wenn aktiviert, komprimiert Codex bei jedem Start im Hintergrund Sitzungsdateien, die seit 7 Tagen unverändert sind, was viel Speicherplatz spart. Codex dekomprimiert eine Sitzung automatisch, wenn Sie sie fortsetzen. CC Switch Enhanced listet und zählt komprimierte Sitzungen weiterhin; die Liste zeigt lediglich keine Vorschau ihrer letzten Antwort. Dies ist eine noch in Entwicklung befindliche Codex-Funktion: Codex zeigt bei jedem Start einen Hinweis an, solange sie aktiv ist. Erfordert eine aktuelle Codex-Version und wirkt nach einem Neustart von Codex. Beim Ausschalten wird nicht mehr komprimiert; bereits komprimierte Sitzungen bleiben unverändert.",
     "codexSessionCompressionUsage": "Sitzungen belegen derzeit {{size}}",
     "codexSessionCompressionFailed": "Die Einstellung zur Codex-Sitzungskomprimierung konnte nicht geändert werden",
     "unifyCodexHistoryRestoreCompleted": "Offizieller Sitzungsverlauf aus der Sicherung wiederhergestellt ({{files}} Sitzungsdateien, {{rows}} Indexzeilen)",
@@ -1028,6 +1028,7 @@
     "browseDirectory": "Verzeichnis auswählen",
     "resetDefault": "Auf Standardverzeichnis zurücksetzen (wirkt nach dem Speichern)",
     "checkForUpdates": "Nach Updates suchen",
+    "updatesDisabled": "Updates sind in diesem Build deaktiviert",
     "updateTo": "Auf v{{version}} aktualisieren",
     "updating": "Wird aktualisiert …",
     "checking": "Wird geprüft …",
@@ -1045,7 +1046,7 @@
     "viewCurrentReleaseNotes": "Versionshinweise zur aktuellen Version anzeigen",
     "officialWebsite": "Offizielle Website",
     "github": "GitHub",
-    "starPrompt": "Wenn Ihnen CC Switch geholfen hat, geben Sie uns bitte einen Stern auf GitHub – das bedeutet uns sehr viel",
+    "starPrompt": "Wenn Ihnen CC Switch Enhanced geholfen hat, geben Sie uns bitte einen Stern auf GitHub – das bedeutet uns sehr viel",
     "starOnGithub": "Auf GitHub mit Stern markieren",
     "manualInstallCommands": "Manuelle Installationsbefehle",
     "manualUninstallCommands": "Manuelle Deinstallationsbefehle",
@@ -1108,7 +1109,7 @@
     "toolUpgradeConfirmBtn": "Upgrade bestätigen",
     "toolUpgradeUnanchoredHint": "Es lässt sich nicht bestimmen, welche Installation Ihre Kommandozeile verwendet; der Standard-Upgrade-Befehl wird ausgeführt (installiert möglicherweise in das erste npm im PATH).",
     "toolUpgradeUnmanagedTitle": "Upgrade dieser Tools übersprungen",
-    "toolUpgradeUnmanagedDetail": "{{tool}} ({{path}}) wurde weder per npm noch mit einem bekannten Installer installiert, daher kann CC Switch nicht erkennen, wie es zu aktualisieren ist. Aktualisieren Sie es auf dem Weg, auf dem Sie es installiert haben (z. B. winget, Scoop oder erneutes Ausführen des offiziellen Installationsskripts).",
+    "toolUpgradeUnmanagedDetail": "{{tool}} ({{path}}) wurde weder per npm noch mit einem bekannten Installer installiert, daher kann CC Switch Enhanced nicht erkennen, wie es zu aktualisieren ist. Aktualisieren Sie es auf dem Weg, auf dem Sie es installiert haben (z. B. winget, Scoop oder erneutes Ausführen des offiziellen Installationsskripts).",
     "toolUpgradeDesktopManagedDetail": "Diese OpenCode-CLI ist in OpenCode Desktop enthalten und wird zusammen mit der Desktop-App aktualisiert.",
     "envBadge": {
       "wsl": "WSL",
@@ -1172,13 +1173,13 @@
     "ipDiagnostics": {
       "title": "IP-Diagnose",
       "scope": "Prüft die Ausgangsinformationen der gewählten Netzwerkroute. Diese Stichproben bestätigen keine DNS- oder Browser-Isolation und sagen keine Kontosperren voraus.",
-      "exitScope": "Angezeigt wird der Ausgang, den CC Switch über die gewählte Route zu den Prüfdiensten nutzt; bei anderen Apps kann er abweichen: Im Direktmodus verwenden Clients wie Claude Code und Codex ihre eigenen Proxy-Einstellungen, und ein Proxy-Tool mit domainbasierten Regeln kann KI-Dienste und diese Prüfdienste über unterschiedliche Knoten leiten.",
+      "exitScope": "Angezeigt wird der Ausgang, den CC Switch Enhanced über die gewählte Route zu den Prüfdiensten nutzt; bei anderen Apps kann er abweichen: Im Direktmodus verwenden Clients wie Claude Code und Codex ihre eigenen Proxy-Einstellungen, und ein Proxy-Tool mit domainbasierten Regeln kann KI-Dienste und diese Prüfdienste über unterschiedliche Knoten leiten.",
       "route": "Netzwerkroute",
       "saved": "Gespeicherter globaler Proxy",
       "custom": "Temporärer Proxy",
       "proxyUrl": "Adresse des temporären Proxys",
       "explicitRoute": "Anfragen laufen über diesen Proxy, die gespeicherte Konfiguration bleibt unverändert. Schlägt der Proxy fehl, wird nicht auf eine Direktverbindung zurückgefallen.",
-      "systemRoute": "Kein Proxy angegeben: Es gilt das Systemproxy-Verhalten von CC Switch. Dabei kann ein Systemproxy oder eine Direktverbindung verwendet werden.",
+      "systemRoute": "Kein Proxy angegeben: Es gilt das Systemproxy-Verhalten von CC Switch Enhanced. Dabei kann ein Systemproxy oder eine Direktverbindung verwendet werden.",
       "settingsError": "Der gespeicherte Proxy konnte nicht geladen werden. Bitte erneut versuchen oder einen temporären Proxy wählen.",
       "privacy": "Läuft nur nach einem Klick auf IP prüfen. Sendet Anfragen an icanhazip.com und ipify.org und übermittelt die ermittelte IP anschließend an ipwho.is, um Standort- und Netzwerkdaten abzufragen.",
       "run": "IP prüfen",
@@ -1238,7 +1239,7 @@
     "deleteSessionHint": "Löschen Sie diese Sitzung in WorkBuddy, um Sitzungsliste und Verlauf gemeinsam zu aktualisieren.",
     "empty": {
       "title": "Noch keine WorkBuddy-Anbieter",
-      "description": "CC Switch schreibt Anbieter als benutzerdefinierte Modelle in ~/.workbuddy/models.json und lässt Modelle, die Sie in WorkBuddy hinzugefügt haben, unberührt – es gibt also nichts zu importieren. Verwenden Sie die Schaltfläche + oben rechts, um ein Preset oder einen benutzerdefinierten Anbieter hinzuzufügen."
+      "description": "CC Switch Enhanced schreibt Anbieter als benutzerdefinierte Modelle in ~/.workbuddy/models.json und lässt Modelle, die Sie in WorkBuddy hinzugefügt haben, unberührt – es gibt also nichts zu importieren. Verwenden Sie die Schaltfläche + oben rechts, um ein Preset oder einen benutzerdefinierten Anbieter hinzuzufügen."
     },
     "form": {
       "providerKeyHint": "Nur Kleinbuchstaben, Ziffern und Bindestriche. Kennzeichnet, welche Einträge in models.json zu diesem Anbieter gehören.",
@@ -1374,7 +1375,7 @@
     },
     "current": {
       "readFailed": "Die Anbieterkonfiguration von Pi konnte nicht gelesen werden",
-      "stateUnavailableHint": "Anbieteränderungen sind deaktiviert, bis CC Switch die Anbieterkonfiguration von Pi lesen kann."
+      "stateUnavailableHint": "Anbieteränderungen sind deaktiviert, bis CC Switch Enhanced die Anbieterkonfiguration von Pi lesen kann."
     },
     "prompts": {
       "globalTab": "Bibliothek",
@@ -1427,7 +1428,7 @@
       "libraryLabel": "Pi-Prompt-Bibliothek",
       "systemFilesLabel": "Pi-System-Prompt-Dateien",
       "templatesLabel": "Pi-Prompt-Vorlagen",
-      "externalTitle": "AGENTS.md wurde außerhalb von CC Switch geändert",
+      "externalTitle": "AGENTS.md wurde außerhalb von CC Switch Enhanced geändert",
       "externalDetail": "Der Inhalt ({{size}}) unterscheidet sich von allen Prompts der Bibliothek, daher wird keiner als aktiviert angezeigt. Er wird in der Bibliothek gespeichert, bevor ein anderer aktiviert wird.",
       "saveToLibrary": "In Bibliothek speichern",
       "reloadAfterDelete": "Geöffnete Pi-Sitzungen übernehmen dies nach /reload im Leerlauf.",
@@ -1514,7 +1515,7 @@
     "expandContent": "Vollständigen Inhalt anzeigen",
     "collapseContent": "Einklappen",
     "helpTitle": "Woher Sitzungen stammen",
-    "helpBody": "CC Switch liest die Sitzungsaufzeichnungen, die jede App auf diesem Computer ablegt. Siehe „Speicherorte der Sitzungen“ im ⋯-Menü. Claude Desktop hat keine eigenen Sitzungsaufzeichnungen.",
+    "helpBody": "CC Switch Enhanced liest die Sitzungsaufzeichnungen, die jede App auf diesem Computer ablegt. Siehe „Speicherorte der Sitzungen“ im ⋯-Menü. Claude Desktop hat keine eigenen Sitzungsaufzeichnungen.",
     "moreActions": "Weitere Sitzungsaktionen",
     "refreshList": "Liste aktualisieren",
     "listRefreshed": "Sitzungsliste aktualisiert",
@@ -1522,7 +1523,7 @@
     "preferredTerminal": "Bevorzugtes Terminal",
     "whereMenu": "Speicherorte der Sitzungen",
     "whereTitle": "Speicherorte der Sitzungen",
-    "whereLead": "CC Switch liest Sitzungen von diesen Orten. Claude Desktop hat keine eigenen Sitzungsaufzeichnungen.",
+    "whereLead": "CC Switch Enhanced liest Sitzungen von diesen Orten. Claude Desktop hat keine eigenen Sitzungsaufzeichnungen.",
     "whereNote": "Apps mit einem benutzerdefinierten Konfigurationsverzeichnis in den Optionen werden aus diesem Verzeichnis gelesen.",
     "appPrefix": "App: ",
     "chooseApp": "App auswählen",
@@ -1569,7 +1570,7 @@
     "hermesLimit": "Hermes zeigt nur die neuesten 500 Sitzungen",
     "emptyApp": "Noch keine {{app}}-Sitzungen",
     "emptyAll": "Noch keine Sitzungen",
-    "emptyAppHint": "CC Switch liest Sitzungsdaten aus {{path}}",
+    "emptyAppHint": "CC Switch Enhanced liest Sitzungsdaten aus {{path}}",
     "emptySearch": "Keine Sitzungstitel, Ordner oder ersten/letzten Nachrichten passen zu „{{query}}“",
     "clearSearchAction": "Suche löschen",
     "emptySearchEnableContent": "Nachrichtentext durchsuchen",
@@ -1817,7 +1818,7 @@
       "kimi": "Neue Kimi-Nutzer erhalten 10 % ihrer ersten erfolgreichen Aufladung als Bonus-API-Guthaben zurück, bis zu 1.000 CNY ¥.",
       "a6api": "A6API ist eine Token-Aggregationsplattform mit integrierter Echtzeit-Preisrangliste, die automatisch den günstigsten Marktpreis wählt. Reibungslos und stabil, einfach zu bedienen und ohne lästige Preisvergleiche. Jetzt registrieren und kostenloses Testguthaben sichern!",
       "sudocode": "SudoCode bietet Claude Code und Codex einen gemeinsamen API-Endpunkt; die Konsole schlüsselt Token-Verbrauch und Kosten jeder Anfrage nach Modell auf. Registrieren Sie sich und treten Sie der QQ-Gruppe 1030742788 bei, um einen Tagespass im Wert von 10 CNY ¥ zu erhalten.",
-      "packycode": "PackyCode ist ein offizieller Partner von CC Switch. Registrieren Sie sich über diesen Link und geben Sie beim Aufladen den Promo-Code „cc-switch“ ein, um 10 % Rabatt zu erhalten",
+      "packycode": "PackyCode ist ein offizieller Partner von CC Switch Enhanced. Registrieren Sie sich über diesen Link und geben Sie beim Aufladen den Promo-Code „cc-switch“ ein, um 10 % Rabatt zu erhalten",
       "apikeyfun": "APIKEY.FUN bietet CC-Switch-Nutzern ein Sonderangebot. Registrieren Sie sich über den exklusiven Link und erhalten Sie dauerhaft bis zu 5 % Rabatt auf Aufladungen.",
       "apinebula": "APINEBULA bietet CC-Switch-Nutzern einen Sonderrabatt: Registrieren Sie sich über den Link und geben Sie bei Ihrer ersten Aufladung den Promo-Code „ccswitch“ ein, um 10 % Rabatt zu erhalten.",
       "patewayai": "PatewayAI ist ein API-Relay-Anbieter für erfahrene KI-Entwickler und unterstützt Claude, die GPT-Serie sowie zahlreiche gängige chinesische Modelle vollständig. Alle Modelle stammen aus offiziellen, hochwertigen Kanälen – nie verwässert, nie gefälscht – und die Abrechnung ist transparent und nachvollziehbar. Der Sparmodus kostet nur ab 5 % des Originalpreises. Registrieren Sie sich über diesen Link und erhalten Sie 1 $ Testguthaben gratis; mit gelegentlichen Aktionen gibt es weiteres Gratisguthaben. Die Plattform bietet außerdem Nebenläufigkeit auf Unternehmensniveau, eine eigene Admin-Konsole, formelle Verträge und Rechnungen sowie einen beidseitigen Empfehlungsbonus auf Aufladungen von bis zu 150 $.",
@@ -1825,16 +1826,16 @@
       "runapi": "RunAPI bietet CC-Switch-Nutzern besondere Vorteile. Registrieren Sie sich über diesen Link und erhalten Sie 10 % Rabatt auf Ihre erste Aufladung.",
       "opencode_go": "OpenCode Go bietet Abo-Zugang zu einer Reihe von Coding-Modellen. Tarifdetails ansehen und über diesen Link abonnieren.",
       "dmxapi": "Exklusives Modell für Claude Code jetzt 66 % günstiger!",
-      "cubence": "Cubence ist ein offizieller Partner von CC Switch. Registrieren Sie sich über diesen Link und geben Sie beim Aufladen den Promo-Code „CCSWITCH“ ein, um bei jeder Aufladung 10 % Rabatt zu erhalten",
+      "cubence": "Cubence ist ein offizieller Partner von CC Switch Enhanced. Registrieren Sie sich über diesen Link und geben Sie beim Aufladen den Promo-Code „CCSWITCH“ ein, um bei jeder Aufladung 10 % Rabatt zu erhalten",
       "aigocode": "Eine abonnementbasierte KI-Coding-Plattform, nicht nur Abrechnung pro Token. Ein Konto, ein Monatstarif für Claude Code, Codex und Gemini, mit Direktverbindung auf dem Festland und schnellen Antworten. Abonnieren Sie über diesen Link und erhalten Sie 10 % zusätzliche Credits!",
-      "rightcode": "RightCode ist ein offizieller Partner von CC Switch. Registrieren Sie sich über diesen Link und erhalten Sie bei jeder Aufladung 5 % Bonusguthaben!",
-      "aicodemirror": "AICodeMirror ist ein offizieller Partner von CC Switch. Registrieren Sie sich über diesen Link und erhalten Sie 20 % Rabatt!",
+      "rightcode": "RightCode ist ein offizieller Partner von CC Switch Enhanced. Registrieren Sie sich über diesen Link und erhalten Sie bei jeder Aufladung 5 % Bonusguthaben!",
+      "aicodemirror": "AICodeMirror ist ein offizieller Partner von CC Switch Enhanced. Registrieren Sie sich über diesen Link und erhalten Sie 20 % Rabatt!",
       "aicoding": "AI Coding bietet CC-Switch-Nutzern einen exklusiven Rabatt – 10 % Rabatt auf Ihre erste Aufladung!",
       "crazyrouter": "CrazyRouter bietet CC-Switch-Nutzern einen exklusiven Bonus – 30 % zusätzliches Guthaben auf Ihre erste Aufladung!",
       "sssaicode": "SSAI Code bietet CC-Switch-Nutzern einen exklusiven Bonus – 10 $ zusätzliches Guthaben bei jeder Aufladung!",
-      "siliconflow": "SiliconFlow ist ein offizieller Partner von CC Switch",
+      "siliconflow": "SiliconFlow ist ein offizieller Partner von CC Switch Enhanced",
       "ucloud": "Compshare bietet CC-Switch-Nutzern einen exklusiven Bonus – registrieren Sie sich über diesen Link und erhalten Sie ¥5 Plattform-Testguthaben!",
-      "micu": "Micu ist ein offizieller Partner von CC Switch",
+      "micu": "Micu ist ein offizieller Partner von CC Switch Enhanced",
       "shengsuanyun": "Shengsuanyun bietet CC-Switch-Nutzern exklusive Vorteile. Neue Nutzer, die sich über diesen Link registrieren, erhalten ¥10 Gratisguthaben und 10 % Bonus auf die erste Aufladung!",
       "doubaoseed": "DouBao bietet CC-Switch-Nutzern exklusive Vorteile: Registrieren Sie sich über diesen Link und erhalten Sie 500K Token Inferenzguthaben für alle DouBao-Textmodelle sowie 5M Token kostenloses Seedance-2.0-Guthaben.",
       "volcengine_agentplan": "Volcengine Ark Agent Plan bietet CC-Switch-Nutzern exklusive Vorteile: Abonnieren Sie über diesen Link, und Neukunden erhalten in den ersten zwei Monaten 75 % Rabatt sowie mit dem exklusiven Einladungscode 6J6FV5N2 weitere 5 % Rabatt – schon ab ¥9,4/Monat!",
@@ -2159,8 +2160,8 @@
     "remove": {
       "titleOne": "Konto „{{login}}“ löschen?",
       "titleAll": "Alle {{service}}-Konten löschen?",
-      "leadOne": "Dadurch werden die Anmeldedaten gelöscht, die CC Switch für dieses Konto speichert. Dies kann nicht rückgängig gemacht werden.",
-      "leadAll": "Dadurch werden die Anmeldedaten gelöscht, die CC Switch für diese {{count}} Konten speichert. Dies kann nicht rückgängig gemacht werden.",
+      "leadOne": "Dadurch werden die Anmeldedaten gelöscht, die CC Switch Enhanced für dieses Konto speichert. Dies kann nicht rückgängig gemacht werden.",
+      "leadAll": "Dadurch werden die Anmeldedaten gelöscht, die CC Switch Enhanced für diese {{count}} Konten speichert. Dies kann nicht rückgängig gemacht werden.",
       "brokenOne": "Diese Anbieter funktionieren nicht mehr, bis Sie sich erneut anmelden oder ein anderes Konto wählen:",
       "brokenAll": "Diese Anbieter funktionieren nicht mehr, bis Sie sich erneut anmelden:",
       "moved": "Diese Anbieter verwenden das Standardkonto und wechseln zum neuen Standard:",
@@ -2323,7 +2324,7 @@
     "headerName": "Header",
     "headerValue": "Wert",
     "headerNamePlaceholder": "X-Title",
-    "headerValuePlaceholder": "CC Switch",
+    "headerValuePlaceholder": "CC Switch Enhanced",
     "removeHeader": "Header entfernen",
     "noHeaders": "Keine benutzerdefinierten Header konfiguriert",
     "extraOptions": "Zusätzliche Optionen",
@@ -2619,11 +2620,11 @@
     "modelsDevDefaultHint": "Die {{shown}} zuletzt veröffentlichten Modelle (von {{total}}) – tippen Sie, um alle zu durchsuchen",
     "modelsDevAutoSync": {
       "title": "Automatische models.dev-Preissynchronisierung",
-      "description": "Wenn aktiviert, werden beim Start von CC Switch regelmäßig die ausgewählten Preise abgerufen und in Ihrer lokalen Preisdatei gehalten.",
+      "description": "Wenn aktiviert, werden beim Start von CC Switch Enhanced regelmäßig die ausgewählten Preise abgerufen und in Ihrer lokalen Preisdatei gehalten.",
       "enabled": "Aktiviert",
       "disabled": "Deaktiviert",
       "enableConfirmTitle": "Automatische Preissynchronisierung aktivieren?",
-      "enableConfirmMessage": "Nach der Aktivierung aktualisiert CC Switch beim Start regelmäßig die Preise der ausgewählten Modelle von models.dev (höchstens alle 6 Stunden). Integrierte und manuell festgelegte Preise mit derselben Modell-ID werden überschrieben.",
+      "enableConfirmMessage": "Nach der Aktivierung aktualisiert CC Switch Enhanced beim Start regelmäßig die Preise der ausgewählten Modelle von models.dev (höchstens alle 6 Stunden). Integrierte und manuell festgelegte Preise mit derselben Modell-ID werden überschrieben.",
       "enableConfirmAction": "Automatische Synchronisierung aktivieren",
       "configure": "Modelle auswählen",
       "configureTitle": "Modelle für die automatische Preissynchronisierung auswählen",
@@ -2793,7 +2794,7 @@
     "sources": {
       "scanTitle": "Sitzungsprotokolle automatisch scannen",
       "scanHelpTitle": "Was sind Sitzungsprotokolle?",
-      "scanHelp": "Die Konversationsaufzeichnungen, die jede App auf diesem Computer schreibt. CC Switch liest die Nutzung daraus, sodass Sie auch ohne Routing Daten erhalten.",
+      "scanHelp": "Die Konversationsaufzeichnungen, die jede App auf diesem Computer schreibt. CC Switch Enhanced liest die Nutzung daraus, sodass Sie auch ohne Routing Daten erhalten.",
       "coverage": "Deckt {{total}} Apps ab: {{apps}}",
       "cadenceOn": "Scannt beim Start und alle 10 Minuten im Hintergrund; beim Öffnen der Seite „Nutzung“ wird sofort gescannt, danach im gewählten Intervall",
       "cadenceOff": "Automatischer Scan ist aus; Protokolle werden nur gescannt, wenn Sie auf „Jetzt synchronisieren“ klicken",
@@ -2934,7 +2935,7 @@
   },
   "dbUpgrade": {
     "title": "Datenbankversion ist zu neu",
-    "description": "Diese Datenbank wurde von einer neueren Version von CC Switch erstellt. Aktualisieren Sie die App, um fortzufahren. Durch die Aktualisierung gehen keine Daten verloren.",
+    "description": "Diese Datenbank wurde von einer neueren Version von CC Switch Enhanced erstellt. Aktualisieren Sie die App, um fortzufahren. Durch die Aktualisierung gehen keine Daten verloren.",
     "versionInfo": "Datenbank v{{db}} · App unterstützt v{{supported}}",
     "dbPath": "Datenbankdatei",
     "checking": "Suche nach verfügbaren Updates …",
@@ -3110,7 +3111,7 @@
     "name": "Name",
     "namePlaceholder": "z. B. Coding-Regeln des Teams",
     "description": "Notiz",
-    "descriptionPlaceholder": "Optional, nur in CC Switch sichtbar",
+    "descriptionPlaceholder": "Optional, nur in CC Switch Enhanced sichtbar",
     "content": "Text",
     "contentPlaceholder": "# {{filename}}\n\nDauerhafte Anweisungen für {{appName}}, in Markdown …",
     "loadFailed": "Prompts konnten nicht geladen werden",
@@ -3170,7 +3171,7 @@
     "deleteBlocked": "Vor dem Löschen deaktivieren",
     "emptyTitle": "Noch keine {{app}}-Prompts",
     "emptyTarget": "Der aktivierte Prompt wird nach {{path}} geschrieben.",
-    "emptyFile": "{{path}} enthält bereits {{size}} Inhalt, der noch nicht in CC Switch ist",
+    "emptyFile": "{{path}} enthält bereits {{size}} Inhalt, der noch nicht in CC Switch Enhanced ist",
     "importExisting": "Vorhandenen Inhalt importieren",
     "formDescription": "Name, Notiz und der nach {{file}} geschriebene Text",
     "requiredMark": "(erforderlich)",
@@ -3211,7 +3212,7 @@
       "savedActive": "„{{name}}“ gespeichert und {{path}} überschrieben",
       "savedActivePi": "„{{name}}“ gespeichert und AGENTS.md geschrieben",
       "deleted": "„{{name}}“ gelöscht",
-      "deletedSub": "Nur aus CC Switch entfernt; {{path}} bleibt unverändert",
+      "deletedSub": "Nur aus CC Switch Enhanced entfernt; {{path}} bleibt unverändert",
       "deletedPiSub": "Nur aus der Bibliothek entfernt; AGENTS.md bleibt unverändert",
       "restored": "„{{name}}“ wiederhergestellt",
       "imported": "Inhalt von {{path}} importiert; die Datei bleibt unverändert",
@@ -3528,7 +3529,7 @@
     "installSuccess": "Skill {{name}} installiert",
     "installFailed": "Installation fehlgeschlagen",
     "uninstallSuccess": "Skill {{name}} deinstalliert",
-    "uninstallPiPreserved": "Die Kopie in Pi ließ sich nicht als von CC Switch verwaltet bestätigen und wurde belassen: {{path}}",
+    "uninstallPiPreserved": "Die Kopie in Pi ließ sich nicht als von CC Switch Enhanced verwaltet bestätigen und wurde belassen: {{path}}",
     "uninstallPiCleanupIncomplete": "Die Bereinigung in Pi konnte nicht abgeschlossen werden. Prüfen Sie das Pi-Skills-Verzeichnis manuell auf eine übrig gebliebene Kopie.",
     "uninstallFailed": "Deinstallation fehlgeschlagen",
     "update": "Aktualisieren",
@@ -3640,10 +3641,10 @@
     "noInstalledDescription": "Skills aus Repositories entdecken und installieren oder vorhandene Skills importieren",
     "discover": "Skills entdecken",
     "import": "Vorhandene importieren",
-    "importDescription": "Skills auswählen, die in die einheitliche Verwaltung von CC Switch importiert werden sollen",
+    "importDescription": "Skills auswählen, die in die einheitliche Verwaltung von CC Switch Enhanced importiert werden sollen",
     "importSuccess": "{{count}} Skills erfolgreich importiert",
     "importSelected": "Auswahl importieren ({{count}})",
-    "noUnmanagedFound": "Keine importierbaren Skills gefunden. Alle Skills werden bereits von CC Switch verwaltet.",
+    "noUnmanagedFound": "Keine importierbaren Skills gefunden. Alle Skills werden bereits von CC Switch Enhanced verwaltet.",
     "unmanagedAvailable": "Importierbare Skills",
     "foundIn": "Gefunden in",
     "local": "Lokal",
@@ -3707,7 +3708,7 @@
       "move": "Verschieben und umstellen",
       "moving": "Wird verschoben …",
       "moveConfirmTitle": "{{count}} Skills nach {{path}} verschieben?",
-      "moveConfirmBody": "Jede Masterkopie wird verschoben, anschließend werden die Verknüpfungen in jeder App auf den neuen Ort gesetzt. Beenden Sie CC Switch nicht, bevor das Verschieben abgeschlossen ist.",
+      "moveConfirmBody": "Jede Masterkopie wird verschoben, anschließend werden die Verknüpfungen in jeder App auf den neuen Ort gesetzt. Beenden Sie CC Switch Enhanced nicht, bevor das Verschieben abgeschlossen ist.",
       "moveConfirmButton": "Verschieben und umstellen",
       "moveDone": "{{count}} Skills nach {{path}} verschoben",
       "movePartial": "{{migrated}} Skills verschoben, {{errors}} fehlgeschlagen. Details finden Sie in den Protokollen.",
@@ -3723,7 +3724,7 @@
   },
   "deeplink": {
     "confirmImport": "Anbieter-Import bestätigen",
-    "confirmImportDescription": "Die folgende Konfiguration wird aus dem Deep Link in CC Switch importiert",
+    "confirmImportDescription": "Die folgende Konfiguration wird aus dem Deep Link in CC Switch Enhanced importiert",
     "importPrompt": "Prompt importieren",
     "importPromptDescription": "Bitte bestätigen Sie, ob dieser System-Prompt importiert werden soll",
     "importMcp": "MCP-Server importieren",
@@ -3753,7 +3754,7 @@
     "import": "Importieren",
     "importing": "Wird importiert …",
     "warning": "Bitte prüfen Sie vor dem Import, ob die obigen Angaben korrekt sind. Sie können den Anbieter später in der Anbieterliste bearbeiten oder löschen.",
-    "providerEnabledWarning": "Nach dem Import wechselt CC Switch sofort zu diesem Anbieter, und Client-Anfragen gehen an den oben genannten Endpunkt",
+    "providerEnabledWarning": "Nach dem Import wechselt CC Switch Enhanced sofort zu diesem Anbieter, und Client-Anfragen gehen an den oben genannten Endpunkt",
     "apiFormat": "API-Format",
     "switchAfterImport": "Nach dem Import zu diesem Anbieter wechseln",
     "addToAppAfterImport": "Nach dem Import zur {{app}}-Konfiguration hinzufügen",
@@ -3990,7 +3991,7 @@
         "authTitle": "Codex hat möglicherweise noch das vorherige Konto im Cache; starten Sie dessen Hintergrundserver neu, um die neue Anmeldung zu laden",
         "title": "Codex verwendet noch eine alte Modellliste, daher werden die aktuellen Modelle nicht angezeigt",
         "unverifiedTitle": "Codex-Apps, die vor dem Wechsel geöffnet waren, verwenden möglicherweise noch das vorherige Konto oder die vorherige Modellliste",
-        "unverifiedHint": "CC Switch kann nicht feststellen, ob die Desktop-App oder Editor-Erweiterungen laufen. Wenn sie nicht geöffnet sind, schließen Sie diesen Hinweis einfach.",
+        "unverifiedHint": "CC Switch Enhanced kann nicht feststellen, ob die Desktop-App oder Editor-Erweiterungen laufen. Wenn sie nicht geöffnet sind, schließen Sie diesen Hinweis einfach.",
         "daemon": "CLI: Codex erneut zu öffnen genügt nicht; der Hintergrund-Daemon muss neu gestartet werden.",
         "others": "Desktop-App: Beenden Sie sie vollständig und öffnen Sie sie erneut (⌘Q unter macOS; das Fenster zu schließen genügt nicht). Editor-Erweiterungen: Öffnen Sie das Editor-Fenster erneut.",
         "restart": "Codex-Daemon neu starten",
@@ -4063,7 +4064,7 @@
     "unreachable": "{{providerName}} ist nicht erreichbar: {{message}}",
     "unreachableHint": "Es konnte keine Verbindung hergestellt werden (DNS / Verbindung / TLS / Zeitüberschreitung). Prüfen Sie die base_url und Ihr Netzwerk.",
     "hint": {
-      "blocked": "Das System hat die Verbindung abgelehnt. Meist blockiert eine Firewall oder Sicherheitssoftware CC Switch. Erlaube CC Switch in der Firewall den Netzwerkzugriff; auch Adressen im lokalen Netz brauchen das.",
+      "blocked": "Das System hat die Verbindung abgelehnt. Meist blockiert eine Firewall oder Sicherheitssoftware CC Switch Enhanced. Erlaube CC Switch Enhanced in der Firewall den Netzwerkzugriff; auch Adressen im lokalen Netz brauchen das.",
       "refused": "Die Adresse ist erreichbar, aber auf diesem Port läuft kein Dienst. Prüfe, ob der Dienst gestartet ist und der Port stimmt.",
       "timeout": "Zeitüberschreitung beim Verbinden. Prüfe Netzwerk und Adresse; möglicherweise verwirft auch eine Firewall oder Sicherheitssoftware die Verbindung stillschweigend.",
       "dns": "Der Domainname konnte nicht aufgelöst werden. Prüfe die Domain in der Adresse auf Tippfehler sowie Netzwerk und DNS.",
@@ -4073,12 +4074,12 @@
   },
   "backgroundTask": {
     "updateCheckFailed": {
-      "title": "Suche nach CC Switch-Updates fehlgeschlagen",
-      "description": "Beim Start fragt CC Switch dl.ccswitch.io (ersatzweise github.com) nach einer neuen Version, diesmal ohne Erfolg: {{detail}}. Alles andere funktioniert weiter; blockiert dein Netzwerk oder deine Firewall die Anfrage, kannst du das ignorieren."
+      "title": "Suche nach CC Switch Enhanced-Updates fehlgeschlagen",
+      "description": "Beim Start fragt CC Switch Enhanced dl.ccswitch.io (ersatzweise github.com) nach einer neuen Version, diesmal ohne Erfolg: {{detail}}. Alles andere funktioniert weiter; blockiert dein Netzwerk oder deine Firewall die Anfrage, kannst du das ignorieren."
     },
     "modelsDevSyncFailed": {
       "title": "Modellpreise konnten nicht synchronisiert werden",
-      "description": "CC Switch lädt regelmäßig Modellpreise von models.dev, um Nutzungskosten zu berechnen, diesmal ohne Erfolg: {{detail}}. Alles andere funktioniert weiter."
+      "description": "CC Switch Enhanced lädt regelmäßig Modellpreise von models.dev, um Nutzungskosten zu berechnen, diesmal ohne Erfolg: {{detail}}. Alles andere funktioniert weiter."
     },
     "networkError": "Server nicht erreichbar",
     "mute": "Nicht mehr anzeigen",
@@ -4405,7 +4406,7 @@
     "appsTitle": "Apps: installieren, aktualisieren, festlegen, welche in der Seitenleiste erscheinen",
     "appsHasUpdate": "Apps · Updates verfügbar",
     "settings": "Optionen",
-    "settingsHasUpdate": "Einstellungen · Eine neue Version von CC Switch ist verfügbar",
+    "settingsHasUpdate": "Einstellungen · Eine neue Version von CC Switch Enhanced ist verfügbar",
     "mode": {
       "route": "Routing",
       "stack": "Aggregation"
@@ -4431,9 +4432,9 @@
     "columnVersion": "Version",
     "columnVisible": "Anzeigen",
     "visibleHelp": "Wenn ausgeschaltet, erscheint die App nicht mehr in der Seitenleiste, im Tray-Menü, in den App-Spalten von MCP / Skills oder in den App-Auswahlen bei Prompts und Sitzungen. Sie wird nur ausgeblendet: Ihre Anbieter, MCP-Server und anderen Einstellungen bleiben erhalten, und ihre eigenen Konfigurationsdateien bleiben unberührt.",
-    "desktopHelp": "Claude Desktop ist eine Desktop-App und kann hier weder installiert noch aktualisiert werden; CC Switch verbindet sich über deren Konfigurationsdatei damit.",
-    "workbuddyHelp": "WorkBuddy ist eine Desktop-App und kann hier weder installiert noch aktualisiert werden; sie aktualisiert sich selbst. CC Switch verbindet sich über deren Konfigurationsdatei (~/.workbuddy/models.json) damit.",
-    "zcodeHelp": "ZCode ist eine Desktop-App und kann hier nicht installiert oder aktualisiert werden; sie aktualisiert sich selbst. CC Switch verbindet sich über ihre Konfigurationsdatei (~/.zcode/v2/provider_config.json).",
+    "desktopHelp": "Claude Desktop ist eine Desktop-App und kann hier weder installiert noch aktualisiert werden; CC Switch Enhanced verbindet sich über deren Konfigurationsdatei damit.",
+    "workbuddyHelp": "WorkBuddy ist eine Desktop-App und kann hier weder installiert noch aktualisiert werden; sie aktualisiert sich selbst. CC Switch Enhanced verbindet sich über deren Konfigurationsdatei (~/.workbuddy/models.json) damit.",
+    "zcodeHelp": "ZCode ist eine Desktop-App und kann hier nicht installiert oder aktualisiert werden; sie aktualisiert sich selbst. CC Switch Enhanced verbindet sich über ihre Konfigurationsdatei (~/.zcode/v2/provider_config.json).",
     "desktopUnsupported": "Auf diesem System nicht unterstützt",
     "desktopConnected": "Verbunden",
     "desktopNotConnected": "Nicht verbunden",
@@ -4547,18 +4548,18 @@
       "routeTitle": "Routing für {{app}} verwenden?",
       "stackTitle": "Aggregation für {{app}} verwenden?",
       "switchTitle": "{{app}} von „{{from}}“ zu „{{to}}“ wechseln?",
-      "routeLead": "Anfragen laufen zuerst über CC Switch auf diesem Rechner und dann zum gewählten Anbieter.",
+      "routeLead": "Anfragen laufen zuerst über CC Switch Enhanced auf diesem Rechner und dann zum gewählten Anbieter.",
       "stackLead": "Der Standardanbieter nimmt Anfragen ohne Präfix entgegen.",
       "routeTo": "Routing zu",
       "stackDefault": "Standardanbieter",
       "officialOption": "{{name}} (offiziell)",
       "stackOfficialNote": "Wenn Sie ein offizielles Abonnement nutzen, legen Sie das offizielle Konto als Standardanbieter fest.",
-      "routeNoteFile": "Schreibt Adresse und Schlüssel in {{file}} um. Der echte Schlüssel bleibt in CC Switch; andere Einstellungen bleiben unberührt.",
+      "routeNoteFile": "Schreibt Adresse und Schlüssel in {{file}} um. Der echte Schlüssel bleibt in CC Switch Enhanced; andere Einstellungen bleiben unberührt.",
       "routeNoteSwitch": "Ein späterer Anbieterwechsel im Tab „Routing“ schreibt die Konfigurationsdatei nicht um.",
-      "routeNoteKeepRunning": "Lassen Sie CC Switch laufen. Beim Beenden wird die direkte Konfiguration zurückgeschrieben; beim nächsten Start verbindet es sich wieder.",
+      "routeNoteKeepRunning": "Lassen Sie CC Switch Enhanced laufen. Beim Beenden wird die direkte Konfiguration zurückgeschrieben; beim nächsten Start verbindet es sich wieder.",
       "desktopRouteNoteModels": "Die Modellliste von Claude Desktop wird zu den Modellen des gerouteten Anbieters; ein späterer Wechsel des gerouteten Anbieters schreibt die Konfigurationsdatei um.",
       "desktopRouteNoteRestart": "{{app}} liest seine Konfiguration nur beim Start: Starten Sie {{app}} nach der Bestätigung neu.",
-      "desktopRouteNoteKeepRunning": "Lassen Sie CC Switch laufen, damit die Anfragen von {{app}} hinausgehen können.",
+      "desktopRouteNoteKeepRunning": "Lassen Sie CC Switch Enhanced laufen, damit die Anfragen von {{app}} hinausgehen können.",
       "stackNoteMembers": "{{names}} fügen {{count}} Modelle hinzu, die in /model mit dem Präfix ccs- erscheinen.",
       "desktopStackNoteMembers": "{{names}} fügen der Modellliste von Claude Desktop {{count}} Modelle hinzu, angezeigt als „Anbieter / Modell“.",
       "stackNoteEmpty": "Noch keine weiteren Anbieter hinzugefügt, daher ist nur der Standard verfügbar. Weitere können Sie später im Tab „Aggregation“ hinzufügen.",
@@ -4568,7 +4569,7 @@
       "leaveStackNote": "Die aggregierten ccs--Modelle verschwinden aus /model. Die Aggregationsliste bleibt erhalten, und sie kehren zurück, wenn Sie wieder zu Aggregation wechseln. Wenn Sie eines davon verwenden, wählen Sie in /model ein reguläres Modell.",
       "desktopLeaveStackNote": "Aggregierte Modelle werden nach einem Neustart aus der Modellliste von Claude Desktop entfernt. Die Aggregationsliste bleibt erhalten, und sie kehren zurück, wenn Sie wieder zu Aggregation wechseln. Wenn Sie eines davon verwenden, wählen Sie ein reguläres Modell.",
       "exitTitle": "{{app}} von „{{from}}“ zurück zu Direkt wechseln?",
-      "exitLead": "{{app}} verbindet sich direkt mit {{provider}}; Anfragen laufen nicht mehr über CC Switch.",
+      "exitLead": "{{app}} verbindet sich direkt mit {{provider}}; Anfragen laufen nicht mehr über CC Switch Enhanced.",
       "exitNoteFile": "Schreibt Adresse und Schlüssel in {{file}} auf die von {{provider}} zurück; andere Einstellungen bleiben unberührt.",
       "exitNoteRouteKept": "Routing-Ziel, Failover-Warteschlange und Einstellungen bleiben erhalten und kehren beim nächsten Start des Routings zurück.",
       "desktopExitNoteRouteKept": "Das Routing-Ziel bleibt erhalten und kehrt beim nächsten Start des Routings zurück.",
@@ -4582,8 +4583,8 @@
     },
     "help": {
       "title": "Worin sich die Verbindungsmodi unterscheiden",
-      "direct": "Direkt: CC Switch greift nie in Ihre Anfragen ein; der Client spricht selbst mit dem gewählten Anbieter und bietet so das nativste Erlebnis.",
-      "route": "Routing: Anfragen laufen über CC Switch auf diesem Rechner und schalten Anbieterwechsel im laufenden Betrieb, Failover, Formatkonvertierung und weitere erweiterte Funktionen frei.",
+      "direct": "Direkt: CC Switch Enhanced greift nie in Ihre Anfragen ein; der Client spricht selbst mit dem gewählten Anbieter und bietet so das nativste Erlebnis.",
+      "route": "Routing: Anfragen laufen über CC Switch Enhanced auf diesem Rechner und schalten Anbieterwechsel im laufenden Betrieb, Failover, Formatkonvertierung und weitere erweiterte Funktionen frei.",
       "stack": "Aggregation: Modelle mehrerer Anbieter stehen gemeinsam in /model, sodass Sie im Client nahtlos zwischen ihnen wechseln können."
     }
   },
@@ -4675,7 +4676,7 @@
     "clientHost": "Verbindungsadresse",
     "clientHostHint": "Wohin sich Clients verbinden. Leer: die Listen-Adresse",
     "clientHostInvalid": "Geben Sie eine IP-Adresse oder einen Hostnamen ein, den Clients erreichen können",
-    "clientHostHelp": "Der Host, den CC Switch in die Client-Konfigurationen schreibt (einschließlich der Gateway-URL von Claude Desktop). Leer lassen, um ihn aus der Listen-Adresse abzuleiten. Setzen Sie ihn, wenn Clients diesen Rechner nicht über Loopback erreichen können, z. B. bei Claude-Desktop-Sitzungen in WSL2 (NAT-Modus): Setzen Sie die Listen-Adresse auf 0.0.0.0 und geben Sie eine Windows-IP ein, die WSL erreichen kann (etwa die Adresse des Adapters vEthernet (WSL)), und lassen Sie den Port durch die Firewall.",
+    "clientHostHelp": "Der Host, den CC Switch Enhanced in die Client-Konfigurationen schreibt (einschließlich der Gateway-URL von Claude Desktop). Leer lassen, um ihn aus der Listen-Adresse abzuleiten. Setzen Sie ihn, wenn Clients diesen Rechner nicht über Loopback erreichen können, z. B. bei Claude-Desktop-Sitzungen in WSL2 (NAT-Modus): Setzen Sie die Listen-Adresse auf 0.0.0.0 und geben Sie eine Windows-IP ein, die WSL erreichen kann (etwa die Adresse des Adapters vEthernet (WSL)), und lassen Sie den Port durch die Firewall.",
     "logging": "Anfragenutzung aufzeichnen",
     "loggingHelp": "Wenn aus, enthält die Nutzung keine Details pro Anfrage für gerouteten Anfragen.",
     "usingApps": "Apps mit Routing · {{count}}",
@@ -4760,7 +4761,7 @@
     },
     "ompDiscovery": {
       "title": "Was Oh My Pi tatsächlich lädt",
-      "help": "Zusätzlich zu seiner eigenen Konfiguration unter ~/.omp/agent erkennt Oh My Pi MCP-Server, Skills, Befehle, Hooks, Regeln und Einstellungen aus den Verzeichnissen anderer Agenten (z. B. ~/.claude von Claude, ~/.codex von Codex). Damit das, was Oh My Pi tatsächlich lädt, mit der Oberfläche von CC Switch übereinstimmt, deaktivieren Sie nicht benötigte Erkennungsquellen über disabledProviders in ~/.omp/agent/config.yml (die IDs entsprechen der Dokumentation, z. B. claude, codex, gemini, opencode, github, agents).",
+      "help": "Zusätzlich zu seiner eigenen Konfiguration unter ~/.omp/agent erkennt Oh My Pi MCP-Server, Skills, Befehle, Hooks, Regeln und Einstellungen aus den Verzeichnissen anderer Agenten (z. B. ~/.claude von Claude, ~/.codex von Codex). Damit das, was Oh My Pi tatsächlich lädt, mit der Oberfläche von CC Switch Enhanced übereinstimmt, deaktivieren Sie nicht benötigte Erkennungsquellen über disabledProviders in ~/.omp/agent/config.yml (die IDs entsprechen der Dokumentation, z. B. claude, codex, gemini, opencode, github, agents).",
       "docsLink": "So verhindern Sie, dass Oh My Pi die Konfiguration anderer Agenten lädt"
     }
   },
@@ -4770,7 +4771,7 @@
     "connection": {
       "unchecked": "Nicht geprüft",
       "connected": "Verbindung erfolgreich",
-      "authRequired": "Server erreichbar, erfordert aber eine Anmeldung (z. B. OAuth). CC Switch prüft ohne die eigene Anmeldung Ihres Clients: Wenn Sie sich im Client angemeldet haben, funktioniert es dort; wenn Sie ein Token in den Headern gesetzt haben, stellen Sie sicher, dass es noch gültig ist",
+      "authRequired": "Server erreichbar, erfordert aber eine Anmeldung (z. B. OAuth). CC Switch Enhanced prüft ohne die eigene Anmeldung Ihres Clients: Wenn Sie sich im Client angemeldet haben, funktioniert es dort; wenn Sie ein Token in den Headern gesetzt haben, stellen Sie sicher, dass es noch gültig ist",
       "disconnected": "Verbindung fehlgeschlagen",
       "checking": "Verbindung wird geprüft",
       "disabled": "Nicht aktiviert"
@@ -4790,7 +4791,7 @@
     "failNoticeTitle": "Konfiguration von {{app}} konnte nicht geschrieben werden",
     "failNoticeBody": "{{error}}. Beheben Sie die Datei und klicken Sie dann auf „Erneut versuchen“.",
     "loadFailed": "Die MCP-Liste konnte nicht geladen werden",
-    "noFilesChanged": "CC Switch hat keine Dateien geändert.",
+    "noFilesChanged": "CC Switch Enhanced hat keine Dateien geändert.",
     "emptyTitle": "Noch keine MCP-Server",
     "emptyBody": "In Ihren Apps bereits eingerichtete MCP-Server können importiert werden",
     "importHelpTitle": "Was der Import liest",
@@ -4810,8 +4811,8 @@
     "disableEverywhere": "Überall ausschalten",
     "deleteEllipsis": "Löschen",
     "deleteTitle": "{{id}} löschen?",
-    "deleteBodyApps": "Dadurch wird er aus CC Switch und aus den Konfigurationsdateien von {{apps}} entfernt. Dies kann nicht rückgängig gemacht werden.",
-    "deleteBody": "Dadurch wird er aus CC Switch entfernt. Dies kann nicht rückgängig gemacht werden.",
+    "deleteBodyApps": "Dadurch wird er aus CC Switch Enhanced und aus den Konfigurationsdateien von {{apps}} entfernt. Dies kann nicht rückgängig gemacht werden.",
+    "deleteBody": "Dadurch wird er aus CC Switch Enhanced entfernt. Dies kann nicht rückgängig gemacht werden.",
     "toast": {
       "written": "Nach {{app}} geschrieben",
       "rowAllOn": "{{id}} ist in allen {{count}} Apps aktiviert",
@@ -4830,7 +4831,7 @@
       "title": "Import abgeschlossen",
       "added": "{{count}} MCP-Server hinzugefügt: {{names}}.",
       "none": "Keine neuen MCP-Server gefunden.",
-      "sameName": "Bei Servern, die bereits in der Liste stehen, wurden nur die passenden App-Schalter eingeschaltet; die Konfiguration in CC Switch hat weiterhin Vorrang.",
+      "sameName": "Bei Servern, die bereits in der Liste stehen, wurden nur die passenden App-Schalter eingeschaltet; die Konfiguration in CC Switch Enhanced hat weiterhin Vorrang.",
       "failedTitle": "Einige Apps konnten nicht gelesen werden",
       "filesTitle": "Welche Dateien gelesen wurden",
       "claudeNote": " (mcpServers auf oberster Ebene)",
@@ -4932,7 +4933,7 @@
       "metaHint": "Anzeigename, Beschreibung, Tags, Startseite, Doku",
       "displayName": "Anzeigename",
       "displayNameHelpTitle": "Wo der Anzeigename erscheint",
-      "displayNameHelp": "Wird nur in CC Switch angezeigt; nicht in App-Konfigurationen geschrieben.",
+      "displayNameHelp": "Wird nur in CC Switch Enhanced angezeigt; nicht in App-Konfigurationen geschrieben.",
       "description": "Beschreibung",
       "tags": "Tags",
       "tagsPlaceholder": "Durch Komma getrennt, z. B. docs, web",
@@ -4944,7 +4945,7 @@
   "skillsPage": {
     "noun": "Skills",
     "helpTitle": "So werden Skills synchronisiert",
-    "help": "Die Hauptkopie liegt im Ordner von CC Switch und wird mit den von Ihnen angehakten Apps synchronisiert. Claude Desktop und OpenClaw unterstützen keine Skills und haben daher keine Spalte.",
+    "help": "Die Hauptkopie liegt im Ordner von CC Switch Enhanced und wird mit den von Ihnen angehakten Apps synchronisiert. Claude Desktop und OpenClaw unterstützen keine Skills und haben daher keine Spalte.",
     "add": "Skill hinzufügen",
     "addMenu": {
       "discover": "In „Entdecken“ durchsuchen",
@@ -4963,7 +4964,7 @@
     "lastChecked": "Zuletzt geprüft: {{when}}",
     "justNow": "gerade eben",
     "banner": {
-      "unmanaged": "{{count}} Skills auf diesem Computer werden nicht von CC Switch verwaltet.",
+      "unmanaged": "{{count}} Skills auf diesem Computer werden nicht von CC Switch Enhanced verwaltet.",
       "reviewImport": "Prüfen und importieren",
       "ignore": "Ignorieren",
       "close": "Schließen"
@@ -5014,7 +5015,7 @@
     "confirm": {
       "uninstallOne": "{{name}} deinstallieren?",
       "uninstallMany": "{{count}} Skills deinstallieren?",
-      "uninstallBody": "Er wird aus jeder App entfernt und die Hauptkopie in CC Switch wird gelöscht. Zuvor wird eine Sicherung unter {{path}} gespeichert.",
+      "uninstallBody": "Er wird aus jeder App entfernt und die Hauptkopie in CC Switch Enhanced wird gelöscht. Zuvor wird eine Sicherung unter {{path}} gespeichert.",
       "uninstallManyButton": "{{count}} deinstallieren",
       "updateAll": "{{count}} Skills aktualisieren?",
       "updateBody": "Beim Aktualisieren wird der lokale Ordner durch den Inhalt des Repositorys ersetzt. Lokale Änderungen bleiben nur in der Sicherung ({{path}}) erhalten.",
@@ -5084,8 +5085,8 @@
     "import": {
       "title": "Skills von diesem Computer importieren",
       "helpTitle": "Was als bereits auf diesem Computer vorhanden gilt",
-      "help": "Ordner, die eine SKILL.md enthalten, aber noch nicht von CC Switch verwaltet werden.",
-      "lead": "Beim Importieren werden sie in den Ordner von CC Switch kopiert; die Originaldateien bleiben unverändert.",
+      "help": "Ordner, die eine SKILL.md enthalten, aber noch nicht von CC Switch Enhanced verwaltet werden.",
+      "lead": "Beim Importieren werden sie in den Ordner von CC Switch Enhanced kopiert; die Originaldateien bleiben unverändert.",
       "searchPlaceholder": "Name oder Speicherort suchen",
       "searchAria": "Zu importierende Skills suchen",
       "selectAll": "Alle auswählen",
@@ -5112,7 +5113,7 @@
   "pluginsPage": {
     "title": "Plugins",
     "helpTitle": "Plugins",
-    "help": "Plugins für Claude Code, Codex, Grok Build, MiniMax Code, OpenClaw, Pi und Antigravity CLI installieren, aktivieren und entfernen. CC Switch führt die jeweilige CLI der App aus, das Ergebnis ist also dasselbe wie beim Plugin-Befehl im Terminal. Bei Pi sind Plugins Pi-Pakete, und der Katalog stammt von npm.",
+    "help": "Plugins für Claude Code, Codex, Grok Build, MiniMax Code, OpenClaw, Pi und Antigravity CLI installieren, aktivieren und entfernen. CC Switch Enhanced führt die jeweilige CLI der App aus, das Ergebnis ist also dasselbe wie beim Plugin-Befehl im Terminal. Bei Pi sind Plugins Pi-Pakete, und der Katalog stammt von npm.",
     "appAria": "App",
     "viewAria": "Plugin-Ansichten",
     "viewInstalled": "Installiert",
@@ -5174,7 +5175,7 @@
       "installed": "{{name}} installiert",
       "installedNeedsConfig": "Deaktiviert installiert. Führen Sie in {{app}} /plugin aus, um die MCP-Server zu konfigurieren und es zu aktivieren.",
       "installFailed": "{{name}} konnte nicht installiert werden",
-      "installNeedsTerminal": "Dieses Plugin führt bei der Installation einen vom Marketplace deklarierten Befehl auf Ihrem Rechner aus, und CC Switch bestätigt das nicht für Sie. Führen Sie {{command}} in einem Terminal aus, bestätigen Sie dort und aktualisieren Sie dann hier.",
+      "installNeedsTerminal": "Dieses Plugin führt bei der Installation einen vom Marketplace deklarierten Befehl auf Ihrem Rechner aus, und CC Switch Enhanced bestätigt das nicht für Sie. Führen Sie {{command}} in einem Terminal aus, bestätigen Sie dort und aktualisieren Sie dann hier.",
       "authRequired": "{{app}} erfordert zuerst eine Anmeldung. Führen Sie {{command}} in einem Terminal aus und versuchen Sie es dann erneut.",
       "pluginInUse": "Dieses Plugin wird derzeit von einem anderen {{app}}- / {{cli}}-Prozess verwendet (z. B. einer laufenden Sitzung, dem Hub oder einem Hintergrunddienst). Schließen Sie ihn und versuchen Sie es erneut.",
       "uninstalled": "{{name}} deinstalliert",
@@ -5185,7 +5186,7 @@
       "updated": "{{name}} aktualisiert",
       "upToDate": "{{name}} ist bereits auf dem neuesten Stand",
       "updateFailed": "{{name}} konnte nicht aktualisiert werden",
-      "updateNeedsReinstall": "Dieses Plugin liegt in einem Ordner älterer Antigravity-Versionen, daher kann CC Switch es nicht aktualisieren. Deinstallieren Sie es und installieren Sie es unter „Entdecken“ erneut, um die neueste Version zu erhalten.",
+      "updateNeedsReinstall": "Dieses Plugin liegt in einem Ordner älterer Antigravity-Versionen, daher kann CC Switch Enhanced es nicht aktualisieren. Deinstallieren Sie es und installieren Sie es unter „Entdecken“ erneut, um die neueste Version zu erhalten.",
       "refreshed": "Marketplaces aktualisiert",
       "refreshFailed": "Marketplaces konnten nicht aktualisiert werden",
       "marketAdded": "Marketplace {{source}} hinzugefügt",
@@ -5195,7 +5196,7 @@
     }
   },
   "newLayoutNotice": {
-    "title": "CC Switch hat ein neues Aussehen",
+    "title": "CC Switch Enhanced hat ein neues Aussehen",
     "body": "Diese Version gestaltet die Oberfläche neu, daher hat sich einiges verschoben:\n• Die Modi stehen jetzt oben auf jeder App-Seite\n• Nutzung und Konten befinden sich in der Seitenleiste\nAlle Änderungen finden Sie in den Versionshinweisen.",
     "viewReleaseNotes": "Versionshinweise ansehen",
     "confirm": "Verstanden"
@@ -5223,7 +5224,7 @@
       "xaiHelp": "Wird von xAI-Vorlagen in Claude Code, Claude Desktop und Codex verwendet. Anbieter ohne ausgewähltes Konto verwenden das Standardkonto.",
       "agyHelp": "Die offizielle Anmeldung der Antigravity CLI (agy). agy kann nur mit einem Konto gleichzeitig angemeldet sein; „Wechseln“ ersetzt die Anmeldung von agy durch das ausgewählte Konto, und danach gestartete agy-Sitzungen verwenden es. Das Konto, mit dem agy bereits angemeldet war, wird hier automatisch hinzugefügt, sodass es beim Wechseln nie verloren geht.",
       "codebuddyHelp": "Die offizielle Anmeldung für CodeBuddy (China- und internationale Website). Um das Konto zu wechseln, wählen Sie im …-Menü des Kontos „CodeBuddy auf dieses Konto umstellen“ oder fügen Sie in der Anbieterliste die damit verknüpfte Karte „CodeBuddy-Offizielle-Anmeldung“ hinzu. „Konto hinzufügen“ öffnet ein Terminal mit codebuddy und fügt das Konto hier hinzu, sobald Sie fertig sind; ist CodeBuddy bereits angemeldet, wird es vorübergehend abgemeldet und kann wiederhergestellt werden, falls Sie abbrechen. CodeBuddy erneuert seine Tokens selbst.",
-      "workbuddyHelp": "Die offizielle Anmeldung der WorkBuddy-Desktop-App. CC Switch kann sich nicht für Sie bei WorkBuddy anmelden; es kann nur das Konto speichern, mit dem WorkBuddy angemeldet ist (ein Snapshot seiner Anmeldedateien). Um das Konto zu wechseln, wählen Sie im …-Menü des Kontos „WorkBuddy auf dieses Konto umstellen“ oder fügen Sie in der Anbieterliste die damit verknüpfte Karte „WorkBuddy Official Sign-in“ hinzu (es wird jeweils nur eine offizielle Karte hinzugefügt). Snapshots funktionieren nur auf diesem Computer und werden nicht synchronisiert.",
+      "workbuddyHelp": "Die offizielle Anmeldung der WorkBuddy-Desktop-App. CC Switch Enhanced kann sich nicht für Sie bei WorkBuddy anmelden; es kann nur das Konto speichern, mit dem WorkBuddy angemeldet ist (ein Snapshot seiner Anmeldedateien). Um das Konto zu wechseln, wählen Sie im …-Menü des Kontos „WorkBuddy auf dieses Konto umstellen“ oder fügen Sie in der Anbieterliste die damit verknüpfte Karte „WorkBuddy Official Sign-in“ hinzu (es wird jeweils nur eine offizielle Karte hinzugefügt). Snapshots funktionieren nur auf diesem Computer und werden nicht synchronisiert.",
       "claudeHelpTerminal": "Offizielle Claude-Code-Abonnementkonten (Pro / Max / Team). Der Claude-Konfigurationsordner ist in den Optionen überschrieben, daher ändert der Kartenwechsel die Anmeldung von Claude Code nicht. Wählen Sie ein Konto auf einer offiziellen Karte und verwenden Sie „Terminal öffnen“ auf der Karte.",
       "claudeHelpWsl": "Offizielle Claude-Code-Abonnementkonten (Pro / Max / Team). Wird noch nicht unterstützt, solange der Claude-Konfigurationsordner in WSL liegt.",
       "claudeHelp": "Offizielle Claude-Code-Abonnementkonten (Pro / Max / Team). Wählen Sie ein Konto auf einer offiziellen Claude-Karte: Nach dem Wechsel zur Karte ändert sich die Anmeldung von Claude Code sofort auf dieses Konto. Um mehrere Konten gleichzeitig zu nutzen, verwenden Sie „Terminal öffnen“ auf der Karte. Anmelde-Token bleiben auf diesem Computer und werden nie hochgeladen, erneuert oder abgemeldet. Beim ersten Wechsel wird das Konto gespeichert, mit dem Claude Code gerade angemeldet ist; der Wechsel beendet Remote Control und baut den Prompt-Cache neu auf."
@@ -5292,14 +5293,14 @@
       "uncollected": "CodeBuddy ist als {{login}} angemeldet; dieses Konto steht noch nicht in dieser Liste.",
       "importCurrent": "Aktuelles Konto hinzufügen",
       "unrecognized": "Die Anmeldedatei von CodeBuddy hat ein unbekanntes Format",
-      "unrecognizedNote": "Sie ist möglicherweise von WorkBuddy verschlüsselt. CC Switch lässt sie unverändert und kann keine Konten wechseln.",
+      "unrecognizedNote": "Sie ist möglicherweise von WorkBuddy verschlüsselt. CC Switch Enhanced lässt sie unverändert und kann keine Konten wechseln.",
       "statusLoadFailed": "CodeBuddy-Konten konnten nicht gelesen werden. Versuchen Sie es erneut.",
       "empty": "Noch keine CodeBuddy-Konten. Klicken Sie auf „Konto hinzufügen“, um sich anzumelden, oder fügen Sie das Konto hinzu, mit dem CodeBuddy angemeldet ist.",
       "login": "Mit neuem Konto anmelden",
       "current": "Von CodeBuddy verwendet",
       "pendingNote": "codebuddy wurde in einem Terminal geöffnet. Folgen Sie den Anweisungen zur Anmeldung (geben Sie /login ein, falls kein Anmeldebildschirm erscheint); das Konto wird hier hinzugefügt, sobald Sie fertig sind.",
       "reopenTerminal": "Terminal erneut öffnen",
-      "removeNote": "Entfernt nur die Kopie in CC Switch. CodeBuddy bleibt angemeldet.",
+      "removeNote": "Entfernt nur die Kopie in CC Switch Enhanced. CodeBuddy bleibt angemeldet.",
       "localOnly": "Kontokopien werden nur auf diesem Computer gespeichert und nicht synchronisiert. Fügen Sie die Konten auf einem anderen Computer erneut hinzu.",
       "quota": {
         "credits": "Credits",
@@ -5313,9 +5314,9 @@
     "workbuddy": {
       "addedOn": "Hinzugefügt am {{date}}",
       "expiredNote": "Anmeldung abgelaufen. Klicken Sie auf „Erneut anmelden“ und melden Sie sich dann in WorkBuddy mit diesem Konto an",
-      "reauthPrepared": "WorkBuddy öffnet sich auf seiner Anmeldeseite. Melden Sie sich als {{login}} an; CC Switch ersetzt dann seinen Snapshot durch die neue Anmeldung.",
+      "reauthPrepared": "WorkBuddy öffnet sich auf seiner Anmeldeseite. Melden Sie sich als {{login}} an; CC Switch Enhanced ersetzt dann seinen Snapshot durch die neue Anmeldung.",
       "reauthRunningTitle": "WorkBuddy läuft und kann daher nicht auf seine Anmeldeseite geschickt werden",
-      "reauthRunningBody": "Beenden Sie WorkBuddy vollständig (auch in der Menüleiste bzw. im Tray) und klicken Sie auf „Erneut anmelden“, oder melden Sie sich in WorkBuddy ab und dort als {{login}} an. CC Switch ersetzt seinen Snapshot automatisch.",
+      "reauthRunningBody": "Beenden Sie WorkBuddy vollständig (auch in der Menüleiste bzw. im Tray) und klicken Sie auf „Erneut anmelden“, oder melden Sie sich in WorkBuddy ab und dort als {{login}} an. CC Switch Enhanced ersetzt seinen Snapshot automatisch.",
       "reauthOtherAdded": "Sie haben sich mit einem anderen Konto als {{target}} angemeldet. {{login}} wurde als neues Konto hinzugefügt.",
       "reauthOtherUpdated": "Sie haben sich mit einem anderen Konto als {{target}} angemeldet. {{login}} ist bereits in der Liste; seine Kopie wurde aktualisiert.",
       "statusLoadFailed": "WorkBuddy-Konten konnten nicht geladen werden. Versuchen Sie es erneut.",
@@ -5329,7 +5330,7 @@
         "_raw": "{{plan}}"
       },
       "importNow": "Hinzufügen",
-      "removeNote": "Löscht nur den Snapshot in CC Switch; WorkBuddy bleibt angemeldet.",
+      "removeNote": "Löscht nur den Snapshot in CC Switch Enhanced; WorkBuddy bleibt angemeldet.",
       "localOnly": "Snapshots funktionieren nur auf diesem Computer (die Anmeldung ist an dieses Gerät gebunden) und werden nicht synchronisiert. Fügen Sie die Konten auf einem anderen Computer erneut hinzu.",
       "runningTitle": "WorkBuddy läuft",
       "runningBody": "Beenden Sie WorkBuddy vollständig (auch in der Menüleiste bzw. im Tray), bevor Sie das Konto wechseln oder sich mit einem anderen anmelden, sonst schreibt es seine aktuelle Anmeldung zurück.",
@@ -5337,7 +5338,7 @@
       "unrecognizedBody": "Das Format der Anmeldedatei hat sich möglicherweise geändert, daher kann es noch nicht hinzugefügt werden. Es wird unverändert zwischengespeichert, bevor Sie über die Anbieterliste zu einem anderen Konto wechseln.",
       "notImportedTitle": "Das aktuelle Konto von WorkBuddy wurde noch nicht hinzugefügt",
       "alreadyTitle": "Das aktuelle Konto ist bereits in der Liste (Snapshot aktualisiert)",
-      "alreadyBody": "So fügen Sie ein weiteres Konto hinzu: Beenden Sie WorkBuddy vollständig, klicken Sie auf „Mit anderem Konto anmelden“ (CC Switch lässt WorkBuddy nur auf diesem Computer auf der Anmeldeseite öffnen; das aktuelle Konto wird auf dem Server nicht abgemeldet), melden Sie sich in WorkBuddy mit dem anderen Konto an und klicken Sie danach hier auf „Konto hinzufügen“.",
+      "alreadyBody": "So fügen Sie ein weiteres Konto hinzu: Beenden Sie WorkBuddy vollständig, klicken Sie auf „Mit anderem Konto anmelden“ (CC Switch Enhanced lässt WorkBuddy nur auf diesem Computer auf der Anmeldeseite öffnen; das aktuelle Konto wird auf dem Server nicht abgemeldet), melden Sie sich in WorkBuddy mit dem anderen Konto an und klicken Sie danach hier auf „Konto hinzufügen“.",
       "signedOutTitle": "WorkBuddy ist nicht angemeldet",
       "signedOutBody": "Melden Sie sich in WorkBuddy an und klicken Sie danach hier auf „Konto hinzufügen“.",
       "prepareNewLogin": "Mit anderem Konto anmelden",
@@ -5356,7 +5357,7 @@
       "loginMaybeExpired": "Die Anmeldung ist möglicherweise abgelaufen. Melden Sie sich erneut an, bevor Sie dorthin wechseln.",
       "statusLoadFailed": "Claude-Konten konnten nicht gelesen werden. Versuchen Sie es erneut.",
       "empty": "Noch keine Claude-Konten. Melden Sie sich hier an, um zwischen mehreren Abonnementkonten zu wechseln.",
-      "removeNote": "Entfernt nur die von CC Switch für dieses Konto gespeicherte Anmeldung; es wird nirgends sonst abgemeldet, und die aktuelle Anmeldung von Claude Code (~/.claude) bleibt unberührt. Daran gebundene Karten wechseln zur aktuellen Anmeldung von Claude Code.",
+      "removeNote": "Entfernt nur die von CC Switch Enhanced für dieses Konto gespeicherte Anmeldung; es wird nirgends sonst abgemeldet, und die aktuelle Anmeldung von Claude Code (~/.claude) bleibt unberührt. Daran gebundene Karten wechseln zur aktuellen Anmeldung von Claude Code.",
       "wslUnsupported": "Der Claude-Konfigurationsordner liegt in WSL. Das Hinzufügen und Wechseln von Claude-Konten wird dort noch nicht unterstützt."
     },
     "openBrowser": {
@@ -5386,7 +5387,7 @@
       "cancelled": "Diese Anmeldung wurde abgebrochen oder ersetzt. Bitte melden Sie sich erneut an.",
       "success": "Bei Kimi Code angemeldet und die offiziellen Modelle hinzugefügt.",
       "removeConfirm": "{{name}} entfernen? Der zugehörige Anbieter und die Modelle werden aus Kimi Code entfernt, ebenso die lokalen Zugangsdaten und die Karte. Andere Konten sind nicht betroffen.",
-      "dismissConfirm": "{{name}} aus der Liste ausblenden? Dies ist die eigene Anmeldung von Kimi Code; CC Switch meldet sie nicht ab und behält Zugangsdaten und Modelle. Zum Abmelden führen Sie /logout in Kimi Code aus. Bei erneuter Anmeldung erscheint sie wieder in der Liste.",
+      "dismissConfirm": "{{name}} aus der Liste ausblenden? Dies ist die eigene Anmeldung von Kimi Code; CC Switch Enhanced meldet sie nicht ab und behält Zugangsdaten und Modelle. Zum Abmelden führen Sie /logout in Kimi Code aus. Bei erneuter Anmeldung erscheint sie wieder in der Liste.",
       "primaryHidden": "Die eigene Anmeldung von Kimi Code wurde aus der Liste entfernt; melden Sie sich beim selben Konto an, um sie zurückzuholen",
       "removeCurrentHint": "Dieses Konto ist in Verwendung. Wechseln Sie zu einem anderen Konto, bevor Sie es entfernen.",
       "manageAccounts": "Kimi-Konten verwalten",
@@ -5432,7 +5433,7 @@
     },
     "current": {
       "readFailed": "Die Anbieterkonfiguration von Oh My Pi konnte nicht gelesen werden",
-      "stateUnavailableHint": "Anbieteränderungen sind deaktiviert, bis CC Switch die Anbieterkonfiguration von Oh My Pi lesen kann."
+      "stateUnavailableHint": "Anbieteränderungen sind deaktiviert, bis CC Switch Enhanced die Anbieterkonfiguration von Oh My Pi lesen kann."
     },
     "form": {
       "discoveryType": "Modellerkennung",
@@ -5450,12 +5451,12 @@
     },
     "errors": {
       "fileTooLarge": "Die Oh-My-Pi-Konfiguration überschreitet das Limit von 1 MiB.",
-      "externalChange": "Die Oh-My-Pi-Konfiguration wurde außerhalb von CC Switch geändert. Aktualisieren Sie und versuchen Sie es erneut.",
+      "externalChange": "Die Oh-My-Pi-Konfiguration wurde außerhalb von CC Switch Enhanced geändert. Aktualisieren Sie und versuchen Sie es erneut.",
       "rollbackConflict": "Das Speichern in der Datenbank ist fehlgeschlagen, und die Oh-My-Pi-Konfiguration wurde extern geändert. Stellen Sie sie von Hand wieder her.",
       "invalidMcp": "Ungültiges Oh-My-Pi-MCP-JSON. Die Wurzel und mcpServers müssen Objekte sein.",
       "invalidYaml": "Ungültiges Oh-My-Pi-YAML. Die Wurzel und providers müssen Mappings sein.",
       "invalidProvider": "Ungültiger Oh-My-Pi-Anbieter. Prüfen Sie Pflichtfelder, API-Format und Feldtypen.",
-      "manualEdit": "Dieses YAML verwendet ein Layout oder Konstrukt, das CC Switch nicht sicher bearbeiten kann. Bearbeiten Sie models.yml von Hand.",
+      "manualEdit": "Dieses YAML verwendet ein Layout oder Konstrukt, das CC Switch Enhanced nicht sicher bearbeiten kann. Bearbeiten Sie models.yml von Hand.",
       "duplicateProvider": "Dieser Oh-My-Pi-Anbieterschlüssel existiert bereits.",
       "renameProvider": "Oh-My-Pi-Anbieterschlüssel können nicht umbenannt werden.",
       "providerMissing": "Dieser Oh-My-Pi-Anbieter ist nicht mehr gespeichert.",
@@ -5542,8 +5543,8 @@
     "toggleHelp": "Lädt neue Versionen im Hintergrund herunter und fragt vor der Installation nach. Ohne Ihre Bestätigung wird nichts installiert.",
     "unsupported": "Nicht verfügbar für die portable Version und Linux-deb-/rpm-Pakete",
     "readyTitle": "v{{version}} wurde heruntergeladen",
-    "readyBody": "Jetzt installieren? CC Switch wird neu gestartet.",
-    "readyBodyRouting": "Jetzt installieren? CC Switch wird neu gestartet, laufende Anfragen über das lokale Routing werden abgebrochen.",
+    "readyBody": "Jetzt installieren? CC Switch Enhanced wird neu gestartet.",
+    "readyBodyRouting": "Jetzt installieren? CC Switch Enhanced wird neu gestartet, laufende Anfragen über das lokale Routing werden abgebrochen.",
     "later": "Später",
     "installNow": "Installieren und neu starten",
     "installFailed": "Update-Installation fehlgeschlagen",

@@ -31,6 +31,7 @@ vi.mock("@/lib/api/settings", () => ({
 
 vi.mock("@/lib/updater", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/updater")>()),
+  UPDATER_ENABLED: true,
   checkForUpdate: mocks.checkForUpdate,
 }));
 

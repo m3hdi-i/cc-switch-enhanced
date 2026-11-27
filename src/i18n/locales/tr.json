@@ -1,6 +1,6 @@
 {
   "app": {
-    "title": "CC Switch",
+    "title": "CC Switch Enhanced",
     "description": "Claude Code, Codex ve Gemini CLI için Hepsi Bir Arada Asistan"
   },
   "common": {
@@ -52,9 +52,9 @@
     "required": "gerekli"
   },
   "firstRunNotice": {
-    "title": "CC Switch’e hoş geldiniz",
-    "bodyDefault": "CC Switch, tek bir tıklamayla birden fazla Claude Code / Codex / Gemini CLI sağlayıcısı arasında geçiş yapmanızı sağlar. Bu araçları zaten yapılandırdıysanız, CC Switch mevcut kurulumunuzu \"varsayılan\" adlı bir sağlayıcı olarak kaydetmiştir, böylece önceki yapılandırmalarınızın hiçbiri kaybolmaz.",
-    "bodyOfficial": "Listede “Resmî” ön ayarı da bulunur; resmî varsayılan ayarlara dönmek istediğinizde buna tıklayın. CC Switch, geçiş yapmadan önce mevcut yapılandırmanızı “default” olarak yedekler; böylece iki yapılandırma arasında rahatça geçiş yapabilirsiniz. CC Switch böyle çalışır 😊",
+    "title": "CC Switch Enhanced’e hoş geldiniz",
+    "bodyDefault": "CC Switch Enhanced, tek bir tıklamayla birden fazla Claude Code / Codex / Gemini CLI sağlayıcısı arasında geçiş yapmanızı sağlar. Bu araçları zaten yapılandırdıysanız, CC Switch Enhanced mevcut kurulumunuzu \"varsayılan\" adlı bir sağlayıcı olarak kaydetmiştir, böylece önceki yapılandırmalarınızın hiçbiri kaybolmaz.",
+    "bodyOfficial": "Listede “Resmî” ön ayarı da bulunur; resmî varsayılan ayarlara dönmek istediğinizde buna tıklayın. CC Switch Enhanced, geçiş yapmadan önce mevcut yapılandırmanızı “default” olarak yedekler; böylece iki yapılandırma arasında rahatça geçiş yapabilirsiniz. CC Switch Enhanced böyle çalışır 😊",
     "confirm": "Anladım"
   },
   "apiKeyInput": {
@@ -120,8 +120,8 @@
     "stackBadgeNoModels": "Bu sağlayıcının yapılandırılmış modeli yok, dolayısıyla model seçicide hiçbir şey görünmüyor",
     "stackSaved": "Kaydedildi. Uygulamak için {{client}}'yi yeniden başlatın",
     "stackSavedLive": "Kaydedildi. {{client}}'de hemen yürürlüğe girer",
-    "stackReselectHint": "CC Switch istemci yapılandırmasını yeniden yazdığında, model seçicide toplanan modeli tekrar seçin",
-    "stackPartial": "Kısmen yazılı; bir sonraki değişiklikte veya CC Switch yeniden başlatıldığında tamamlanacak",
+    "stackReselectHint": "CC Switch Enhanced istemci yapılandırmasını yeniden yazdığında, model seçicide toplanan modeli tekrar seçin",
+    "stackPartial": "Kısmen yazılı; bir sonraki değişiklikte veya CC Switch Enhanced yeniden başlatıldığında tamamlanacak",
     "stackFailed": "Birleştirilmiş modeller kaydedilemedi: {{error}}",
     "stackDefaultCannotRemove": "Varsayılan sağlayıcı kaldırılamaz; önce başka bir sağlayıcıyı varsayılan olarak ayarlayın",
     "stackDefaultHint": "Bu varsayılan sağlayıcıdır: listesindeki ilk model Claude Code'nin başlangıç ​​ve arka plan görevlerini yönetir",
@@ -140,9 +140,9 @@
       "nothingUsable": "Codex yerleşik liste: kullanılabilir modeli yoktur. Codex uygulamasını en son sürüme güncelleyin"
     },
     "routeOwnsCatalog": "Toplanan modeller Codex'de görünmüyor: yönlendirilen sağlayıcı kendi model katalog dosyasını (model_catalog_json) kullanıyor",
-    "adoptCatalog": "CC Switch’in model kataloğunu kullanın",
-    "adoptCatalogDone": "Artık CC Switch’in model kataloğunu kullanıyoruz. Uygulamak için Codex uygulamasını yeniden başlatın",
-    "adoptCatalogFailed": "CC Switch’in model kataloğuna geçilemedi: {{error}}",
+    "adoptCatalog": "CC Switch Enhanced’in model kataloğunu kullanın",
+    "adoptCatalogDone": "Artık CC Switch Enhanced’in model kataloğunu kullanıyoruz. Uygulamak için Codex uygulamasını yeniden başlatın",
+    "adoptCatalogFailed": "CC Switch Enhanced’in model kataloğuna geçilemedi: {{error}}",
     "blockedByProxyHint": "Yönlendirme modunda resmi bir sağlayıcıya geçilemiyor",
     "editProvider": "Sağlayıcıyı Düzenle",
     "editProviderHint": "Yapılandırma, güncellemeden hemen sonra mevcut sağlayıcıya uygulanacaktır.",
@@ -191,7 +191,7 @@
       "title": "Terminal hangi klasörde açılsın?",
       "description": "Seçtiğiniz klasörde bir terminal açılır ve {{app}}, \"{{name}}\" ayarlarıyla başlatılır. Genellikle proje klasörünüzü seçebilirsiniz.",
       "isolationTitle": "Bu terminal yalıtılmıştır",
-      "isolationBody": "Bu terminal \"{{name}}\" sağlayıcısında kalır: CC Switch'te daha sonra sağlayıcı değiştirmeniz bu terminali etkilemez ve CC Switch'in o anda kullandığı sağlayıcıyı değiştirmez.",
+      "isolationBody": "Bu terminal \"{{name}}\" sağlayıcısında kalır: CC Switch Enhanced'te daha sonra sağlayıcı değiştirmeniz bu terminali etkilemez ve CC Switch Enhanced'in o anda kullandığı sağlayıcıyı değiştirmez.",
       "isolationBodyAgy": "\"{{name}}\" anahtarı ve uç noktası yalnızca bu terminalde agy tarafından kullanılır ve hiçbir dosyaya yazılmaz. agy'yi başka bir terminalde doğrudan çalıştırırsanız Google hesabınızdaki oturum kullanılır.",
       "noDir": "Klasör seçilmedi",
       "choose": "Klasör Seç…",
@@ -229,8 +229,8 @@
         "modelHelp": "Model listesindeki görünen adı kullanın (Modelleri Getir). Yalnızca bu oturum için geçerlidir.",
         "keyFieldsHint": "Model, anahtar ve uç nokta yalnızca \"Terminal Aç\" tarafından kullanılır ve Antigravity’nin kendi ayarlarına hiçbir zaman yazılmaz.",
         "envFile": "Başlatıcı ortam değişkenleri",
-        "envFileHint": "agy, sağlayıcı kartındaki \"Terminal Aç\" seçeneğiyle başlatıldığında CC Switch API anahtarını ve uç noktasını yalnızca o agy sürecine iletir; hiçbir dosyaya yazmaz. Diğer ortam değişkenleri uygulanmaz.",
-        "configJson": "Model yapılandırması (CC Switch biçimi)",
+        "envFileHint": "agy, sağlayıcı kartındaki \"Terminal Aç\" seçeneğiyle başlatıldığında CC Switch Enhanced API anahtarını ve uç noktasını yalnızca o agy sürecine iletir; hiçbir dosyaya yazmaz. Diğer ortam değişkenleri uygulanmaz.",
+        "configJson": "Model yapılandırması (CC Switch Enhanced biçimi)",
         "configJsonHint": "Burada yalnızca model ayarları desteklenir. Diğer Antigravity seçeneklerini agy'de değiştirin; MCP'yi MCP panelinden yönetin.",
         "account": "Hesap",
         "accountFollow": "agy'nin mevcut oturum açma hesabını kullan",
@@ -401,14 +401,14 @@
       "officialBucket": "resmî abonelik",
       "thirdPartyBucket": "üçüncü taraf sağlayıcılar",
       "migrationFinished": "{{count}} eski oturum taşındı. Devam etmek için Codex'i yeniden başlatın.",
-      "migrationFailed": "Eski oturumlar taşınamadı: {{error}}. CC Switch bir sonraki açılışta yeniden deneyecek."
+      "migrationFailed": "Eski oturumlar taşınamadı: {{error}}. CC Switch Enhanced bir sonraki açılışta yeniden deneyecek."
     }
   },
   "confirm": {
     "deleteProvider": "Sağlayıcıyı Sil",
     "deleteProviderMessage": "\"{{name}}\" sağlayıcısını silmek istediğinizden emin misiniz? Bu eylem geri alınamaz.",
     "removeProvider": "Sağlayıcıyı Kaldır",
-    "removeProviderMessage": "\"{{name}}\" sağlayıcısını yapılandırmadan kaldırmak istediğinizden emin misiniz?\n\nKaldırma işleminden sonra bu sağlayıcı artık etkin olmayacak ancak yapılandırma verileri CC Switch’te saklanacak. İstediğiniz zaman yeniden ekleyebilirsiniz.",
+    "removeProviderMessage": "\"{{name}}\" sağlayıcısını yapılandırmadan kaldırmak istediğinizden emin misiniz?\n\nKaldırma işleminden sonra bu sağlayıcı artık etkin olmayacak ancak yapılandırma verileri CC Switch Enhanced’te saklanacak. İstediğiniz zaman yeniden ekleyebilirsiniz.",
     "piDefaultProviderWarning": "Pi'nin genel varsayılanı şu anda bu sağlayıcıyı işaret ediyor. Devam ederseniz Pi mevcut başka bir modeli deneyecektir; Bir sağlayıcıyı seçmek için /model'i veya başka bir sağlayıcıda oturum açmak için /login'i kullanın.",
     "proxy": {
       "title": "Yerel Yönlendirmeyi Etkinleştir",
@@ -422,7 +422,7 @@
     },
     "unifyCodexHistory": {
       "title": "Birleşik Codex oturum geçmişi",
-      "message": "Etkinleştirildiğinde resmî abonelik paylaşılan \"custom\" sağlayıcı kimliğiyle çalışır ve resmî ile üçüncü taraf oturumlar tek grupta toplanır: yeni Codex her ikisine de devam edebilir, CLI'nin devam listesi de bunları birlikte gösterir.\n\nMevcut resmî oturumlarınızı da taşıyabilirsiniz; taşırsanız CC Switch her açılışta geride kalan resmî oturumları da taşır (önce ~/.cc-switch/backups konumuna yedeklenir; bu ayarı kapatırken geri yükleyebilirsiniz). Taşımadığınız oturumlar yeni Codex'te salt okunur kalır. Taşıma bittikten sonra Codex'i yeniden başlatın.\n\nNot: Diğer arka uç encrypted_content içindeki akıl yürütme verilerinin şifresini çözemediği için eski bir oturuma farklı bir sağlayıcıyla devam etmek başarısız olabilir.",
+      "message": "Etkinleştirildiğinde resmî abonelik paylaşılan \"custom\" sağlayıcı kimliğiyle çalışır ve resmî ile üçüncü taraf oturumlar tek grupta toplanır: yeni Codex her ikisine de devam edebilir, CLI'nin devam listesi de bunları birlikte gösterir.\n\nMevcut resmî oturumlarınızı da taşıyabilirsiniz; taşırsanız CC Switch Enhanced her açılışta geride kalan resmî oturumları da taşır (önce ~/.cc-switch/backups konumuna yedeklenir; bu ayarı kapatırken geri yükleyebilirsiniz). Taşımadığınız oturumlar yeni Codex'te salt okunur kalır. Taşıma bittikten sonra Codex'i yeniden başlatın.\n\nNot: Diğer arka uç encrypted_content içindeki akıl yürütme verilerinin şifresini çözemediği için eski bir oturuma farklı bir sağlayıcıyla devam etmek başarısız olabilir.",
       "migrateExisting": "Ayrıca mevcut resmi oturum geçmişini taşıyın",
       "confirm": "Anladım, etkinleştir"
     },
@@ -462,13 +462,13 @@
       "goToApps": "Uygulamaları seç",
       "updates": "Uygulamalarınızın yeni sürümleri",
       "checkToolUpdates": "Açılışta uygulama güncellemelerini kontrol et",
-      "checkToolUpdatesHelp": "CC Switch açıkken, her başlatıldığında yüklü komut satırı uygulamalarınızı yeni sürümler için kontrol eder ve bulursa kenar çubuğunda Uygulamalar üzerinde bir nokta gösterir. Hiçbir şey otomatik olarak yükseltilmez.",
+      "checkToolUpdatesHelp": "CC Switch Enhanced açıkken, her başlatıldığında yüklü komut satırı uygulamalarınızı yeni sürümler için kontrol eder ve bulursa kenar çubuğunda Uygulamalar üzerinde bir nokta gösterir. Hiçbir şey otomatik olarak yükseltilmez.",
       "windowAndTerminal": "Pencere ve terminal",
       "trayStyle": "Tepsi simgesi tıklama davranışı",
       "trayStylePanel": "Panel",
       "trayStyleMenu": "Menü",
       "trayStyleHelp": "Tepsi simgesine tıkladığınızda ne açılacağını belirler (Windows'ta sol tıklama her zaman ana pencereyi, sağ tıklama ise seçilen görünümü açar). Panel: her uygulamanın etkin sağlayıcısını, kotasını ve kullanımını arama ve geçiş seçenekleriyle gösterir. Menü: sistemin yerel menüsünü açar. Değişiklik hemen uygulanır.",
-      "minimizeToTrayHelp": "Açık olduğunda, kapat düğmesi yalnızca pencereyi gizler ve CC Switch sistem tepsisinde çalışmaya devam eder (hafif mod tepsi menüsündedir). Kapatıldığında kapatma düğmesi kapanır.",
+      "minimizeToTrayHelp": "Açık olduğunda, kapat düğmesi yalnızca pencereyi gizler ve CC Switch Enhanced sistem tepsisinde çalışmaya devam eder (hafif mod tepsi menüsündedir). Kapatıldığında kapatma düğmesi kapanır.",
       "terminalHelp": "Sağlayıcı kartlarındaki “Açık terminal”in kullandığı terminal. Mevcut değilse sistemin varsayılan terminali kullanılır."
     },
     "tabGeneral": "Genel",
@@ -502,7 +502,7 @@
       },
       "globalProxy": {
         "title": "Genel çıkış proxy’si",
-        "description": "CC Switch’in harici API'lere erişmesi için proxy'yi yapılandırın"
+        "description": "CC Switch Enhanced’in harici API'lere erişmesi için proxy'yi yapılandırın"
       },
       "data": {
         "title": "Veri Yönetimi",
@@ -532,7 +532,7 @@
       },
       "privacyFilter": {
         "title": "Gizlilik Filtresi",
-        "description": "Açıkken proxy, isteği iletmeden önce kullanıcı girdisindeki ve sistem istemlerindeki kişisel verileri (e-posta, telefon, kimlik numarası, banka kartı, IP) ve gizli anahtarları (API anahtarı, token, parola, özel anahtar) [E-POSTA], [GİZLİ_ANAHTAR] gibi yer tutucularla değiştirir. Kapalıyken istekler olduğu gibi iletilir. Yer tutucular arayüz dilini izler. Yerel, kural tabanlı bir filtredir ve değişiklikler geri alınamaz. Yönlendirme ve Birleştirme modlarında çalışır; Doğrudan modda istekler CC Switch üzerinden geçmez ve filtrelenmez. Model yanıtları, düşünme blokları, araç çağrısı argümanları ve görseller değiştirilmez; araç sonuçları varsayılan olarak değiştirilmez ve aşağıdaki anahtarla dahil edilebilir. 127.0.0.1 gibi geri döngü adresleri IP sayılmaz. packyme/privacy-filter projesinden uyarlanmıştır.",
+        "description": "Açıkken proxy, isteği iletmeden önce kullanıcı girdisindeki ve sistem istemlerindeki kişisel verileri (e-posta, telefon, kimlik numarası, banka kartı, IP) ve gizli anahtarları (API anahtarı, token, parola, özel anahtar) [E-POSTA], [GİZLİ_ANAHTAR] gibi yer tutucularla değiştirir. Kapalıyken istekler olduğu gibi iletilir. Yer tutucular arayüz dilini izler. Yerel, kural tabanlı bir filtredir ve değişiklikler geri alınamaz. Yönlendirme ve Birleştirme modlarında çalışır; Doğrudan modda istekler CC Switch Enhanced üzerinden geçmez ve filtrelenmez. Model yanıtları, düşünme blokları, araç çağrısı argümanları ve görseller değiştirilmez; araç sonuçları varsayılan olarak değiştirilmez ve aşağıdaki anahtarla dahil edilebilir. 127.0.0.1 gibi geri döngü adresleri IP sayılmaz. packyme/privacy-filter projesinden uyarlanmıştır.",
         "enabled": "Gizlilik filtresini etkinleştir",
         "filterToolResults": "Araç sonuçlarını da filtrele",
         "filterToolResultsDescription": "Dosya içerikleri ve komut çıktıları gibi araç sonuçları da değiştirilir. Model yalnızca yer tutucuları görür: Edit / apply_patch özgün metinle eşleşmediği için başarısız olabilir, dosyanın tamamı yeniden yazılırken yer tutucular gerçek dosyalarınıza yazılabilir. Yalnızca bunu kabul ediyorsanız açın."
@@ -579,7 +579,7 @@
     "themeDark": "Ay'ın Karanlık Yüzü",
     "themeSystem": "Sistem",
     "importExport": "SQL İçe/Dışa Aktarma",
-    "importExportHint": "Geçiş veya geri yükleme için veritabanı SQL yedeklerini içe veya dışa aktarın (içe aktarma yalnızca CC Switch tarafından dışa aktarılan yedeklemeleri destekler).",
+    "importExportHint": "Geçiş veya geri yükleme için veritabanı SQL yedeklerini içe veya dışa aktarın (içe aktarma yalnızca CC Switch Enhanced tarafından dışa aktarılan yedeklemeleri destekler).",
     "exportConfig": "SQL Yedeklemesini Dışa Aktar",
     "selectConfigFile": "SQL Dosyasını Seçin",
     "noFileSelected": "Hiçbir yapılandırma dosyası seçilmedi.",
@@ -659,15 +659,15 @@
         },
         "codexHistoryUnifyRestore": {
           "name": "Codex oturumu geri yükleme yedeklemelerini birleştirir",
-          "hint": "\"Yedeklemeyi geri yükle\" çalıştırılmadan önce tutulan oturum kopyaları. CC Switch bunları bir daha asla okumaz."
+          "hint": "\"Yedeklemeyi geri yükle\" çalıştırılmadan önce tutulan oturum kopyaları. CC Switch Enhanced bunları bir daha asla okumaz."
         },
         "codexHistoryProviderMigration": {
           "name": "Codex oturum grubu geçiş yedeklemeleri",
-          "hint": "Oturum grupları taşınmadan önce saklanan kopyalar. CC Switch bunları bir daha okumaz."
+          "hint": "Oturum grupları taşınmadan önce saklanan kopyalar. CC Switch Enhanced bunları bir daha okumaz."
         },
         "liveFirstWrite": {
           "name": "İlk yazma yedeklemelerini yapılandırma",
-          "hint": "CC Switch’in bunları ilk kez yeniden yazmasından önceki orijinal istemci yapılandırma dosyaları. Silme işleminden sonra bu orijinaller kaybolur; bir sonraki yazma işleminde dosyayı o zamanki haliyle yedekler."
+          "hint": "CC Switch Enhanced’in bunları ilk kez yeniden yazmasından önceki orijinal istemci yapılandırma dosyaları. Silme işleminden sonra bu orijinaller kaybolur; bir sonraki yazma işleminde dosyayı o zamanki haliyle yedekler."
         },
         "hermes": {
           "name": "Hermes yapılandırma yedeklemeleri",
@@ -679,7 +679,7 @@
         },
         "proxyLiveBackup": {
           "name": "Eski yönlendirme devralma yedeklemeleri",
-          "hint": "Yapılandırma kopyaları, yükseltme sırasında eski yönlendirme devralma yedeklerinden taşındı. CC Switch bunları bir daha asla okumaz."
+          "hint": "Yapılandırma kopyaları, yükseltme sırasında eski yönlendirme devralma yedeklerinden taşındı. CC Switch Enhanced bunları bir daha asla okumaz."
         },
         "envVars": {
           "name": "Ortam değişkeni temizleme yedeklemeleri",
@@ -909,7 +909,7 @@
     "windowBehavior": "Pencere Davranışı",
     "windowBehaviorHint": "Pencere simge durumuna küçültme ve Claude eklenti entegrasyon ilkelerini yapılandırın.",
     "launchOnStartup": "Sistem açılışında başlat",
-    "launchOnStartupDescription": "Sistem başlatıldığında CC Switch'yi otomatik olarak çalıştır",
+    "launchOnStartupDescription": "Sistem başlatıldığında CC Switch Enhanced'yi otomatik olarak çalıştır",
     "silentStartup": "Sessiz Başlangıç",
     "silentStartupDescription": "Ana pencereyi göstermeden arka plan modunda başlat",
     "autoLaunchFailed": "Otomatik başlatma ayarlanamadı",
@@ -932,7 +932,7 @@
     "codexAuth": "Codex Uygulama Geliştirmeleri",
     "codexQuotaProtection": {
       "title": "Resmî kota koruması",
-      "help": "Kullanım eşiklerinden birine ulaşıldığında yeni resmî istekleri durdurur; üçüncü taraf modeller kullanılabilir kalır. Yalnızca CC Switch yerel yönlendirmesinden geçen Codex resmî isteklerini kapsar. Kullanım, resmî yanıtların zaten taşıdığı kota bilgisinden okunur; normal kullanımda ek istek gönderilmez. Yalnızca ilk istekte veya yaklaşık 5 dakikalık boşta kalmanın ardından ayrı bir kota sorgusu yapılır. Kullanım belirlenemezse (ağ sorunu, oturumun süresinin dolması vb.) istekler engellenmez, normal şekilde geçer. Önceden kabul edilmiş istekler ve diğer uygulamalar kullanımı eşiğin üzerine çıkarabilir; duraklatma sırasında normal kotanın tükenmesi Luna Reserve'i etkinleştirmez.",
+      "help": "Kullanım eşiklerinden birine ulaşıldığında yeni resmî istekleri durdurur; üçüncü taraf modeller kullanılabilir kalır. Yalnızca CC Switch Enhanced yerel yönlendirmesinden geçen Codex resmî isteklerini kapsar. Kullanım, resmî yanıtların zaten taşıdığı kota bilgisinden okunur; normal kullanımda ek istek gönderilmez. Yalnızca ilk istekte veya yaklaşık 5 dakikalık boşta kalmanın ardından ayrı bir kota sorgusu yapılır. Kullanım belirlenemezse (ağ sorunu, oturumun süresinin dolması vb.) istekler engellenmez, normal şekilde geçer. Önceden kabul edilmiş istekler ve diğer uygulamalar kullanımı eşiğin üzerine çıkarabilir; duraklatma sırasında normal kotanın tükenmesi Luna Reserve'i etkinleştirmez.",
       "thresholds": "Resmî istekler için kullanım eşikleri",
       "fiveHour": "5 saatlik kullanım (%)",
       "weekly": "Haftalık kullanım (%)",
@@ -957,7 +957,7 @@
     "codexStackClassicSubagentsDescription": "Ana ajan ile alt ajan farklı sağlayıcılar kullandığında açık olmalıdır; aksi halde alt ajan görevini alamaz.",
     "codexStackClassicSubagentsForcedV2": "Codex config.toml, bu ayara göre öncelikli olan [features] multi_agent_v2'yi açar, dolayısıyla hiçbir etkisi olmaz.",
     "codexSessionCompression": "Eski Codex oturumlarını sıkıştır",
-    "codexSessionCompressionDescription": "Codex açıkken, her başlatıldığında arka planda 7 gün boyunca değişmeyen oturum dosyalarını sıkıştırır ve bu da çok fazla disk alanı tasarrufu sağlar. Codex, devam ettiğinizde oturumun sıkıştırmasını otomatik olarak açar. CC Switch hala sıkıştırılmış oturumları listeliyor ve sayıyor; liste yalnızca son yanıtlarının önizlemesini göstermiyor. Bu, halen geliştirilmekte olan bir Codex özelliğidir: Codex, açıkken her başlangıçta bir bildirim gösterir. Yeni bir Codex sürümü gerektirir ve Codex yeniden başlatıldıktan sonra etkili olur. Kapatıldığında sıkıştırma durdurulur; zaten sıkıştırılmış olan oturumlar olduğu gibi kalır.",
+    "codexSessionCompressionDescription": "Codex açıkken, her başlatıldığında arka planda 7 gün boyunca değişmeyen oturum dosyalarını sıkıştırır ve bu da çok fazla disk alanı tasarrufu sağlar. Codex, devam ettiğinizde oturumun sıkıştırmasını otomatik olarak açar. CC Switch Enhanced hala sıkıştırılmış oturumları listeliyor ve sayıyor; liste yalnızca son yanıtlarının önizlemesini göstermiyor. Bu, halen geliştirilmekte olan bir Codex özelliğidir: Codex, açıkken her başlangıçta bir bildirim gösterir. Yeni bir Codex sürümü gerektirir ve Codex yeniden başlatıldıktan sonra etkili olur. Kapatıldığında sıkıştırma durdurulur; zaten sıkıştırılmış olan oturumlar olduğu gibi kalır.",
     "codexSessionCompressionUsage": "Oturumlar şu anda {{size}} kullanıyor",
     "codexSessionCompressionFailed": "Codex oturum sıkıştırma ayarı değiştirilemedi",
     "unifyCodexHistoryRestoreCompleted": "Yedeklemeden geri yüklenen resmi oturum geçmişi ({{files}} oturum dosyaları, {{rows}} dizin satırları)",
@@ -1003,8 +1003,8 @@
       }
     },
     "configDirectoryDescription": "WSL gibi ortamlarda Claude Code veya Codex kullanırken, sağlayıcı verilerini ana ortamla tutarlı tutmak için yapılandırma dizinini WSL'deki dizine manuel olarak belirtebilirsiniz.",
-    "appConfigDir": "CC Switch Yapılandırma Dizini",
-    "appConfigDirDescription": "CC Switch yapılandırması için depolama konumunu özelleştirin (yapılandırma eşitlemeunu etkinleştirmek için bulut eşitleme klasörünü işaretleyin)",
+    "appConfigDir": "CC Switch Enhanced Yapılandırma Dizini",
+    "appConfigDirDescription": "CC Switch Enhanced yapılandırması için depolama konumunu özelleştirin (yapılandırma eşitlemeunu etkinleştirmek için bulut eşitleme klasörünü işaretleyin)",
     "browsePlaceholderApp": "örneğin, C:\\Users\\Administrator\\.cc-switch",
     "claudeConfigDirDescription": "Claude yapılandırma dizinini (settings.json) geçersiz kılın. Özel dizinler .claude.json'u (MCP) dizinin içinde saklar; varsayılan ~/.claude dizini Claude Code'nin bölünmüş ~/.claude.json yolunu korur.",
     "codexConfigDirDescription": "Codex yapılandırma dizinini geçersiz kılın.",
@@ -1028,6 +1028,7 @@
     "browseDirectory": "Dizine Göz Atın",
     "resetDefault": "Varsayılan dizine sıfırla (kaydettikten sonra etkili olur)",
     "checkForUpdates": "Güncellemeleri Kontrol Et",
+    "updatesDisabled": "Bu sürümde güncellemeler devre dışı",
     "updateTo": "v{{version}}'ye güncelleme",
     "updating": "Güncelleniyor...",
     "checking": "Kontrol ediliyor...",
@@ -1045,7 +1046,7 @@
     "viewCurrentReleaseNotes": "Mevcut sürüm sürüm notlarını görüntüle",
     "officialWebsite": "Resmi Web Sitesi",
     "github": "GitHub",
-    "starPrompt": "CC Switch size yardımcı olduysa lütfen GitHub’da bize yıldız verin — bu bizim için çok şey ifade ediyor",
+    "starPrompt": "CC Switch Enhanced size yardımcı olduysa lütfen GitHub’da bize yıldız verin — bu bizim için çok şey ifade ediyor",
     "starOnGithub": "GitHub’da yıldız",
     "manualInstallCommands": "Manuel Kurulum Komutları",
     "manualUninstallCommands": "Manuel kaldırma komutları",
@@ -1108,7 +1109,7 @@
     "toolUpgradeConfirmBtn": "Yükseltmeyi onayla",
     "toolUpgradeUnanchoredHint": "Komut satırınızın hangi yüklemeyi kullandığı belirlenemiyor; varsayılan yükseltme komutunu çalıştıracaktır (PATH'deki ilk npm'ye yüklenebilir).",
     "toolUpgradeUnmanagedTitle": "Bu araçların yükseltilmesi atlandı",
-    "toolUpgradeUnmanagedDetail": "{{tool}} ({{path}}), npm veya tanınan bir yükleyici tarafından kurulmadığından CC Switch, onu nasıl yükselteceğini söyleyemez. Kurulum şeklinizi yükseltin (örn. Winget, Scoop veya resmi kurulum betiğini yeniden çalıştırın).",
+    "toolUpgradeUnmanagedDetail": "{{tool}} ({{path}}), npm veya tanınan bir yükleyici tarafından kurulmadığından CC Switch Enhanced, onu nasıl yükselteceğini söyleyemez. Kurulum şeklinizi yükseltin (örn. Winget, Scoop veya resmi kurulum betiğini yeniden çalıştırın).",
     "toolUpgradeDesktopManagedDetail": "Bu OpenCode CLI, OpenCode Desktop ile birlikte gelir ve Desktop uygulamasıyla güncellenir.",
     "envBadge": {
       "wsl": "WSL",
@@ -1123,7 +1124,7 @@
     "importFailedError": "Yapılandırma içe aktarılamadı: {{message}}",
     "exportFailedError": "Yapılandırmayı dışa aktarma başarısız oldu:",
     "restartRequired": "Yeniden Başlatma Gerekli",
-    "restartRequiredMessage": "CC Switch yapılandırma dizininde değişiklik yapılması, etkili olması için uygulamanın yeniden başlatılmasını gerektirir. Şimdi yeniden başlatılsın mı?",
+    "restartRequiredMessage": "CC Switch Enhanced yapılandırma dizininde değişiklik yapılması, etkili olması için uygulamanın yeniden başlatılmasını gerektirir. Şimdi yeniden başlatılsın mı?",
     "restartNow": "Şimdi Yeniden Başlat",
     "restartLater": "Daha Sonra Yeniden Başlat",
     "restartFailed": "Uygulama yeniden başlatılamadı. Lütfen manuel olarak kapatıp yeniden açın.",
@@ -1172,13 +1173,13 @@
     "ipDiagnostics": {
       "title": "IP tanılama",
       "scope": "Seçilen ağ yolunun çıkış bilgilerini inceleyin. Bu örnekler DNS veya tarayıcı yalıtımını doğrulamaz ve hesap kısıtlamalarını öngörmez.",
-      "exitScope": "Burada gösterilen, CC Switch'in seçilen rota üzerinden kontrol hizmetlerine bağlanırken kullandığı çıkıştır ve diğer uygulamalarınkinden farklı olabilir: Doğrudan modda Claude Code ve Codex gibi istemciler kendi proxy ayarlarını kullanır; alan adına göre kural uygulayan bir proxy aracı da yapay zekâ hizmetlerini ve bu kontrol hizmetlerini farklı düğümlerden geçirebilir.",
+      "exitScope": "Burada gösterilen, CC Switch Enhanced'in seçilen rota üzerinden kontrol hizmetlerine bağlanırken kullandığı çıkıştır ve diğer uygulamalarınkinden farklı olabilir: Doğrudan modda Claude Code ve Codex gibi istemciler kendi proxy ayarlarını kullanır; alan adına göre kural uygulayan bir proxy aracı da yapay zekâ hizmetlerini ve bu kontrol hizmetlerini farklı düğümlerden geçirebilir.",
       "route": "Ağ yolu",
       "saved": "Kayıtlı genel proxy",
       "custom": "Geçici proxy",
       "proxyUrl": "Geçici proxy URL’si",
       "explicitRoute": "İstekler kayıtlı ayarlar değiştirilmeden bu proxy üzerinden gönderilir. Proxy başarısız olursa doğrudan bağlantıya geçilmez.",
-      "systemRoute": "Proxy belirtilmedi: CC Switch’in sistem proxy davranışı izlenir. Sistem proxy’si veya doğrudan bağlantı kullanılabilir.",
+      "systemRoute": "Proxy belirtilmedi: CC Switch Enhanced’in sistem proxy davranışı izlenir. Sistem proxy’si veya doğrudan bağlantı kullanılabilir.",
       "settingsError": "Kayıtlı proxy yüklenemedi. Yeniden deneyin veya geçici proxy seçin.",
       "privacy": "Yalnızca kontrol düğmesine tıkladığınızda çalışır. icanhazip.com ve ipify.org adreslerine istek gönderir, ardından konum ve ağ bilgileri için gözlemlenen IP’yi ipwho.is ile paylaşır.",
       "run": "IP’yi kontrol et",
@@ -1303,7 +1304,7 @@
     },
     "current": {
       "readFailed": "Pi'nin sağlayıcı yapılandırması okunamadı",
-      "stateUnavailableHint": "CC Switch, Pi'nin sağlayıcı yapılandırmasını okuyabilene kadar sağlayıcı değişiklikleri devre dışı bırakılır."
+      "stateUnavailableHint": "CC Switch Enhanced, Pi'nin sağlayıcı yapılandırmasını okuyabilene kadar sağlayıcı değişiklikleri devre dışı bırakılır."
     },
     "prompts": {
       "globalTab": "Kütüphane",
@@ -1356,7 +1357,7 @@
       "libraryLabel": "Pi bilgi istemi kitaplığı",
       "systemFilesLabel": "Pi sistem bilgi istemi dosyaları",
       "templatesLabel": "Pi bilgi istemi şablonları",
-      "externalTitle": "AGENTS.md, CC Switch dışında değiştirildi",
+      "externalTitle": "AGENTS.md, CC Switch Enhanced dışında değiştirildi",
       "externalDetail": "İçeriği ({{size}}) her kitaplık isteminden farklıdır, dolayısıyla hiçbiri etkin olarak gösterilmez. Başka bir tane etkinleştirilmeden önce kitaplığa kaydedilir.",
       "saveToLibrary": "Kitaplığa kaydet",
       "reloadAfterDelete": "Açık Pi oturumları, boştayken /reload komutunu çalıştırdığınızda değişikliği alır.",
@@ -1443,7 +1444,7 @@
     "expandContent": "Tüm içeriği genişlet",
     "collapseContent": "Daralt",
     "helpTitle": "Oturumların nereden geldiği",
-    "helpBody": "CC Switch, her uygulamanın bu bilgisayarda tuttuğu oturum kayıtlarını okur. ⋯ menüsündeki “Oturumların nerede saklandığı” konusuna bakın. Claude Desktop'nin kendine ait oturum kaydı yoktur.",
+    "helpBody": "CC Switch Enhanced, her uygulamanın bu bilgisayarda tuttuğu oturum kayıtlarını okur. ⋯ menüsündeki “Oturumların nerede saklandığı” konusuna bakın. Claude Desktop'nin kendine ait oturum kaydı yoktur.",
     "moreActions": "Daha fazla oturum eylemi",
     "refreshList": "Listeyi yenile",
     "listRefreshed": "Oturum listesi yenilendi",
@@ -1451,7 +1452,7 @@
     "preferredTerminal": "Tercih edilen terminal",
     "whereMenu": "Oturumların depolandığı yer",
     "whereTitle": "Oturumların depolandığı yer",
-    "whereLead": "CC Switch bu konumlardaki oturumları okur. Claude Desktop'nin kendine ait oturum kaydı yoktur.",
+    "whereLead": "CC Switch Enhanced bu konumlardaki oturumları okur. Claude Desktop'nin kendine ait oturum kaydı yoktur.",
     "whereNote": "Ayarlar'da özel bir yapılandırma dizinine sahip uygulamalar bu dizinden okunur.",
     "appPrefix": "Uygulama:",
     "chooseApp": "Uygulamayı seçin",
@@ -1498,7 +1499,7 @@
     "hermesLimit": "Hermes yalnızca en son 500 oturumu gösterir",
     "emptyApp": "Henüz {{app}} oturumu yok",
     "emptyAll": "Henüz oturum yok",
-    "emptyAppHint": "CC Switch, {{path}}'den oturum verilerini okur",
+    "emptyAppHint": "CC Switch Enhanced, {{path}}'den oturum verilerini okur",
     "emptySearch": "“{{query}}” ile eşleşen oturum başlığı, klasör veya ilk/son mesaj yok",
     "clearSearchAction": "Aramayı temizle",
     "emptySearchEnableContent": "Mesaj metninde ara",
@@ -1746,48 +1747,48 @@
       "kimi": "Yeni Kimi kullanıcıları ilk başarılı yüklemelerinin %10'unu 1.000 CNY'ye kadar bonus API kredisi olarak geri alırlar.",
       "a6api": "A6API, piyasadaki en düşük fiyatı otomatik olarak seçen, yerleşik gerçek zamanlı fiyat sıralama tablosuna sahip bir token birleştirme platformudur. Sorunsuz ve istikrarlı, kullanımı basit ve sıkıcı fiyat karşılaştırmalarına son. Ücretsiz deneme kredilerinden yararlanmak için şimdi kaydolun!",
       "sudocode": "SudoCode, Claude Code ve Codex'e ortak tek bir API uç noktası sunar; konsol her isteğin token kullanımını ve maliyetini modele göre gösterir. Kaydolun ve 10 CNY değerinde bir günlük kart almak için 1030742788 numaralı QQ grubuna katılın.",
-      "packycode": "PackyCode, CC Switch’in resmi ortağıdır. Bu bağlantıyı kullanarak kaydolun ve %10 indirimden yararlanmak için şarj sırasında \"cc-switch\" promosyon kodunu girin",
-      "apikeyfun": "APIKEY.FUN, CC Switch kullanıcıları için özel bir fırsat sunuyor. Kalıcı %5'e varan yükleme indirimlerinden yararlanmak için özel bağlantı aracılığıyla kaydolun.",
-      "apinebula": "APINEBULA, CC Switch kullanıcılarına özel bir indirim sunuyor: bağlantıyı kullanarak kaydolun ve %10 indirimden yararlanmak için ilk yükleme sırasında \"ccswitch\" promosyon kodunu girin.",
+      "packycode": "PackyCode, CC Switch Enhanced’in resmi ortağıdır. Bu bağlantıyı kullanarak kaydolun ve %10 indirimden yararlanmak için şarj sırasında \"cc-switch\" promosyon kodunu girin",
+      "apikeyfun": "APIKEY.FUN, CC Switch Enhanced kullanıcıları için özel bir fırsat sunuyor. Kalıcı %5'e varan yükleme indirimlerinden yararlanmak için özel bağlantı aracılığıyla kaydolun.",
+      "apinebula": "APINEBULA, CC Switch Enhanced kullanıcılarına özel bir indirim sunuyor: bağlantıyı kullanarak kaydolun ve %10 indirimden yararlanmak için ilk yükleme sırasında \"ccswitch\" promosyon kodunu girin.",
       "patewayai": "PatewayAI, deneyimli yapay zekâ geliştiricilerine yönelik bir API aktarma hizmeti sağlayıcısıdır; Claude, GPT serisi ve yaygın Çin modellerinin geniş bir yelpazesini tam olarak destekler. Tüm modeller resmi, yüksek kaliteli kanallardan gelir; asla seyreltilmez veya taklit edilmez, faturalandırma ayrıntıları şeffaf ve doğrulanabilirdir. Ekonomi modunda fiyatlar orijinal fiyatın %5'ine kadar düşer. Bu bağlantı üzerinden kaydolarak ücretsiz 1$ deneme kredisi alın ve ek ücretsiz kredi için ara sıra düzenlenen kampanyalara katılın. Platform ayrıca kurumsal düzeyde eşzamanlılık, özel yönetim paneli, resmi sözleşme ve fatura desteği sunar ve 150$'a kadar iki yönlü yönlendirme yükleme ödülü verir.",
       "claudecn": "ClaudeCN, kayıtlı bir şirket tarafından işletilen, kurumsal satın alma süreçlerini kurumsal ödemeler, sözleşmeler ve uyumluluk garantileriyle destekleyen kurumsal düzeyde bir yapay zeka ağ geçididir.",
-      "runapi": "RunAPI, CC Switch kullanıcılarına özel avantajlar sunar. Bu bağlantı aracılığıyla kaydolun ve ilk yüklemenizde %10 indirimin keyfini çıkarın.",
+      "runapi": "RunAPI, CC Switch Enhanced kullanıcılarına özel avantajlar sunar. Bu bağlantı aracılığıyla kaydolun ve ilk yüklemenizde %10 indirimin keyfini çıkarın.",
       "opencode_go": "OpenCode Go, çeşitli kodlama modellerine abonelik erişimi sunar. Plan ayrıntılarını görüntüleyin ve bu bağlantı aracılığıyla abone olun.",
       "dmxapi": "Claude Code özel modeli şimdi %66 İNDİRİM!",
-      "cubence": "Cubence, CC Switch’in resmi ortağıdır. Bu bağlantıyı kullanarak kaydolun ve her yüklemede %10 indirim kazanmak için yükleme sırasında \"CCSWITCH\" promosyon kodunu girin",
+      "cubence": "Cubence, CC Switch Enhanced’in resmi ortağıdır. Bu bağlantıyı kullanarak kaydolun ve her yüklemede %10 indirim kazanmak için yükleme sırasında \"CCSWITCH\" promosyon kodunu girin",
       "aigocode": "Yalnızca token başına ödeme değil, abonelik tabanlı bir yapay zekâ kodlama platformu. Tek hesap ve tek aylık planla Claude Code, Codex ve Gemini; Çin anakarasından doğrudan bağlantı ve hızlı yanıtlar. Bu bağlantı üzerinden abone olarak %10 ek kredi kazanın!",
-      "rightcode": "RightCode, CC Switch’in resmi ortağıdır. Bu bağlantıyı kullanarak kaydolun ve her yüklemede %5 bonus kredi kazanın!",
-      "aicodemirror": "AICodeMirror, CC Switch’in resmi ortağıdır. %20 indirimden yararlanmak için bu bağlantıyı kullanarak kaydolun!",
-      "aicoding": "AI Coding, CC Switch kullanıcılarına özel bir indirim sunuyor — ilk yüklemenizde %10 indirim!",
-      "crazyrouter": "CrazyRouter, CC Switch kullanıcılarına özel bir bonus sunuyor - ilk yüklemenizde %30 ekstra kredi!",
-      "sssaicode": "SSAI Kodu, CC Switch kullanıcılarına özel bir bonus sunuyor - her yüklemede 10$ ekstra kredi!",
-      "siliconflow": "SiliconFlow, CC Switch’in resmi ortağıdır",
-      "ucloud": "Compshare, CC Switch kullanıcılarına özel bir bonus sunuyor — 5 Yen platform deneme kredisi almak için bu bağlantı aracılığıyla kaydolun!",
-      "micu": "Micu, CC Switch’in resmi ortağıdır",
-      "shengsuanyun": "Shengsuanyun, CC Switch kullanıcılarına özel avantajlar sunuyor. Bu bağlantı aracılığıyla kaydolan yeni kullanıcılar, 10 ¥ ücretsiz kredi ve ilk yüklemede %10 bonus kazanır!",
-      "doubaoseed": "DouBao, CC Switch kullanıcıları için özel avantajlar sunar: tüm DouBao metin modelleri için 500 bin token çıkarım kredisi ve 5 milyon token ücretsiz Sedance 2.0 kredisi almak için bu bağlantı aracılığıyla kaydolun.",
-      "volcengine_agentplan": "Volcengine Ark Ajan Planı, CC Switch kullanıcıları için özel avantajlar sunar: bu bağlantı aracılığıyla abone olun ve yeni müşteriler ilk iki ay için %75 indirimin yanı sıra 6J6FV5N2 özel davet koduyla ekstra %5 indirimden yararlansın — ayda 9,4 ¥ gibi düşük bir fiyat!",
-      "volcengine_codingplan": "Volcengine Ark Kodlama Planı, CC Switch kullanıcılarına özel avantajlar sunar: bu bağlantı aracılığıyla abone olun ve yeni müşteriler ilk iki ay için %75 indirimin yanı sıra 6J6FV5N2 özel davet koduyla ekstra %5 indirimden yararlansın - ayda 9,4 ¥ gibi düşük bir fiyatla!",
+      "rightcode": "RightCode, CC Switch Enhanced’in resmi ortağıdır. Bu bağlantıyı kullanarak kaydolun ve her yüklemede %5 bonus kredi kazanın!",
+      "aicodemirror": "AICodeMirror, CC Switch Enhanced’in resmi ortağıdır. %20 indirimden yararlanmak için bu bağlantıyı kullanarak kaydolun!",
+      "aicoding": "AI Coding, CC Switch Enhanced kullanıcılarına özel bir indirim sunuyor — ilk yüklemenizde %10 indirim!",
+      "crazyrouter": "CrazyRouter, CC Switch Enhanced kullanıcılarına özel bir bonus sunuyor - ilk yüklemenizde %30 ekstra kredi!",
+      "sssaicode": "SSAI Kodu, CC Switch Enhanced kullanıcılarına özel bir bonus sunuyor - her yüklemede 10$ ekstra kredi!",
+      "siliconflow": "SiliconFlow, CC Switch Enhanced’in resmi ortağıdır",
+      "ucloud": "Compshare, CC Switch Enhanced kullanıcılarına özel bir bonus sunuyor — 5 Yen platform deneme kredisi almak için bu bağlantı aracılığıyla kaydolun!",
+      "micu": "Micu, CC Switch Enhanced’in resmi ortağıdır",
+      "shengsuanyun": "Shengsuanyun, CC Switch Enhanced kullanıcılarına özel avantajlar sunuyor. Bu bağlantı aracılığıyla kaydolan yeni kullanıcılar, 10 ¥ ücretsiz kredi ve ilk yüklemede %10 bonus kazanır!",
+      "doubaoseed": "DouBao, CC Switch Enhanced kullanıcıları için özel avantajlar sunar: tüm DouBao metin modelleri için 500 bin token çıkarım kredisi ve 5 milyon token ücretsiz Sedance 2.0 kredisi almak için bu bağlantı aracılığıyla kaydolun.",
+      "volcengine_agentplan": "Volcengine Ark Ajan Planı, CC Switch Enhanced kullanıcıları için özel avantajlar sunar: bu bağlantı aracılığıyla abone olun ve yeni müşteriler ilk iki ay için %75 indirimin yanı sıra 6J6FV5N2 özel davet koduyla ekstra %5 indirimden yararlansın — ayda 9,4 ¥ gibi düşük bir fiyat!",
+      "volcengine_codingplan": "Volcengine Ark Kodlama Planı, CC Switch Enhanced kullanıcılarına özel avantajlar sunar: bu bağlantı aracılığıyla abone olun ve yeni müşteriler ilk iki ay için %75 indirimin yanı sıra 6J6FV5N2 özel davet koduyla ekstra %5 indirimden yararlansın - ayda 9,4 ¥ gibi düşük bir fiyatla!",
       "byteplus": "Model başına 500.000 token ücretsiz çıkarım kotası almak için bu bağlantı aracılığıyla kaydolun.",
       "subrouter": "SubRouter, bir anahtarın birden fazla modele ve sağlayıcıya erişmesine olanak tanıyan bir AI aktarma toplayıcıdır.",
       "qiniu": "Qiniu Cloud, çok protokollü bir yapay zeka aktarımıdır: yerel Claude, GPT ve Gemini modelleri için tek bir anahtar; Anthropic, OpenAI ve Gemini API'lerinin tümü desteklenir.",
-      "haoai": "hao.ai; geliştiriciler ve ekipler için hızlı ve kararlı, birleşik bir LLM API ağ geçididir. Tek bir anahtarla, OpenAI ve Anthropic uyumlu API'ler üzerinden GPT, Claude, Grok ve diğer önde gelen modellere; model yönlendirme, otomatik yedek geçiş ve tüm isteklerin günlükleriyle erişebilirsiniz. Fiyatlar resmî referans ücretlerinin %15'i kadar düşük olabilir. Bu bağlantı üzerinden kaydolan CC Switch kullanıcıları ilk siparişlerinde %5 bonus bakiye kazanır!",
-      "stringai": "StringAI; yapay zekâ ile kodlama, görsel üretimi, metinden sese ve video üretimine tek noktadan erişim sunan, uygun maliyetli, hızlı ve istikrarlı bir model API platformudur. Özel CC Switch teklifi: Bu bağlantı aracılığıyla kaydolun, ilk 3,74 $'lık yüklemenize ek olarak 3,74 $ bonus kredi kazanın!",
-      "fenno": "Fenno.ai, geniş bir ana akım model yelpazesine erişmenizi sağlayan istikrarlı, verimli bir API rölesidir. Özel CC Switch teklifi: Bu bağlantı aracılığıyla 7 gün geçerli, 50$ kredi değerindeki 1,99$ Deneme Planına abone olun!",
-      "teamorouter": "TeamoRouter, %90'a varan indirimlerle kurumsal düzeyde bir Agentic LLM ağ geçididir. CC Switch kullanıcılarına özel avantajlar sunar: ilk yüklemenizde %10 indirim için bu bağlantı aracılığıyla yeni bir kullanıcı olarak kaydolun!",
+      "haoai": "hao.ai; geliştiriciler ve ekipler için hızlı ve kararlı, birleşik bir LLM API ağ geçididir. Tek bir anahtarla, OpenAI ve Anthropic uyumlu API'ler üzerinden GPT, Claude, Grok ve diğer önde gelen modellere; model yönlendirme, otomatik yedek geçiş ve tüm isteklerin günlükleriyle erişebilirsiniz. Fiyatlar resmî referans ücretlerinin %15'i kadar düşük olabilir. Bu bağlantı üzerinden kaydolan CC Switch Enhanced kullanıcıları ilk siparişlerinde %5 bonus bakiye kazanır!",
+      "stringai": "StringAI; yapay zekâ ile kodlama, görsel üretimi, metinden sese ve video üretimine tek noktadan erişim sunan, uygun maliyetli, hızlı ve istikrarlı bir model API platformudur. Özel CC Switch Enhanced teklifi: Bu bağlantı aracılığıyla kaydolun, ilk 3,74 $'lık yüklemenize ek olarak 3,74 $ bonus kredi kazanın!",
+      "fenno": "Fenno.ai, geniş bir ana akım model yelpazesine erişmenizi sağlayan istikrarlı, verimli bir API rölesidir. Özel CC Switch Enhanced teklifi: Bu bağlantı aracılığıyla 7 gün geçerli, 50$ kredi değerindeki 1,99$ Deneme Planına abone olun!",
+      "teamorouter": "TeamoRouter, %90'a varan indirimlerle kurumsal düzeyde bir Agentic LLM ağ geçididir. CC Switch Enhanced kullanıcılarına özel avantajlar sunar: ilk yüklemenizde %10 indirim için bu bağlantı aracılığıyla yeni bir kullanıcı olarak kaydolun!",
       "ppio": "PPIO, Çin'in önde gelen bağımsız Aracı Bulut sağlayıcısıdır ve her amiral gemisi açık kaynak modeline tek bir API anahtarı aracılığıyla hizmet verir. 10 ¥ değerinde kredi kuponu almak için bu bağlantı aracılığıyla kaydolun ve kimlik doğrulamayı tamamlayın.",
       "xycai": "XycAi kurumsal düzeyde bir token fabrikasıdır: 200'den fazla global modele tek tıklamayla erişim, otomatik SLA telafisi ve anormal önbellek ücretleri için %100 geri ödeme!",
       "9527code": "9527 CODE, Claude Code, Codex ve diğer ana akım modeller için hızlı, kararlı aktarma sağlayan kurumsal düzeyde, tam özellikli bir yapay zeka aktarma platformudur. Bir yıllık sürekli çalışma, %99,9 hizmet istikrarı ve 7×24 insan teknik desteği. Yeni kullanıcılar sınırsız yönlendirme para iadesiyle deneme kredisi için destekle iletişime geçebilir!",
       "soleapi": "SoleAPI, geliştiriciler ve kuruluşlar için bir yapay zeka modeli ağ geçididir: bir API anahtarı, gerçek zamanlı akıllı yönlendirme, milisaniyelik yedek sağlayıcıya geçiş, %99,99 kullanılabilirlik ve 7/24 destek ile OpenAI ve Anthropic protokolleriyle yerel olarak uyumlu, Claude, GPT ve Gemini dahil 30'dan fazla lider modele ulaşır. Ücretsiz deneme kredileri ve yükleme yapan arkadaşlarınızı davet ederek devam eden para iadesi için yönlendirme bağlantısı aracılığıyla kaydolun!",
       "fluxa": "FluxA ve Baidu AI Cloud, AI ajanlerinin modelleri, API'leri ve araçları kendi başlarına satın almasına, yönetmesine ve kullanmasına olanak tanıyan AgenticPlan'ı ortaklaşa başlattı. DeepSeek V4, GLM 5.2 ve Kimi gibi amiral gemisi modellerinde %40'a varan indirim sağlayan Baidu Qianfan TokenPlan'ın yanı sıra arama, veri kazıma, sosyal medya, finans, kripto, görüntü oluşturma ve video için 13.000'den fazla ücretli API'nin kilidini açan bonus FluxA AgentMarket API kredilerini içerir.",
       "88api": "88API, bir Hong Kong şirketi tarafından işletilen ve metin, görüntü, konuşma ve video modellerine birleşik erişim sağlayan tek noktadan çok modelli bir API platformudur. Başlıca uluslararası ödeme yöntemlerini kabul eder, fatura düzenleyebilir ve kurumsal düzeyde istikrarlı hizmet sağlar. Bonus kredileri almak için özel bağlantı üzerinden kaydolun!",
-      "modelflare": "Modelflare, tek anahtarla GPT, Claude, Gemini, Grok ve diğer önde gelen modellere erişim sağlayan, istikrarlı ve daha düşük maliyetli bir yapay zekâ model ağ geçididir. CC Switch kullanıcılarına özel: ilk yüklemenizde %10 indirim için \"CCSWITCH\" kodunu kullanın!",
+      "modelflare": "Modelflare, tek anahtarla GPT, Claude, Gemini, Grok ve diğer önde gelen modellere erişim sağlayan, istikrarlı ve daha düşük maliyetli bir yapay zekâ model ağ geçididir. CC Switch Enhanced kullanıcılarına özel: ilk yüklemenizde %10 indirim için \"CCSWITCH\" kodunu kullanın!",
       "alltokens": "AllTokens; güvenilir hizmet, şeffaf ücretlendirme ve GPT, Claude, Gemini, Grok, DeepSeek, GLM, Kimi ve diğer önde gelen modellere erişim sağlayan kullandıkça öde platformuyla her yapay zekâ isteğini istikrarlı ve güvenilir kılmayı hedefler. Kaydolduğunuzda $1 deneme bakiyesi kazanın!",
       "alltokens_si": "AllTokens SI, istikrar ve güvenilirliği temel alan kurumsal bir yapay zekâ token aktarım ve ekip iş birliği platformudur. Üyeler, anahtarlar, kullanım ve bakiye tek bir şirket konsolunda yönetilir; açık izinler ve harcama sınırları ekip kullanımının izlenebilir ve denetimli olmasını sağlar.",
-      "openmodel": "OpenModel, desteklenen modellerde Codex için %90'a, Claude Code için %60'a varan uygulamaya özel indirimler sunar. Bu bağlantıyla kaydolup \"cc-switch\" promosyon kodunu kullanan CC Switch kullanıcıları ilk yüklemelerinde %10 indirim kazanır!",
-      "grooroute": "GrooRoute Pro; kullandıkça öde ve abonelik planlarıyla OpenAI, Claude, DeepSeek ve diğer yaygın modellere erişim sağlayan güvenilir bir yapay zekâ API aktarım hizmetidir. Bu bağlantı üzerinden kaydolan CC Switch kullanıcıları ¥5 deneme bakiyesi kazanır!",
-      "buytoken": "BuyToken; Claude Code, Codex, DeepSeek ve daha fazlası için kurumsal düzeyde eşzamanlılık ve hızlı faturalandırma sunan, uzun süreli ve istikrarlı kullanım için tasarlanmış bir yönlendirme hizmetidir. CC Switch kullanıcıları bu bağlantı üzerinden kaydolduklarında 3 ¥ deneme kredisi ve ilk yüklemelerinde %10 indirim kazanır.",
-      "vapi": "V-API, bireyler, geliştiriciler ve işletmeler için kararlı, hızlı ve güvenli, yüksek kaliteli LLM API hizmetleri sunan üç yıllık bir markadır. Resmî sözleşmelerin yanı sıra genel ve özel KDV faturaları sağlar. Bu bağlantıdan kaydolan CC Switch kullanıcıları 2 ¥ indirim ve ilk siparişlerinde %10 indirim kazanır!",
+      "openmodel": "OpenModel, desteklenen modellerde Codex için %90'a, Claude Code için %60'a varan uygulamaya özel indirimler sunar. Bu bağlantıyla kaydolup \"cc-switch\" promosyon kodunu kullanan CC Switch Enhanced kullanıcıları ilk yüklemelerinde %10 indirim kazanır!",
+      "grooroute": "GrooRoute Pro; kullandıkça öde ve abonelik planlarıyla OpenAI, Claude, DeepSeek ve diğer yaygın modellere erişim sağlayan güvenilir bir yapay zekâ API aktarım hizmetidir. Bu bağlantı üzerinden kaydolan CC Switch Enhanced kullanıcıları ¥5 deneme bakiyesi kazanır!",
+      "buytoken": "BuyToken; Claude Code, Codex, DeepSeek ve daha fazlası için kurumsal düzeyde eşzamanlılık ve hızlı faturalandırma sunan, uzun süreli ve istikrarlı kullanım için tasarlanmış bir yönlendirme hizmetidir. CC Switch Enhanced kullanıcıları bu bağlantı üzerinden kaydolduklarında 3 ¥ deneme kredisi ve ilk yüklemelerinde %10 indirim kazanır.",
+      "vapi": "V-API, bireyler, geliştiriciler ve işletmeler için kararlı, hızlı ve güvenli, yüksek kaliteli LLM API hizmetleri sunan üç yıllık bir markadır. Resmî sözleşmelerin yanı sıra genel ve özel KDV faturaları sağlar. Bu bağlantıdan kaydolan CC Switch Enhanced kullanıcıları 2 ¥ indirim ve ilk siparişlerinde %10 indirim kazanır!",
       "ospreyai": "ACS OspreyAI, geliştiriciler ve işletmeler için tek noktadan çoklu model API platformudur. Tek bir API anahtarıyla Claude, Gemini, GPT, GLM, Kimi, Qwen, DeepSeek ve Tencent Hunyuan dahil önde gelen Çin ve uluslararası modellere erişebilirsiniz. Platform, OpenAI, Anthropic ve diğer yaygın API protokolleriyle uyumludur; Claude Code, Codex, OpenCode, Pi ve Hermes gibi popüler yapay zekâ araçlarıyla çalışır. Uluslararası modeller resmî fiyatlardan %20–40, Çin modelleri ise %30–50 daha ucuzdur. Birleşik bakiye yükleme, birleşik faturalandırma, kullanım takibi ve esnek model geçişi sayesinde yapay zekâ uygulama geliştirme, içerik üretimi ve otomatik iş akışları için uygundur. Bu bağlantı üzerinden hesap oluşturarak indirim kazanın ve Çin'den ve dünyadan önde gelen modellere hızla bağlanın."
     },
     "presets": {
@@ -2088,8 +2089,8 @@
     "remove": {
       "titleOne": "“{{login}}” hesabı silinsin mi?",
       "titleAll": "Tüm {{service}} hesapları silinsin mi?",
-      "leadOne": "Bu, CC Switch’in bu hesap için tuttuğu oturum açma kimlik bilgilerini siler. Bu geri alınamaz.",
-      "leadAll": "Bu, CC Switch’in bu {{count}} hesapları için tuttuğu oturum açma kimlik bilgilerini siler. Bu geri alınamaz.",
+      "leadOne": "Bu, CC Switch Enhanced’in bu hesap için tuttuğu oturum açma kimlik bilgilerini siler. Bu geri alınamaz.",
+      "leadAll": "Bu, CC Switch Enhanced’in bu {{count}} hesapları için tuttuğu oturum açma kimlik bilgilerini siler. Bu geri alınamaz.",
       "brokenOne": "Bu sağlayıcılar, siz tekrar oturum açana veya başka bir hesap seçene kadar çalışmayı durduracaktır:",
       "brokenAll": "Bu sağlayıcılar siz tekrar oturum açana kadar çalışmayı durduracak:",
       "moved": "Bu sağlayıcılar varsayılan hesabı kullanır ve yeni varsayılana geçer:",
@@ -2252,7 +2253,7 @@
     "headerName": "Başlık",
     "headerValue": "Değer",
     "headerNamePlaceholder": "X-Başlığı",
-    "headerValuePlaceholder": "CC Switch",
+    "headerValuePlaceholder": "CC Switch Enhanced",
     "removeHeader": "Başlığı kaldır",
     "noHeaders": "Özel başlık yapılandırılmadı",
     "extraOptions": "Ekstra Seçenekler",
@@ -2548,11 +2549,11 @@
     "modelsDevDefaultHint": "En son piyasaya sürülen {{shown}} modelleri gösteriliyor ({{total}}'nin) — tümünü aramak için yazın",
     "modelsDevAutoSync": {
       "title": "Otomatik models.dev fiyatlandırma eşitlemeu",
-      "description": "Etkinleştirildiğinde, CC Switch piyasaya sürüldüğünde seçilen fiyatları periyodik olarak alın ve bunları yerel fiyatlandırma dosyanızda saklayın.",
+      "description": "Etkinleştirildiğinde, CC Switch Enhanced piyasaya sürüldüğünde seçilen fiyatları periyodik olarak alın ve bunları yerel fiyatlandırma dosyanızda saklayın.",
       "enabled": "Etkin",
       "disabled": "Devre dışı",
       "enableConfirmTitle": "Otomatik fiyatlandırma eşitlemeu etkinleştirilsin mi?",
-      "enableConfirmMessage": "Etkinleştirmenin ardından CC Switch, seçili modellerin fiyatlarını başlatıldığında models.dev'den periyodik olarak güncelleyecektir (en fazla 6 saatte bir). Aynı model kimliğine sahip yerleşik ve manuel olarak yapılandırılmış fiyatların üzerine yazılacaktır.",
+      "enableConfirmMessage": "Etkinleştirmenin ardından CC Switch Enhanced, seçili modellerin fiyatlarını başlatıldığında models.dev'den periyodik olarak güncelleyecektir (en fazla 6 saatte bir). Aynı model kimliğine sahip yerleşik ve manuel olarak yapılandırılmış fiyatların üzerine yazılacaktır.",
       "enableConfirmAction": "Otomatik eşitlemeu etkinleştir",
       "configure": "Modelleri seçin",
       "configureTitle": "Otomatik fiyatlandırma eşitlemeu için modelleri seçin",
@@ -2722,7 +2723,7 @@
     "sources": {
       "scanTitle": "Oturum günlüklerini otomatik olarak tara",
       "scanHelpTitle": "Oturum günlükleri nedir?",
-      "scanHelp": "Konuşma, bu bilgisayara yazılan her uygulamanın kaydını tutar. CC Switch bunların kullanımını okur, böylece yönlendirme olmadan bile veri alırsınız.",
+      "scanHelp": "Konuşma, bu bilgisayara yazılan her uygulamanın kaydını tutar. CC Switch Enhanced bunların kullanımını okur, böylece yönlendirme olmadan bile veri alırsınız.",
       "coverage": "{{total}} uygulamayı kapsar: {{apps}}",
       "cadenceOn": "Başlangıçta ve arka planda her 10 dakikada bir tarar; Kullanım sayfası açıldığında hemen tarar, ardından seçilen aralıkla tarar",
       "cadenceOff": "Otomatik tarama kapalı; günlükler yalnızca Şimdi Eşitle'ye tıkladığınızda taranır",
@@ -2863,7 +2864,7 @@
   },
   "dbUpgrade": {
     "title": "Veritabanı sürümü çok yeni",
-    "description": "Bu veritabanı CC Switch’in daha yeni bir sürümü tarafından oluşturuldu. Devam etmek için uygulamayı yükseltin. Yükseltme verilerinizi silmez.",
+    "description": "Bu veritabanı CC Switch Enhanced’in daha yeni bir sürümü tarafından oluşturuldu. Devam etmek için uygulamayı yükseltin. Yükseltme verilerinizi silmez.",
     "versionInfo": "Veritabanı v{{db}} · Uygulama v{{supported}}'yi destekliyor",
     "dbPath": "Veritabanı dosyası",
     "checking": "Mevcut güncellemeler kontrol ediliyor…",
@@ -3039,7 +3040,7 @@
     "name": "İsim",
     "namePlaceholder": "örneğin Takım kodlama kuralları",
     "description": "Not",
-    "descriptionPlaceholder": "İsteğe bağlı, yalnızca CC Switch’te gösterilir",
+    "descriptionPlaceholder": "İsteğe bağlı, yalnızca CC Switch Enhanced’te gösterilir",
     "content": "Metin",
     "contentPlaceholder": "#{{filename}}\n\nMarkdown'da {{appName}} için ayakta talimatlar…",
     "loadFailed": "İstemler yüklenemedi",
@@ -3099,7 +3100,7 @@
     "deleteBlocked": "Silmeden önce devre dışı bırakın",
     "emptyTitle": "Henüz {{app}} istemi yok",
     "emptyTarget": "Etkinleştirilen bilgi istemi {{path}}'ye yazılır.",
-    "emptyFile": "{{path}}, henüz CC Switch’te olmayan {{size}} içeriğe zaten sahip",
+    "emptyFile": "{{path}}, henüz CC Switch Enhanced’te olmayan {{size}} içeriğe zaten sahip",
     "importExisting": "Mevcut içeriği içe aktar",
     "formDescription": "{{file}}'ye yazılan ad, not ve metin",
     "requiredMark": "(gerekli)",
@@ -3140,7 +3141,7 @@
       "savedActive": "\"{{name}}\" kaydedildi ve {{path}}'nin üzerine yazıldı",
       "savedActivePi": "\"{{name}}\" kaydedildi ve AGENTS.md yazıldı",
       "deleted": "\"{{name}}\" silindi",
-      "deletedSub": "Yalnızca CC Switch’ten kaldırıldı; {{path}} değişmedi",
+      "deletedSub": "Yalnızca CC Switch Enhanced’ten kaldırıldı; {{path}} değişmedi",
       "deletedPiSub": "Yalnızca kitaplıktan kaldırıldı; AGENTS.md değişmedi",
       "restored": "\"{{name}}\" geri yüklendi",
       "imported": "{{path}}'nin içeriği içe aktarıldı; dosya değişmedi",
@@ -3457,7 +3458,7 @@
     "installSuccess": "Beceri {{name}} yüklü",
     "installFailed": "Yükleme başarısız oldu",
     "uninstallSuccess": "Beceri {{name}} kaldırıldı",
-    "uninstallPiPreserved": "Pi kopyasının CC Switch tarafından yönetildiği doğrulanamadı ve yerinde bırakıldı: {{path}}",
+    "uninstallPiPreserved": "Pi kopyasının CC Switch Enhanced tarafından yönetildiği doğrulanamadı ve yerinde bırakıldı: {{path}}",
     "uninstallPiCleanupIncomplete": "Pi temizliği tamamlanamadı. Kalan bir kopya için Pi Skills dizinini manuel olarak kontrol edin.",
     "uninstallFailed": "Kaldırma işlemi başarısız oldu",
     "update": "Güncelle",
@@ -3569,10 +3570,10 @@
     "noInstalledDescription": "Depolardan becerileri keşfedin ve yükleyin veya mevcut becerileri içe aktarın",
     "discover": "Becerileri Keşfedin",
     "import": "Mevcut Olanı İçe Aktar",
-    "importDescription": "CC Switch birleşik yönetimine aktarılacak becerileri seçin",
+    "importDescription": "CC Switch Enhanced birleşik yönetimine aktarılacak becerileri seçin",
     "importSuccess": "{{count}} becerileri başarıyla içe aktarıldı",
     "importSelected": "Seçilenleri İçe Aktar ({{count}})",
-    "noUnmanagedFound": "İçe aktarılacak beceri bulunamadı. Tüm beceriler zaten CC Switch tarafından yönetilmektedir.",
+    "noUnmanagedFound": "İçe aktarılacak beceri bulunamadı. Tüm beceriler zaten CC Switch Enhanced tarafından yönetilmektedir.",
     "unmanagedAvailable": "İçe aktarılabilecek beceriler",
     "foundIn": "Bulundu",
     "local": "Yerel",
@@ -3628,7 +3629,7 @@
       "resyncPartial": "{{count}} uygulamaları tam olarak eşitle edilemedi: {{apps}}",
       "resyncSkillItem": "{{directory}}: {{error}}",
       "locationTitle": "Ana kopyaları saklayın",
-      "locationCcSwitch": "CC Switch klasörü",
+      "locationCcSwitch": "CC Switch Enhanced klasörü",
       "locationUnified": "Paylaşılan klasör",
       "openFolder": "Aç",
       "openFolderAria": "{{path}}'yi açın",
@@ -3636,7 +3637,7 @@
       "move": "Taşı ve değiştir",
       "moving": "Taşınıyor…",
       "moveConfirmTitle": "{{count}} Becerileri {{path}}'ye taşınsın mı?",
-      "moveConfirmBody": "Her ana kopya taşınır, ardından her uygulamadaki bağlantılar yeni konuma yönlendirilir. Taşıma bitene kadar CC Switch’ten ayrılmayın.",
+      "moveConfirmBody": "Her ana kopya taşınır, ardından her uygulamadaki bağlantılar yeni konuma yönlendirilir. Taşıma bitene kadar CC Switch Enhanced’ten ayrılmayın.",
       "moveConfirmButton": "Taşı ve değiştir",
       "moveDone": "{{count}} Becerileri {{path}}'ye taşındı",
       "movePartial": "{{migrated}} Becerileri taşındı, {{errors}} başarısız oldu. Ayrıntılar için günlükleri kontrol edin.",
@@ -3652,7 +3653,7 @@
   },
   "deeplink": {
     "confirmImport": "İçe Aktarma Sağlayıcısını Onayla",
-    "confirmImportDescription": "Aşağıdaki yapılandırma derin bağlantıdan CC Switch uygulamasını aktarılacak",
+    "confirmImportDescription": "Aşağıdaki yapılandırma derin bağlantıdan CC Switch Enhanced uygulamasını aktarılacak",
     "importPrompt": "İçe Aktarma İstemi",
     "importPromptDescription": "Lütfen bu sistem isteminin içe aktarılıp aktarılmayacağını onaylayın",
     "importMcp": "MCP Sunucularını İçe Aktar",
@@ -3682,7 +3683,7 @@
     "import": "İçe aktar",
     "importing": "İçe aktarılıyor...",
     "warning": "Lütfen içe aktarmadan önce yukarıdaki bilgilerin doğru olduğunu onaylayın. Daha sonra sağlayıcı listesinde düzenleyebilir veya silebilirsiniz.",
-    "providerEnabledWarning": "İçe aktarıldıktan sonra CC Switch hemen bu sağlayıcıya geçer; istemci istekleri yukarıdaki uç noktaya gönderilir",
+    "providerEnabledWarning": "İçe aktarıldıktan sonra CC Switch Enhanced hemen bu sağlayıcıya geçer; istemci istekleri yukarıdaki uç noktaya gönderilir",
     "apiFormat": "API biçimi",
     "switchAfterImport": "İçe aktardıktan sonra bu sağlayıcıya geç",
     "addToAppAfterImport": "İçe aktardıktan sonra {{app}} yapılandırmasına ekle",
@@ -3919,7 +3920,7 @@
         "authTitle": "Codex önceki hesabı hâlâ önbelleğe alabilir; yeni oturum açma bilgilerini yüklemek için arka plan sunucusunu yeniden başlatın",
         "title": "Codex hala eski bir model listesi kullanıyor, dolayısıyla mevcut modeller gösterilmiyor",
         "unverifiedTitle": "Geçişten önce açık olan Codex uygulamaları önceki hesabı veya model listesini kullanmaya devam edebilir",
-        "unverifiedHint": "CC Switch, masaüstü uygulamasının veya düzenleyici uzantılarının çalışıp çalışmadığını anlayamıyor. Açık değillerse bu bildirimi kapatın.",
+        "unverifiedHint": "CC Switch Enhanced, masaüstü uygulamasının veya düzenleyici uzantılarının çalışıp çalışmadığını anlayamıyor. Açık değillerse bu bildirimi kapatın.",
         "daemon": "CLI: kodeksi yeniden açmak yeterli değil; arka plan arka plan programının yeniden başlatılması gerekiyor.",
         "others": "Masaüstü uygulaması: tamamen çıkın ve yeniden açın (macOS'de ⌘Q; pencereyi kapatmak yeterli değildir). Editör uzantıları: editör penceresini yeniden açın.",
         "restart": "Codex arka plan programını yeniden başlatın",
@@ -3992,7 +3993,7 @@
     "unreachable": "{{providerName}}'ye ulaşılamıyor: {{message}}",
     "unreachableHint": "Bağlantı kurulamadı (DNS / bağlantı / TLS / zaman aşımı). base_url'yi ve ağınızı kontrol edin.",
     "hint": {
-      "blocked": "Sistem bağlantıyı reddetti. Bu genellikle bir güvenlik duvarının ya da güvenlik yazılımının CC Switch'i engellediği anlamına gelir. Güvenlik duvarında CC Switch'in ağ erişimine izin verin; yerel ağ adreslerine bağlanmak için de gereklidir.",
+      "blocked": "Sistem bağlantıyı reddetti. Bu genellikle bir güvenlik duvarının ya da güvenlik yazılımının CC Switch Enhanced'i engellediği anlamına gelir. Güvenlik duvarında CC Switch Enhanced'in ağ erişimine izin verin; yerel ağ adreslerine bağlanmak için de gereklidir.",
       "refused": "Adrese ulaşılabiliyor ama bu bağlantı noktasında çalışan bir hizmet yok. Hizmetin başlatıldığından ve bağlantı noktasının doğru olduğundan emin olun.",
       "timeout": "Bağlantı zaman aşımına uğradı. Ağınızı ve adresi kontrol edin; bir güvenlik duvarı ya da güvenlik yazılımı bağlantıyı yanıt vermeden engelliyor da olabilir.",
       "dns": "Alan adı çözümlenemedi. Adresteki alan adında yazım hatası olup olmadığını, ağınızı ve DNS'i kontrol edin.",
@@ -4002,12 +4003,12 @@
   },
   "backgroundTask": {
     "updateCheckFailed": {
-      "title": "CC Switch güncellemeleri denetlenemedi",
-      "description": "CC Switch başlangıçta yeni sürüm olup olmadığını dl.ccswitch.io'ya (yedek olarak github.com'a) sorar; bu sefer başarısız oldu: {{detail}}. Diğer özellikler etkilenmez; ağınız ya da güvenlik duvarınız bunu engelliyorsa yok sayabilirsiniz."
+      "title": "CC Switch Enhanced güncellemeleri denetlenemedi",
+      "description": "CC Switch Enhanced başlangıçta yeni sürüm olup olmadığını dl.ccswitch.io'ya (yedek olarak github.com'a) sorar; bu sefer başarısız oldu: {{detail}}. Diğer özellikler etkilenmez; ağınız ya da güvenlik duvarınız bunu engelliyorsa yok sayabilirsiniz."
     },
     "modelsDevSyncFailed": {
       "title": "Model fiyatları eşitlenemedi",
-      "description": "CC Switch kullanım maliyetlerini hesaplamak için model fiyatlarını düzenli olarak models.dev'den alır; bu sefer başarısız oldu: {{detail}}. Diğer özellikler etkilenmez."
+      "description": "CC Switch Enhanced kullanım maliyetlerini hesaplamak için model fiyatlarını düzenli olarak models.dev'den alır; bu sefer başarısız oldu: {{detail}}. Diğer özellikler etkilenmez."
     },
     "networkError": "sunucuya ulaşılamadı",
     "mute": "Bir daha gösterme",
@@ -4334,7 +4335,7 @@
     "appsTitle": "Uygulamalar: yükleyin, yükseltin, kenar çubuğunda hangilerinin gösterileceğini seçin",
     "appsHasUpdate": "Uygulamalar · güncellemeler mevcut",
     "settings": "Ayarlar",
-    "settingsHasUpdate": "Ayarlar · yeni bir CC Switch sürümü mevcut",
+    "settingsHasUpdate": "Ayarlar · yeni bir CC Switch Enhanced sürümü mevcut",
     "mode": {
       "route": "Yönlendirme",
       "stack": "Birleştirme"
@@ -4360,7 +4361,7 @@
     "columnVersion": "Sürüm",
     "columnVisible": "Göster",
     "visibleHelp": "Kapalıyken uygulama artık kenar çubuğunda, tepsi menüsünde, MCP / Skills uygulama sütunlarında veya İstemler ve Oturumlar'daki uygulama seçicilerde görünmez. Yalnızca gizlenir: sağlayıcıları, MCP sunucuları ve diğer ayarları yerinde kalır, kendi yapılandırma dosyalarına da dokunulmaz.",
-    "desktopHelp": "Claude Desktop bir masaüstü uygulamasıdır ve buraya yüklenemez veya yükseltilemez; CC Switch, yapılandırma dosyası aracılığıyla ona bağlanır.",
+    "desktopHelp": "Claude Desktop bir masaüstü uygulamasıdır ve buraya yüklenemez veya yükseltilemez; CC Switch Enhanced, yapılandırma dosyası aracılığıyla ona bağlanır.",
     "desktopUnsupported": "Bu sistemde desteklenmiyor",
     "desktopConnected": "Bağlı",
     "desktopNotConnected": "Bağlı değil",
@@ -4386,8 +4387,8 @@
       "omp": "Resmi komut dosyasıyla yüklenir",
       "copilot": "npm ile kurulur"
     },
-    "workbuddyHelp": "WorkBuddy bir masaüstü uygulamasıdır; buradan kurulamaz veya yükseltilemez, kendini günceller. CC Switch ona yapılandırma dosyası (~/.workbuddy/models.json) üzerinden bağlanır.",
-    "zcodeHelp": "ZCode bir masaüstü uygulamasıdır; buradan kurulamaz veya güncellenemez, kendini günceller. CC Switch ona yapılandırma dosyası (~/.zcode/v2/provider_config.json) üzerinden bağlanır."
+    "workbuddyHelp": "WorkBuddy bir masaüstü uygulamasıdır; buradan kurulamaz veya yükseltilemez, kendini günceller. CC Switch Enhanced ona yapılandırma dosyası (~/.workbuddy/models.json) üzerinden bağlanır.",
+    "zcodeHelp": "ZCode bir masaüstü uygulamasıdır; buradan kurulamaz veya güncellenemez, kendini günceller. CC Switch Enhanced ona yapılandırma dosyası (~/.zcode/v2/provider_config.json) üzerinden bağlanır."
   },
   "appPage": {
     "moreActions": "{{name}} için diğer işlemler",
@@ -4476,18 +4477,18 @@
       "routeTitle": "{{app}} için yönlendirme kullanılsın mı?",
       "stackTitle": "{{app}} için Birleştirme kullanılsın mı?",
       "switchTitle": "{{app}}, \"{{from}}\" yerine \"{{to}}\" olarak değiştirilsin mi?",
-      "routeLead": "İstekler önce bu makinedeki CC Switch üzerinden, ardından seçtiğiniz sağlayıcıya iletilir.",
+      "routeLead": "İstekler önce bu makinedeki CC Switch Enhanced üzerinden, ardından seçtiğiniz sağlayıcıya iletilir.",
       "stackLead": "Varsayılan sağlayıcı, önek olmadan istekleri alır.",
       "routeTo": "Şuraya yönlendir",
       "stackDefault": "Varsayılan sağlayıcı",
       "officialOption": "{{name}} (resmi)",
       "stackOfficialNote": "Resmi bir abonelik kullanıyorsanız resmi hesabı varsayılan sağlayıcı olarak ayarlayın.",
-      "routeNoteFile": "{{file}}'deki adresi ve anahtarı yeniden yazar. Gerçek anahtar CC Switch’te kalır; diğer ayarlara dokunulmaz.",
+      "routeNoteFile": "{{file}}'deki adresi ve anahtarı yeniden yazar. Gerçek anahtar CC Switch Enhanced’te kalır; diğer ayarlara dokunulmaz.",
       "routeNoteSwitch": "Sağlayıcıları daha sonra Yönlendirme sekmesinde değiştirmek, yapılandırma dosyasını yeniden yazmaz.",
-      "routeNoteKeepRunning": "CC Switch'yi çalışır durumda tutun. Çıkmak doğrudan yapılandırmayı geri yazar; bir sonraki başlangıçta yeniden bağlanır.",
+      "routeNoteKeepRunning": "CC Switch Enhanced'yi çalışır durumda tutun. Çıkmak doğrudan yapılandırmayı geri yazar; bir sonraki başlangıçta yeniden bağlanır.",
       "desktopRouteNoteModels": "Claude Desktop'ın model listesinde yönlendirilen sağlayıcının modelleri gösterilir; yönlendirilen sağlayıcıyı değiştirmek yapılandırma dosyasını yeniden yazar.",
       "desktopRouteNoteRestart": "{{app}} yapılandırmasını yalnızca başlatılırken okur: onayladıktan sonra {{app}} uygulamasını yeniden başlatın.",
-      "desktopRouteNoteKeepRunning": "{{app}} isteklerinin gönderilebilmesi için CC Switch'i açık tutun.",
+      "desktopRouteNoteKeepRunning": "{{app}} isteklerinin gönderilebilmesi için CC Switch Enhanced'i açık tutun.",
       "stackNoteMembers": "{{names}}, /model içinde ccs- önekiyle gösterilen {{count}} modellerini ekler.",
       "desktopStackNoteMembers": "{{names}}, Claude Desktop'ın model listesine \"Sağlayıcı / model\" biçiminde {{count}} model ekler.",
       "stackNoteEmpty": "Henüz başka sağlayıcı eklenmediğinden yalnızca varsayılan kullanılabilir. Daha sonra Birleştirme sekmesine daha fazlasını ekleyebilirsiniz.",
@@ -4497,7 +4498,7 @@
       "leaveStackNote": "ccs- ile başlayan birleştirme modelleri /model'den kaybolur. Birleştirme listesi korunur ve birleştirmeye geri döndüğünüzde geri gelir. Bunlardan birini kullanıyorsanız /model'de normal bir model seçin.",
       "desktopLeaveStackNote": "Yeniden başlatmanın ardından birleştirilmiş modeller Claude Desktop'ın model listesinden kaldırılır. Birleştirme listesi korunur ve Birleştirme moduna yeniden geçtiğinizde modeller geri gelir. Bu modellerden birini kullanıyorsanız normal bir model seçin.",
       "exitTitle": "{{app}} doğrudan bağlantıya geri dönsün mü? ({{from}})",
-      "exitLead": "{{app}} doğrudan {{provider}} sağlayıcısına bağlanacak; istekler artık CC Switch üzerinden geçmeyecek.",
+      "exitLead": "{{app}} doğrudan {{provider}} sağlayıcısına bağlanacak; istekler artık CC Switch Enhanced üzerinden geçmeyecek.",
       "exitNoteFile": "{{file}} dosyasındaki adres ve anahtar yeniden {{provider}} sağlayıcısınınkilerle değiştirilir; diğer ayarlara dokunulmaz.",
       "exitNoteRouteKept": "Yönlendirme hedefi, yedek sırası ve ayarlar korunur; yönlendirmeyi bir sonraki başlatışınızda yeniden etkinleşir.",
       "desktopExitNoteRouteKept": "Yönlendirme hedefi korunur; yönlendirmeyi bir sonraki başlatışınızda yeniden etkinleşir.",
@@ -4511,8 +4512,8 @@
     },
     "help": {
       "title": "Bağlantı modları nasıl farklılık gösterir?",
-      "direct": "Doğrudan: CC Switch isteklerinize müdahale etmez; istemci, seçtiğiniz sağlayıcıyla kendi yerel özelliklerini kullanarak doğrudan iletişim kurar.",
-      "route": "Yönlendirme: İstekler bu bilgisayardaki CC Switch üzerinden geçer; anında sağlayıcı değiştirme, yedek sağlayıcıya geçiş, biçim dönüştürme ve diğer gelişmiş özellikleri kullanabilirsiniz.",
+      "direct": "Doğrudan: CC Switch Enhanced isteklerinize müdahale etmez; istemci, seçtiğiniz sağlayıcıyla kendi yerel özelliklerini kullanarak doğrudan iletişim kurar.",
+      "route": "Yönlendirme: İstekler bu bilgisayardaki CC Switch Enhanced üzerinden geçer; anında sağlayıcı değiştirme, yedek sağlayıcıya geçiş, biçim dönüştürme ve diğer gelişmiş özellikleri kullanabilirsiniz.",
       "stack": "Birleştirme: Farklı sağlayıcıların modelleri /model içinde birlikte listelenir; istemci içinde modeller arasında kesintisiz geçiş yapabilirsiniz."
     }
   },
@@ -4604,7 +4605,7 @@
     "clientHost": "Bağlantı adresi",
     "clientHostHint": "İstemcilerin bağlandığı yer. Boş: dinleme adresi",
     "clientHostInvalid": "İstemcilerin ulaşabileceği bir IP adresi veya ana bilgisayar adı girin",
-    "clientHostHelp": "CC Switch ana bilgisayarı istemci yapılandırmalarına yazar (Claude Desktop'nin ağ geçidi URL'si dahil). Dinleme adresinden türetmek için boş bırakın. İstemciler bu makineye geridöngü yoluyla erişemediğinde bunu ayarlayın; WSL2 içindeki Claude Desktop oturumları (NAT modu): dinleme adresini 0.0.0.0 olarak ayarlayın ve WSL'nin ulaşabileceği bir Windows IP girin (vEthernet (WSL) bağdaştırıcı adresi gibi) ve bağlantı noktasının güvenlik duvarı üzerinden geçmesine izin verin.",
+    "clientHostHelp": "CC Switch Enhanced ana bilgisayarı istemci yapılandırmalarına yazar (Claude Desktop'nin ağ geçidi URL'si dahil). Dinleme adresinden türetmek için boş bırakın. İstemciler bu makineye geridöngü yoluyla erişemediğinde bunu ayarlayın; WSL2 içindeki Claude Desktop oturumları (NAT modu): dinleme adresini 0.0.0.0 olarak ayarlayın ve WSL'nin ulaşabileceği bir Windows IP girin (vEthernet (WSL) bağdaştırıcı adresi gibi) ve bağlantı noktasının güvenlik duvarı üzerinden geçmesine izin verin.",
     "logging": "İstek kullanımını kaydet",
     "loggingHelp": "Kapalıyken Kullanım, yönlendirilen istekler için istek başına ayrıntıya sahip değildir.",
     "usingApps": "Yönlendirmeyi kullanan uygulamalar · {{count}}",
@@ -4689,7 +4690,7 @@
     },
     "ompDiscovery": {
       "title": "Oh My Pi'nin gerçekte yükledikleri",
-      "help": "Oh My Pi, kendi ~/.omp/agent yapılandırmasının yanı sıra diğer ajanların dizinlerinden (ör. Claude'un ~/.claude, Codex'in ~/.codex) MCP sunucularını, becerileri, komutları, kancaları, kuralları ve ayarları da keşfeder. Oh My Pi'nin gerçekte yüklediklerini CC Switch arayüzüyle uyumlu tutmak için ~/.omp/agent/config.yml içinde disabledProviders ile gereksiz keşif kaynaklarını kapatın (kimlikler belgelerle aynıdır, ör. claude, codex, gemini, opencode, github, agents).",
+      "help": "Oh My Pi, kendi ~/.omp/agent yapılandırmasının yanı sıra diğer ajanların dizinlerinden (ör. Claude'un ~/.claude, Codex'in ~/.codex) MCP sunucularını, becerileri, komutları, kancaları, kuralları ve ayarları da keşfeder. Oh My Pi'nin gerçekte yüklediklerini CC Switch Enhanced arayüzüyle uyumlu tutmak için ~/.omp/agent/config.yml içinde disabledProviders ile gereksiz keşif kaynaklarını kapatın (kimlikler belgelerle aynıdır, ör. claude, codex, gemini, opencode, github, agents).",
       "docsLink": "Oh My Pi'nin diğer ajanların yapılandırmasını yüklemesi nasıl engellenir"
     }
   },
@@ -4699,7 +4700,7 @@
     "connection": {
       "unchecked": "Kontrol edilmedi",
       "connected": "Bağlantı başarılı",
-      "authRequired": "Sunucuya ulaşılabiliyor ancak oturum açma gerektiriyor (örn. OAuth). CC Switch, istemcinizin kendi giriş bilgileri olmadan kontrol eder: istemciden oturum açtıysanız orada çalışır; başlıklarda bir token ayarladıysanız hâlâ geçerli olduğundan emin olun",
+      "authRequired": "Sunucuya ulaşılabiliyor ancak oturum açma gerektiriyor (örn. OAuth). CC Switch Enhanced, istemcinizin kendi giriş bilgileri olmadan kontrol eder: istemciden oturum açtıysanız orada çalışır; başlıklarda bir token ayarladıysanız hâlâ geçerli olduğundan emin olun",
       "disconnected": "Bağlantı başarısız",
       "checking": "Bağlantı kontrol ediliyor",
       "disabled": "Etkin değil"
@@ -4719,7 +4720,7 @@
     "failNoticeTitle": "{{app}}'nin yapılandırması yazılamadı",
     "failNoticeBody": "{{error}}. Dosyayı düzeltin ve Yeniden Dene'ye tıklayın.",
     "loadFailed": "MCP listesi yüklenemedi",
-    "noFilesChanged": "CC Switch hiçbir dosyayı değiştirmedi.",
+    "noFilesChanged": "CC Switch Enhanced hiçbir dosyayı değiştirmedi.",
     "emptyTitle": "Henüz MCP sunucusu yok",
     "emptyBody": "Uygulamalarınızda önceden kurulmuş olan MCP sunucuları içe aktarılabilir",
     "importHelpTitle": "İçe aktarma ne okur?",
@@ -4739,8 +4740,8 @@
     "disableEverywhere": "Her yeri kapat",
     "deleteEllipsis": "Sil",
     "deleteTitle": "{{id}} silinsin mi?",
-    "deleteBodyApps": "Bu, onu CC Switch’ten ve {{apps}}'nin yapılandırma dosyalarından kaldırır. Bu geri alınamaz.",
-    "deleteBody": "Bu onu CC Switch’ten kaldırır. Bu geri alınamaz.",
+    "deleteBodyApps": "Bu, onu CC Switch Enhanced’ten ve {{apps}}'nin yapılandırma dosyalarından kaldırır. Bu geri alınamaz.",
+    "deleteBody": "Bu onu CC Switch Enhanced’ten kaldırır. Bu geri alınamaz.",
     "toast": {
       "written": "{{app}}'ye yazıldı",
       "rowAllOn": "{{id}}, tüm {{count}} uygulamalarında etkindir",
@@ -4759,7 +4760,7 @@
       "title": "İçe aktarma tamamlandı",
       "added": "{{count}} MCP sunucuları eklendi: {{names}}.",
       "none": "Yeni MCP sunucusu bulunamadı.",
-      "sameName": "Listede zaten bulunan sunucular için yalnızca eşleşen uygulamalar etkinleştirildi; CC Switch’teki yapılandırma önceliğini korur.",
+      "sameName": "Listede zaten bulunan sunucular için yalnızca eşleşen uygulamalar etkinleştirildi; CC Switch Enhanced’teki yapılandırma önceliğini korur.",
       "failedTitle": "Bazı uygulamalar okunamadı",
       "filesTitle": "Hangi dosyalar okundu",
       "claudeNote": " (üst düzey mcpServers)",
@@ -4861,7 +4862,7 @@
       "metaHint": "Görünen ad, açıklama, etiketler, ana sayfa, dokümanlar",
       "displayName": "Görünen ad",
       "displayNameHelpTitle": "Görünen adın gösterildiği yer",
-      "displayNameHelp": "Yalnızca CC Switch’te gösterilir; uygulama yapılandırmalarına yazılmaz.",
+      "displayNameHelp": "Yalnızca CC Switch Enhanced’te gösterilir; uygulama yapılandırmalarına yazılmaz.",
       "description": "Açıklama",
       "tags": "Etiketler",
       "tagsPlaceholder": "Virgülle ayırın, ör. docs, web",
@@ -4873,7 +4874,7 @@
   "skillsPage": {
     "noun": "Beceriler",
     "helpTitle": "Beceriler nasıl eşitle edilir?",
-    "help": "Ana kopya CC Switch’in klasöründe bulunur ve işaretlediğiniz uygulamalarla eşitle edilir. Claude Desktop ve OpenClaw, Becerileri desteklemediğinden sütunları yoktur.",
+    "help": "Ana kopya CC Switch Enhanced’in klasöründe bulunur ve işaretlediğiniz uygulamalarla eşitle edilir. Claude Desktop ve OpenClaw, Becerileri desteklemediğinden sütunları yoktur.",
     "add": "Beceri Ekle",
     "addMenu": {
       "discover": "Keşfet'te Göz Atın",
@@ -4892,7 +4893,7 @@
     "lastChecked": "Son kontrol: {{when}}",
     "justNow": "şimdi",
     "banner": {
-      "unmanaged": "{{count}} Bu bilgisayardaki beceriler CC Switch tarafından yönetilmiyor.",
+      "unmanaged": "{{count}} Bu bilgisayardaki beceriler CC Switch Enhanced tarafından yönetilmiyor.",
       "reviewImport": "İnceleyin ve içe aktarın",
       "ignore": "Yoksay",
       "close": "Reddet"
@@ -4943,7 +4944,7 @@
     "confirm": {
       "uninstallOne": "{{name}} kaldırılsın mı?",
       "uninstallMany": "{{count}} Skills kaldırılsın mı?",
-      "uninstallBody": "Her uygulamadan kaldırılır ve CC Switch’teki ana kopya silinir. Önce {{path}}'ye bir yedekleme kaydedilir.",
+      "uninstallBody": "Her uygulamadan kaldırılır ve CC Switch Enhanced’teki ana kopya silinir. Önce {{path}}'ye bir yedekleme kaydedilir.",
       "uninstallManyButton": "{{count}}'yi kaldırın",
       "updateAll": "{{count}} Becerileri güncellensin mi?",
       "updateBody": "Güncelleme, yerel klasörü depo içeriğiyle değiştirir. Yerel düzenlemeler yalnızca yedeklemede ({{path}}) tutulur.",
@@ -5013,14 +5014,14 @@
     "import": {
       "title": "Bu bilgisayardan Becerileri içe aktar",
       "helpTitle": "Bu bilgisayarda zaten sayılanlar",
-      "help": "SKILL.md içeren ancak henüz CC Switch tarafından yönetilmeyen klasörler.",
-      "lead": "İçe aktarma bunları CC Switch’in klasörüne kopyalar; orijinal dosyalar oldukları gibi kalır.",
+      "help": "SKILL.md içeren ancak henüz CC Switch Enhanced tarafından yönetilmeyen klasörler.",
+      "lead": "İçe aktarma bunları CC Switch Enhanced’in klasörüne kopyalar; orijinal dosyalar oldukları gibi kalır.",
       "searchPlaceholder": "Ad veya konum arayın",
       "searchAria": "İçe aktarılacak becerilerde ara",
       "selectAll": "Tümünü seç",
       "selectNone": "Hiçbirini seçme",
       "foundIn": "Bulunan: {{places}}",
-      "foundCcSwitch": "CC Switch klasörü",
+      "foundCcSwitch": "CC Switch Enhanced klasörü",
       "appsTitle": "İçe aktardıktan sonra bu uygulamalarda etkinleştirin",
       "appsHelpTitle": "Varsayılan olarak hangi uygulamalar işaretlenir",
       "appsHelp": "\"Bulundu\" altında listelenen uygulamalar işaretlenir ve yalnızca orada bulunan Becerileri etkinleştirir; işaretlediğiniz herhangi bir uygulama, içe aktarılan her Beceriyi etkinleştirir. Pi, klasörüne göre belirlendiğinden listelenmez.",
@@ -5041,7 +5042,7 @@
   "pluginsPage": {
     "title": "Eklentiler",
     "helpTitle": "Eklentiler",
-    "help": "Claude Code, Codex, Grok Build, MiniMax Code, OpenClaw, Pi ve Antigravity CLI eklentilerini yükleyin, etkinleştirin ve kaldırın. CC Switch her uygulamanın kendi CLI'ını çalıştırır; sonuç terminalde eklenti komutunu kullanmakla aynıdır. Pi'de eklentiler Pi paketleridir ve katalog npm'den gelir.",
+    "help": "Claude Code, Codex, Grok Build, MiniMax Code, OpenClaw, Pi ve Antigravity CLI eklentilerini yükleyin, etkinleştirin ve kaldırın. CC Switch Enhanced her uygulamanın kendi CLI'ını çalıştırır; sonuç terminalde eklenti komutunu kullanmakla aynıdır. Pi'de eklentiler Pi paketleridir ve katalog npm'den gelir.",
     "appAria": "Uygulama",
     "viewAria": "Eklenti görünümleri",
     "viewInstalled": "Yüklü",
@@ -5103,7 +5104,7 @@
       "installed": "{{name}} yüklendi",
       "installedNeedsConfig": "Devre dışı olarak yüklendi. MCP sunucularını yapılandırıp etkinleştirmek için {{app}} içinde /plugin komutunu çalıştırın.",
       "installFailed": "{{name}} yüklenemedi",
-      "installNeedsTerminal": "Bu eklenti kurulum sırasında pazar yerinin bildirdiği bir komutu bilgisayarınızda çalıştırır ve CC Switch bunu sizin yerinize onaylamaz. Bir terminalde {{command}} komutunu çalıştırıp orada onaylayın, ardından geri dönüp yenileyin.",
+      "installNeedsTerminal": "Bu eklenti kurulum sırasında pazar yerinin bildirdiği bir komutu bilgisayarınızda çalıştırır ve CC Switch Enhanced bunu sizin yerinize onaylamaz. Bir terminalde {{command}} komutunu çalıştırıp orada onaylayın, ardından geri dönüp yenileyin.",
       "authRequired": "{{app}} önce oturum açmanızı istiyor. Bir terminalde {{command}} komutunu çalıştırıp oturum açın, ardından geri dönüp tekrar deneyin.",
       "pluginInUse": "Bu eklenti şu anda başka bir {{app}} / {{cli}} işlemi tarafından kullanılıyor (örneğin çalışan bir oturum, Hub veya arka plan hizmeti). İlgili işlemi kapatıp yeniden deneyin.",
       "uninstalled": "{{name}} kaldırıldı",
@@ -5114,7 +5115,7 @@
       "updated": "{{name}} güncellendi",
       "upToDate": "{{name}} zaten güncel",
       "updateFailed": "{{name}} güncellenemedi",
-      "updateNeedsReinstall": "Bu eklenti Antigravity'nin eski sürümlerinin kullandığı bir klasörde olduğu için CC Switch onu güncelleyemez. En son sürümü almak için kaldırın, ardından Keşfet'ten yeniden yükleyin.",
+      "updateNeedsReinstall": "Bu eklenti Antigravity'nin eski sürümlerinin kullandığı bir klasörde olduğu için CC Switch Enhanced onu güncelleyemez. En son sürümü almak için kaldırın, ardından Keşfet'ten yeniden yükleyin.",
       "refreshed": "Pazar yerleri yenilendi",
       "refreshFailed": "Pazar yerleri yenilenemedi",
       "marketAdded": "{{source}} pazar yeri eklendi",
@@ -5124,7 +5125,7 @@
     }
   },
   "newLayoutNotice": {
-    "title": "CC Switch yeni bir görünüme sahip",
+    "title": "CC Switch Enhanced yeni bir görünüme sahip",
     "body": "Bu sürüm, arayüzü yeniden tasarladığı için birkaç şey değişti:\n• Modlar artık her uygulama sayfasının üst kısmında yer alıyor\n• Kullanım ve Hesaplar kenar çubuğundadır\nDeğişen her şey için sürüm notlarına bakın.",
     "viewReleaseNotes": "Sürüm notlarını görüntüle",
     "confirm": "Anladım"
@@ -5155,7 +5156,7 @@
       "claudeHelpTerminal": "Official Claude Code subscription accounts (Pro / Max / Team). The Claude config folder is overridden in Settings, so switching cards doesn't change Claude Code's sign-in. Pick an account on an official card and use Open Terminal on the card.",
       "claudeHelpWsl": "Official Claude Code subscription accounts (Pro / Max / Team). Not supported yet while the Claude config folder is in WSL.",
       "claudeHelp": "Official Claude Code subscription accounts (Pro / Max / Team). Pick an account on a Claude official card: after switching to the card, Claude Code's sign-in changes to it right away. To use several accounts at once, use Open Terminal on the card. Sign-in tokens stay on this computer and are never uploaded, refreshed or signed out. The first switch saves the account Claude Code is signed in to now; switching ends Remote Control and rebuilds the prompt cache.",
-      "workbuddyHelp": "WorkBuddy masaüstü uygulamasının resmi oturumu. CC Switch sizin yerinize WorkBuddy'de oturum açamaz; yalnızca WorkBuddy'nin oturum açtığı hesabı (oturum dosyalarının anlık görüntüsü) kaydedebilir. Hesap değiştirmek için hesabın … menüsünden “WorkBuddy için bu hesaba geç” seçeneğini kullanın ya da sağlayıcı listesinde bu hesaba bağlı WorkBuddy Resmi Oturum kartını ekleyin (aynı anda yalnızca bir resmi kart eklenmiş olur). Anlık görüntüler yalnızca bu bilgisayarda çalışır ve senkronize edilmez."
+      "workbuddyHelp": "WorkBuddy masaüstü uygulamasının resmi oturumu. CC Switch Enhanced sizin yerinize WorkBuddy'de oturum açamaz; yalnızca WorkBuddy'nin oturum açtığı hesabı (oturum dosyalarının anlık görüntüsü) kaydedebilir. Hesap değiştirmek için hesabın … menüsünden “WorkBuddy için bu hesaba geç” seçeneğini kullanın ya da sağlayıcı listesinde bu hesaba bağlı WorkBuddy Resmi Oturum kartını ekleyin (aynı anda yalnızca bir resmi kart eklenmiş olur). Anlık görüntüler yalnızca bu bilgisayarda çalışır ve senkronize edilmez."
     },
     "addAccount": "Hesap ekle",
     "accountMenu": "{{login}} için daha fazla eylem",
@@ -5221,14 +5222,14 @@
       "uncollected": "CodeBuddy şu anda {{login}} ile oturum açmış, ancak bu hesap henüz listede yok.",
       "importCurrent": "Geçerli hesabı ekle",
       "unrecognized": "CodeBuddy'nin oturum dosyasının biçimi tanınmadı",
-      "unrecognizedNote": "WorkBuddy tarafından şifrelenmiş olabilir. CC Switch dosyaya dokunmaz ve hesap değiştiremez.",
+      "unrecognizedNote": "WorkBuddy tarafından şifrelenmiş olabilir. CC Switch Enhanced dosyaya dokunmaz ve hesap değiştiremez.",
       "statusLoadFailed": "CodeBuddy hesapları okunamadı. Tekrar deneyin.",
       "empty": "Henüz CodeBuddy hesabı yok. Oturum açmak için Hesap ekle'ye tıklayın veya CodeBuddy'nin şu anki hesabını ekleyin.",
       "login": "Yeni hesapla oturum aç",
       "current": "CodeBuddy kullanıyor",
       "pendingNote": "codebuddy bir terminalde açıldı. Oturum açmak için yönergeleri izleyin (oturum açma ekranı çıkmazsa /login yazın); bitince hesap buraya eklenir.",
       "reopenTerminal": "Terminali yeniden aç",
-      "removeNote": "Yalnızca CC Switch'teki kopyayı siler. CodeBuddy oturumu açık kalır.",
+      "removeNote": "Yalnızca CC Switch Enhanced'teki kopyayı siler. CodeBuddy oturumu açık kalır.",
       "localOnly": "Hesap kopyaları yalnızca bu bilgisayarda saklanır ve eşitlenmez. Başka bir bilgisayarda hesapları yeniden ekleyin.",
       "quota": {
         "credits": "Kredi",
@@ -5251,21 +5252,21 @@
       "loginMaybeExpired": "Sign-in may have expired. Sign in again before switching to it.",
       "statusLoadFailed": "Couldn't read Claude accounts. Try again.",
       "empty": "No Claude accounts yet. Sign in here to switch between multiple subscription accounts.",
-      "removeNote": "Only removes the sign-in CC Switch saved for this account; it isn't signed out anywhere else, and Claude Code's current sign-in (~/.claude) is untouched. Cards bound to it switch to Claude Code's current sign-in.",
+      "removeNote": "Only removes the sign-in CC Switch Enhanced saved for this account; it isn't signed out anywhere else, and Claude Code's current sign-in (~/.claude) is untouched. Cards bound to it switch to Claude Code's current sign-in.",
       "wslUnsupported": "The Claude config folder is in WSL. Adding and switching Claude accounts isn't supported there yet."
     },
     "workbuddy": {
       "addedOn": "{{date}} eklendi",
       "expiredNote": "Oturumun süresi doldu. Tekrar oturum açın'a tıklayın, ardından WorkBuddy'de bu hesapla oturum açın",
-      "reauthPrepared": "WorkBuddy oturum açma sayfasında açılacak. {{login}} olarak oturum açın; CC Switch anlık görüntüsünü yeni oturumla değiştirir.",
+      "reauthPrepared": "WorkBuddy oturum açma sayfasında açılacak. {{login}} olarak oturum açın; CC Switch Enhanced anlık görüntüsünü yeni oturumla değiştirir.",
       "reauthRunningTitle": "WorkBuddy çalışıyor, oturum açma sayfasında açılamıyor",
-      "reauthRunningBody": "WorkBuddy'den tamamen çıkıp (menü çubuğu / tepsi dahil) Tekrar oturum açın'a tıklayın ya da WorkBuddy'de oturumu kapatıp orada {{login}} olarak oturum açın. CC Switch anlık görüntüsünü otomatik olarak değiştirir.",
+      "reauthRunningBody": "WorkBuddy'den tamamen çıkıp (menü çubuğu / tepsi dahil) Tekrar oturum açın'a tıklayın ya da WorkBuddy'de oturumu kapatıp orada {{login}} olarak oturum açın. CC Switch Enhanced anlık görüntüsünü otomatik olarak değiştirir.",
       "reauthOtherAdded": "{{target}} yerine başka bir hesapla oturum açtınız. {{login}} yeni hesap olarak eklendi.",
       "reauthOtherUpdated": "{{target}} yerine başka bir hesapla oturum açtınız. {{login}} zaten listede; kopyası güncellendi.",
       "statusLoadFailed": "WorkBuddy hesapları yüklenemedi. Tekrar deneyin.",
       "empty": "Henüz WorkBuddy hesabı yok. WorkBuddy'de oturum açın, ardından açık olan hesabı ekleyin.",
       "importNow": "Ekle",
-      "removeNote": "Yalnızca CC Switch'teki anlık görüntüyü siler; WorkBuddy oturumu açık kalır.",
+      "removeNote": "Yalnızca CC Switch Enhanced'teki anlık görüntüyü siler; WorkBuddy oturumu açık kalır.",
       "localOnly": "Anlık görüntüler yalnızca bu bilgisayarda çalışır (oturum bu cihaza bağlıdır) ve eşitlenmez. Başka bir bilgisayarda hesapları yeniden ekleyin.",
       "runningTitle": "WorkBuddy çalışıyor",
       "runningBody": "Hesap değiştirmeden veya başka bir hesapla oturum açmadan önce WorkBuddy'den tamamen çıkın (menü çubuğu / tepsi dahil); aksi halde mevcut oturumu geri yazar.",
@@ -5273,7 +5274,7 @@
       "unrecognizedBody": "Oturum dosyası biçimi değişmiş olabilir, bu yüzden henüz eklenemiyor. Sağlayıcı listesinden başka bir hesaba geçmeden önce olduğu gibi saklanır.",
       "notImportedTitle": "WorkBuddy'nin geçerli hesabı henüz eklenmedi",
       "alreadyTitle": "Geçerli hesap zaten listede (anlık görüntü güncellendi)",
-      "alreadyBody": "Başka bir hesap eklemek için: WorkBuddy'den tamamen çıkın, Başka bir hesapla oturum aç'a tıklayın (CC Switch yalnızca bu bilgisayarda WorkBuddy'nin oturum açma sayfasında açılmasını sağlar; geçerli hesabın sunucudaki oturumu kapatılmaz), WorkBuddy'de diğer hesapla oturum açın, sonra buraya dönüp Hesap ekle'ye tıklayın.",
+      "alreadyBody": "Başka bir hesap eklemek için: WorkBuddy'den tamamen çıkın, Başka bir hesapla oturum aç'a tıklayın (CC Switch Enhanced yalnızca bu bilgisayarda WorkBuddy'nin oturum açma sayfasında açılmasını sağlar; geçerli hesabın sunucudaki oturumu kapatılmaz), WorkBuddy'de diğer hesapla oturum açın, sonra buraya dönüp Hesap ekle'ye tıklayın.",
       "signedOutTitle": "WorkBuddy'de oturum açık değil",
       "signedOutBody": "WorkBuddy'de oturum açın, sonra buraya dönüp Hesap ekle'ye tıklayın.",
       "prepareNewLogin": "Başka bir hesapla oturum aç",
@@ -5315,7 +5316,7 @@
       "cancelled": "Bu oturum açma işlemi iptal edildi veya başka bir işlemle değiştirildi. Yeniden oturum açın.",
       "success": "Kimi Code'da oturum açıldı ve resmî modeller eklendi.",
       "removeConfirm": "{{name}} kaldırılsın mı? Bu hesabın sağlayıcısı ve modelleri, yerel kimlik bilgileri ve kartıyla birlikte Kimi Code'dan kaldırılır. Diğer hesaplar etkilenmez.",
-      "dismissConfirm": "{{name}} listeden gizlensin mi? Bu, Kimi Code'un kendi oturumudur; CC Switch oturumu kapatmaz ve kimlik bilgileriyle modelleri saklar. Oturumu kapatmak için Kimi Code'da /logout komutunu çalıştırın. Yeniden oturum açınca hesap listeye geri gelir.",
+      "dismissConfirm": "{{name}} listeden gizlensin mi? Bu, Kimi Code'un kendi oturumudur; CC Switch Enhanced oturumu kapatmaz ve kimlik bilgileriyle modelleri saklar. Oturumu kapatmak için Kimi Code'da /logout komutunu çalıştırın. Yeniden oturum açınca hesap listeye geri gelir.",
       "primaryHidden": "Kimi Code'un kendi oturumu listeden kaldırıldı; yeniden görünmesi için aynı hesapla oturum açın",
       "removeCurrentHint": "Bu hesap kullanımda. Kaldırmadan önce başka bir hesaba geçin.",
       "manageAccounts": "Kimi hesaplarını yönet",
@@ -5384,7 +5385,7 @@
       "invalidMcp": "Oh My Pi MCP JSON geçersiz. Kök ve mcpServers nesne olmalıdır.",
       "invalidYaml": "Geçersiz Oh My Pi YAML. Kök ve providers birer eşleme olmalıdır.",
       "invalidProvider": "Geçersiz Oh My Pi sağlayıcısı. Gerekli alanları, API biçimini ve alan türlerini kontrol edin.",
-      "manualEdit": "Bu YAML yapısını CC Switch güvenle düzenleyemiyor. models.yml dosyasını elle düzenleyin.",
+      "manualEdit": "Bu YAML yapısını CC Switch Enhanced güvenle düzenleyemiyor. models.yml dosyasını elle düzenleyin.",
       "duplicateProvider": "Bu Oh My Pi sağlayıcı anahtarı zaten var.",
       "renameProvider": "Oh My Pi sağlayıcı anahtarları yeniden adlandırılamaz.",
       "providerMissing": "Bu Oh My Pi sağlayıcısı artık kayıtlı değil.",
@@ -5470,7 +5471,7 @@
     "deleteSessionHint": "Oturum listesi ve geçmişin birlikte güncellenmesi için oturumu WorkBuddy içinden silin.",
     "empty": {
       "title": "Henüz WorkBuddy sağlayıcısı yok",
-      "description": "CC Switch sağlayıcılarını WorkBuddy'nin ~/.workbuddy/models.json dosyasına özel model olarak yazar ve WorkBuddy'de eklediğiniz modellere dokunmaz; bu yüzden içe aktarılacak bir şey yoktur. Ön ayar veya özel sağlayıcı eklemek için sağ üst köşedeki + düğmesini kullanın."
+      "description": "CC Switch Enhanced sağlayıcılarını WorkBuddy'nin ~/.workbuddy/models.json dosyasına özel model olarak yazar ve WorkBuddy'de eklediğiniz modellere dokunmaz; bu yüzden içe aktarılacak bir şey yoktur. Ön ayar veya özel sağlayıcı eklemek için sağ üst köşedeki + düğmesini kullanın."
     },
     "form": {
       "providerKeyHint": "Yalnızca küçük harf, rakam ve kısa çizgi. models.json içindeki hangi girdilerin bu sağlayıcıya ait olduğunu işaretler.",
@@ -5542,8 +5543,8 @@
     "toggleHelp": "Yeni sürümleri arka planda indirir ve kurmadan önce sorar. Onayınız olmadan hiçbir şey kurulmaz.",
     "unsupported": "Taşınabilir sürümde ve Linux deb / rpm paketlerinde kullanılamaz",
     "readyTitle": "v{{version}} sürümü indirildi",
-    "readyBody": "Şimdi kurulsun mu? CC Switch yeniden başlatılacak.",
-    "readyBodyRouting": "Şimdi kurulsun mu? CC Switch yeniden başlatılacak ve yerel yönlendirme üzerinden devam eden istekler kesilecek.",
+    "readyBody": "Şimdi kurulsun mu? CC Switch Enhanced yeniden başlatılacak.",
+    "readyBodyRouting": "Şimdi kurulsun mu? CC Switch Enhanced yeniden başlatılacak ve yerel yönlendirme üzerinden devam eden istekler kesilecek.",
     "later": "Daha sonra",
     "installNow": "Kur ve yeniden başlat",
     "installFailed": "Güncelleme kurulamadı",
@@ -5552,9 +5553,9 @@
   },
   "unreadableEntry": {
     "title": "“{{name}}” okunamıyor",
-    "hint": "CC Switch'in daha yeni bir sürümüyle kaydedilmiş olabilir. Veriler olduğu gibi korunur, düzenlenemez veya etkinleştirilemez; güncelleme verileri geri getirir ya da kaydı silebilirsiniz.",
+    "hint": "CC Switch Enhanced'in daha yeni bir sürümüyle kaydedilmiş olabilir. Veriler olduğu gibi korunur, düzenlenemez veya etkinleştirilemez; güncelleme verileri geri getirir ya da kaydı silebilirsiniz.",
     "confirmTitle": "Okunamayan kaydı sil",
-    "confirmMessage": "“{{name}}” silinsin mi? Yalnızca bu CC Switch kaydı silinir; uygulamaların kendi yapılandırma dosyaları değişmez."
+    "confirmMessage": "“{{name}}” silinsin mi? Yalnızca bu CC Switch Enhanced kaydı silinir; uygulamaların kendi yapılandırma dosyaları değişmez."
   },
   "zcode": {
     "addModel": "Model ekle",

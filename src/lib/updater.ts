@@ -30,6 +30,9 @@ export interface AutoUpdateStatus {
 /** 待安装版本变了的事件，载荷是 {@link ReadyUpdate}；null 表示下好的版本被撤回 */
 export const UPDATE_READY_EVENT = "app-update-ready";
 
+/** Master switch for app updates; mirrors `UPDATER_ENABLED` in `src-tauri/src/app_update.rs`. */
+export const UPDATER_ENABLED = false;
+
 export interface CheckOptions {
   timeout?: number;
   channel?: UpdateChannel;
@@ -48,6 +51,9 @@ export async function checkForUpdate(
 ): Promise<
   { status: "up-to-date" } | { status: "available"; info: UpdateInfo }
 > {
+  if (!UPDATER_ENABLED) {
+    return { status: "up-to-date" };
+  }
   // 动态引入，避免在未安装插件时导致打包期问题
   const { check } = await import("@tauri-apps/plugin-updater");
 

@@ -356,6 +356,10 @@ pub async fn restart_app(app: AppHandle) -> Result<bool, String> {
 /// （离线）但手里有下好的包，也装那个包。
 #[tauri::command]
 pub async fn install_update_and_restart(app: AppHandle) -> Result<bool, String> {
+    if !crate::app_update::UPDATER_ENABLED {
+        // Updates are disabled in this build: report "no update".
+        return Ok(false);
+    }
     // 弹窗、关于页、托盘可能先后点了安装：第二次直接拒绝，避免两次安装同时替换应用、做退出清理
     let Some(_installing) = crate::app_update::begin_install() else {
         return Err("正在安装更新，请稍候".to_string());

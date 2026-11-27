@@ -1,3 +1,9 @@
+> **This is a fork of [farion1231/cc-switch](https://github.com/farion1231/cc-switch)**, published as "CC Switch Enhanced". It is not the official CC Switch. The original project is MIT-licensed; its copyright and license notice are kept (see `LICENSE`).
+>
+> - **Headroom**: context compression is provided by [Headroom](https://github.com/headroomlabs-ai/headroom). CC Switch Enhanced invokes it as an external program; Headroom is not bundled or modified here.
+> - **Use one app per tool**: manage each tool (Claude Code, Codex, ...) from one app only, either CC Switch or CC Switch Enhanced. Both apps write the same tool config files.
+> - **Auto-update is disabled** in this build (`UPDATER_ENABLED = false`). To enable it: generate a signing key with `pnpm tauri signer generate`, put the public key in `plugins.updater.pubkey` of `src-tauri/tauri.conf.json` (the upstream key currently there is inert while updates are off), then set `UPDATER_ENABLED = true` in both `src-tauri/src/app_update.rs` and `src/lib/updater.ts`.
+
 <div align="center">
 
 # CC Switch

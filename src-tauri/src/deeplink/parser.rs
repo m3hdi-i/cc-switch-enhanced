@@ -1,6 +1,6 @@
 //! Deep link URL parser
 //!
-//! Parses ccswitch:// URLs into DeepLinkImportRequest structures.
+//! Parses ccswitch-enhanced:// URLs into DeepLinkImportRequest structures.
 
 use super::utils::validate_url;
 use super::DeepLinkImportRequest;
@@ -8,10 +8,10 @@ use crate::error::AppError;
 use std::collections::HashMap;
 use url::Url;
 
-/// Parse a ccswitch:// URL into a DeepLinkImportRequest
+/// Parse a ccswitch-enhanced:// URL into a DeepLinkImportRequest
 ///
 /// Expected format:
-/// ccswitch://v1/import?resource={type}&...
+/// ccswitch-enhanced://v1/import?resource={type}&...
 pub fn parse_deeplink_url(url_str: &str) -> Result<DeepLinkImportRequest, AppError> {
     // Parse URL
     let url = Url::parse(url_str)
@@ -19,9 +19,9 @@ pub fn parse_deeplink_url(url_str: &str) -> Result<DeepLinkImportRequest, AppErr
 
     // Validate scheme
     let scheme = url.scheme();
-    if scheme != "ccswitch" {
+    if scheme != "ccswitch-enhanced" {
         return Err(AppError::InvalidInput(format!(
-            "Invalid scheme: expected 'ccswitch', got '{scheme}'"
+            "Invalid scheme: expected 'ccswitch-enhanced', got '{scheme}'"
         )));
     }
 
@@ -485,7 +485,7 @@ mod tests {
     fn parse_provider_rejects_invalid_usage_base_url() {
         for bad in ["javascript:alert(1)", "file:///etc/passwd", "not-a-url"] {
             let link = Url::parse_with_params(
-                "ccswitch://v1/import",
+                "ccswitch-enhanced://v1/import",
                 &[
                     ("resource", "provider"),
                     ("app", "claude"),
@@ -504,7 +504,15 @@ mod tests {
             );
         }
 
-        let valid = "ccswitch://v1/import?resource=provider&app=claude&name=Test&endpoint=https%3A%2F%2Fapi.example.com&apiKey=sk-1&usageBaseUrl=https%3A%2F%2Fusage.example.com";
+        let valid = "ccswitch-enhanced://v1/import?resource=provider&app=claude&name=Test&endpoint=https%3A%2F%2Fapi.example.com&apiKey=sk-1&usageBaseUrl=https%3A%2F%2Fusage.example.com";
         assert!(parse_deeplink_url(valid).is_ok());
+    }
+
+    #[test]
+    fn parse_rejects_upstream_ccswitch_scheme() {
+        let res = parse_deeplink_url(
+            "ccswitch://v1/import?resource=provider&app=claude&name=Test&endpoint=https%3A%2F%2Fapi.example.com&apiKey=sk-1",
+        );
+        assert!(res.is_err(), "legacy ccswitch:// scheme must be rejected");
     }
 }

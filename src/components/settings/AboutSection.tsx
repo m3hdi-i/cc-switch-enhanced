@@ -18,6 +18,7 @@ import { toast } from "@/lib/toast";
 import { getVersion } from "@tauri-apps/api/app";
 import { providersApi, settingsApi } from "@/lib/api";
 import { useUpdate } from "@/contexts/UpdateContext";
+import { UPDATER_ENABLED } from "@/lib/updater";
 import { Badge } from "@/components/ui/badge";
 import { WhatsNewDialog } from "@/components/WhatsNewDialog";
 import { WHATS_NEW_ENTRIES, entriesUpTo } from "@/lib/whatsNew";
@@ -260,9 +261,11 @@ export function AboutSection({
           variant={hasUpdate ? "solid" : "neutral"}
           size="regular"
           onClick={handleCheckUpdate}
-          disabled={isChecking || isDownloading}
+          disabled={!UPDATER_ENABLED || isChecking || isDownloading}
         >
-          {isDownloading ? (
+          {!UPDATER_ENABLED ? (
+            t("settings.updatesDisabled")
+          ) : isDownloading ? (
             <>
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
               {t("settings.updating")}
