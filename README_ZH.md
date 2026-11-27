@@ -597,6 +597,14 @@ CC_SWITCH_GDK_BACKEND=wayland ./CC-Switch-*.AppImage
 
 Release build instructions (CI, signing key, tagging, dry run) are in the English [README](README.md#building-releases).
 
+### Version scheme
+
+Version scheme is described in the English [README](README.md#version-scheme).
+
+### Updating from upstream
+
+The upstream sync routine is in the English [README](README.md#updating-from-upstream).
+
 ## 贡献
 
 欢迎提交 Issue 反馈问题和建议！新功能开发前，请先开 Issue 讨论实现方案，不适合项目的功能性 PR 有可能会被关闭。

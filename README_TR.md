@@ -595,6 +595,14 @@ Daha fazla soru için Kullanım Kılavuzu'ndaki [SSS](docs/user-manual/en/5-faq/
 
 Release build instructions (CI, signing key, tagging, dry run) are in the English [README](README.md#building-releases).
 
+### Version scheme
+
+Version scheme is described in the English [README](README.md#version-scheme).
+
+### Updating from upstream
+
+The upstream sync routine is in the English [README](README.md#updating-from-upstream).
+
 ## Katkıda Bulunma
 
 Sorunlar ve öneriler memnuniyetle karşılanır! Yeni bir özellik geliştirmeden önce lütfen yaklaşımı tartışmak için önce bir issue açın; projeye uygun olmayan özellik PR'ları kapatılabilir.

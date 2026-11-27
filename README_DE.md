@@ -595,6 +595,14 @@ Weitere Fragen und Antworten finden Sie in den [FAQ des Benutzerhandbuchs](docs/
 
 Release build instructions (CI, signing key, tagging, dry run) are in the English [README](README.md#building-releases).
 
+### Version scheme
+
+Version scheme is described in the English [README](README.md#version-scheme).
+
+### Updating from upstream
+
+The upstream sync routine is in the English [README](README.md#updating-from-upstream).
+
 ## Mitwirken
 
 Wir freuen uns über Issues mit Fehlerberichten und Vorschlägen! Bitte eröffnen Sie vor der Entwicklung einer neuen Funktion zunächst ein Issue, um die Umsetzung zu besprechen; Feature-PRs, die nicht zum Projekt passen, können geschlossen werden.

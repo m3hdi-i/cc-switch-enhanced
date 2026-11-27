@@ -607,11 +607,27 @@ Releases are published as **pre-releases**. GitHub's `/releases/latest/download/
 2. **Create an updater signing key once, locally**: `pnpm tauri signer generate -w ~/.tauri/cc-switch-enhanced.key`. Add the repo secrets `TAURI_SIGNING_PRIVATE_KEY` (the key file's contents) and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`. The build requires them because `.sig` files are produced for every bundle. Never commit the private key.
 3. **Optionally enable in-app updates**: put the generated **public** key into `plugins.updater.pubkey` in `src-tauri/tauri.conf.json`, and set `UPDATER_ENABLED = true` in `src-tauri/src/app_update.rs` and `src/lib/updater.ts`.
 4. **Per release**:
-   - bump `version` in `package.json`, `src-tauri/Cargo.toml` and `src-tauri/tauri.conf.json`;
+   - bump `version` in `package.json`, `src-tauri/Cargo.toml` and `src-tauri/tauri.conf.json` (see "Version scheme" below);
    - add `src/whats-new/<version>.json` (see `src/whats-new/README.md`; `"items": []` skips the popup);
    - commit, then `git tag v<version> && git push origin v<version>`.
 5. **Dry run**: Actions -> Release -> "Run workflow" on a branch. It builds everything and uploads the workflow artifacts, but never publishes a release. It needs the `TAURI_SIGNING_*` secrets as well, since the bundle step signs every artifact.
 6. The workflow uses the GitHub environment `release`. GitHub creates it on first use; it can be configured to require approval.
+
+### Version scheme
+
+Versions are `<upstream version>-N`, where `N` is a plain number: `4.0.44-1`, `4.0.44-2`, ... `N` resets to `-1` on every upstream sync (`4.0.45-1`). It stays numeric so the Windows MSI accepts it (MSI only allows a numeric pre-release part). Tags are `v<version>`; the in-app "what's new" dialog links `-N` versions to the matching GitHub release instead of ccswitch.io.
+
+### Updating from upstream
+
+GitHub's "Sync fork" button only updates the fork's `main` on GitHub; it does not touch the working branch, so sync locally:
+
+1. `git fetch upstream`
+2. `git merge <upstream tag>` (for example `git merge v4.0.45`) into the working branch.
+3. Resolve conflicts. Usually only `src-tauri/tauri.conf.json`: keep the fork's `productName`, `mainBinaryName`, `identifier`, updater settings, and take upstream's other changes.
+4. Search the new upstream text for "CC Switch" brand strings (`git diff <old tag> <new tag>` over locales, tsx, html, Rust user-facing strings, `~/.cc-switch` paths). Rename product self-references to "CC Switch Enhanced"; leave partner or sponsor wording that names upstream as is.
+5. Set the version to `<upstream version>-1` in the three files above and add `src/whats-new/<version>.json`.
+6. Run the checks: `cd src-tauri && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test`, then `pnpm typecheck && pnpm test:unit && pnpm format:check`.
+7. Tag `v<version>` and push the branch and the tag.
 
 ## Contributing
 
