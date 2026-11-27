@@ -1,9 +1,22 @@
-import { compareVersions } from "@/lib/version";
+import { compareVersions as compareSemver } from "@/lib/version";
 
 /**
  * 更新摘要：每个版本一份 `src/whats-new/<version>.json`，构建时打进安装包。
  * 新版安装包天然带着它自己和之前所有版本的摘要，弹窗不联网。格式见同目录 README。
  */
+
+/** Fork versions `<base>-N` (numeric N) come AFTER `<base>`, unlike semver pre-releases. */
+const FORK_SUFFIX_RE = /^(\d+\.\d+\.\d+)-(\d+)$/;
+
+function compareVersions(a: string, b: string): number {
+  const fa = FORK_SUFFIX_RE.exec(a.trim());
+  const fb = FORK_SUFFIX_RE.exec(b.trim());
+  if (!fa && !fb) return compareSemver(a, b);
+  const base = compareSemver(fa ? fa[1] : a, fb ? fb[1] : b);
+  if (base !== 0) return base;
+  const d = (fa ? Number(fa[2]) : 0) - (fb ? Number(fb[2]) : 0);
+  return d === 0 ? 0 : d < 0 ? -1 : 1;
+}
 
 export const WHATS_NEW_ITEM_TYPES = ["new", "fix", "improve"] as const;
 export type WhatsNewItemType = (typeof WHATS_NEW_ITEM_TYPES)[number];
@@ -90,7 +103,7 @@ export function resolveWhatsNewLanguage(language: string): WhatsNewLanguage {
 
 /** 本 fork 的版本号带 `-N` 后缀（如 4.0.44-1），官网没有对应页面，链到 fork 的 GitHub Release */
 const FORK_REPO_URL = "https://github.com/m3hdi-i/cc-switch-enhanced";
-const FORK_VERSION_RE = /^\d+\.\d+\.\d+-\d+$/;
+const FORK_VERSION_RE = FORK_SUFFIX_RE;
 
 /** 官网更新日志：不带版本是列表页。官网只有 zh / en / ja，繁中用简中页面 */
 export function changelogUrl(

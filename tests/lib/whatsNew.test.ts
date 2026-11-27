@@ -94,6 +94,32 @@ describe("language and links", () => {
     expect(changelogUrl("zh-TW")).toBe("https://ccswitch.io/zh/changelog");
   });
 
+  it("orders fork -N versions after their upstream base", () => {
+    const e = (version: string): WhatsNewEntry => ({
+      version,
+      items: [item(version)],
+    });
+    const all = [e("4.0.43"), e("4.0.44"), e("4.0.44-1"), e("4.0.44-2")];
+    const versions = (xs: WhatsNewEntry[]) => xs.map((x) => x.version);
+    expect(versions(entriesSince(all, "4.0.43", "4.0.44-1"))).toEqual([
+      "4.0.44",
+      "4.0.44-1",
+    ]);
+    expect(versions(entriesSince(all, "4.0.44-1", "4.0.44-2"))).toEqual([
+      "4.0.44-2",
+    ]);
+    expect(versions(entriesUpTo(all, "4.0.44-1"))).toEqual([
+      "4.0.43",
+      "4.0.44",
+      "4.0.44-1",
+    ]);
+    expect(isNewerThanSeen("4.0.44-1", "4.0.44")).toBe(true);
+    expect(isNewerThanSeen("4.0.44", "4.0.44-1")).toBe(false);
+    expect(markSeen("4.0.44-1", "4.0.44")).toBe("4.0.44-1");
+    expect(markSeen("4.0.44", "4.0.44-1")).toBe("4.0.44-1");
+    expect(entriesSince(all, "4.0.44-2", "4.0.45-1")).toEqual([]);
+  });
+
   it("links fork versions (-N suffix) to the fork's GitHub release", () => {
     expect(changelogUrl("ja", "4.0.44-1")).toBe(
       "https://github.com/m3hdi-i/cc-switch-enhanced/releases/tag/v4.0.44-1",

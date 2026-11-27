@@ -624,7 +624,7 @@ GitHub's "Sync fork" button only updates the fork's `main` on GitHub; it does no
 1. `git fetch upstream`
 2. `git merge <upstream tag>` (for example `git merge v4.0.45`) into the working branch.
 3. Resolve conflicts. Usually only `src-tauri/tauri.conf.json`: keep the fork's `productName`, `mainBinaryName`, `identifier`, updater settings, and take upstream's other changes.
-4. Search the new upstream text for "CC Switch" brand strings (`git diff <old tag> <new tag>` over locales, tsx, html, Rust user-facing strings, `~/.cc-switch` paths). Rename product self-references to "CC Switch Enhanced"; leave partner or sponsor wording that names upstream as is.
+4. Search the new upstream text for "CC Switch" brand strings (`git diff <old tag> <new tag>` over locales, tsx, html, Rust user-facing strings, `~/.cc-switch` paths). Rename product self-references to "CC Switch Enhanced"; leave partner or sponsor wording that names upstream as is. Also check the build files (`.github/`, `src-tauri/wix/`, `src-tauri/tauri.conf.json`) for the old identifier, updater URL and binary name.
 5. Set the version to `<upstream version>-1` in the three files above and add `src/whats-new/<version>.json`.
 6. Run the checks: `cd src-tauri && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test`, then `pnpm typecheck && pnpm test:unit && pnpm format:check`.
 7. Tag `v<version>` and push the branch and the tag.
