@@ -41,8 +41,13 @@ provider conversion.
 **Non-goals**
 - Bundling Headroom. The app uses the `headroom` binary already installed on
   the system.
-- Gemini CLI. Headroom v0.44 does not accept Gemini's native `contents` format
-  on `/v1/compress`, so Gemini requests pass through untouched. The GUI says so.
+- Gemini CLI (user's decision: 4 tools for now). Gemini requests pass through
+  untouched, and the GUI says so.
+  - Headroom 0.44 did not accept Gemini's `contents`.
+  - 0.45 adds a "native view" for it (`gateway_native.py`). Like Responses,
+    that view returns pseudo-messages in stateless mode.
+  - So a later follow-up could add Gemini with the same own-slot-view approach
+    used for Responses (§5.4).
 - The other 13 tools (OpenCode, OpenClaw, Hermes, Pi, …) have no proxy path in
   cc-switch and are out of scope.
 - CCR, Headroom's reversible "retrieve the original" tool. It would need cc-switch to
@@ -71,7 +76,7 @@ provider conversion.
 - Upstream (`farion1231/cc-switch`) moves fast. Keep the new code in new
   modules with small, well-marked hook points in existing files, so upstream
   merges stay cheap.
-- Headroom version on the dev machine: **0.44.0** at `~/.local/bin/headroom`
+- Headroom version on the dev machine: **0.45.0** at `~/.local/bin/headroom`
   (installed via `uv tool`). The `/v1/compress` contract below was read from
   its installed source (`headroom/proxy/handlers/openai.py::handle_compress`,
   `headroom/proxy/gateway_responses.py`).
@@ -158,7 +163,7 @@ The user picked **B**.
      `~/.local/share/uv/tools/headroom-ai/bin`, pipx/Homebrew locations, Windows
      `%APPDATA%\Python\Scripts` and the `uv` tool dir). Desktop-launched GUI apps
      often do not inherit the shell `PATH`, so the fixed locations matter.
-  2. Run `headroom --version`, which prints `headroom, version 0.44.0`, and parse it.
+  2. Run `headroom --version`, which prints `headroom, version 0.45.0`, and parse it.
   3. Re-detect when the Headroom page opens and on a Refresh button.
 - **Start (user action only):** spawn `headroom proxy --host 127.0.0.1 --port <port>`
   as a child process. Default port: **8787**, Headroom's own default (user's
@@ -314,7 +319,7 @@ message *i* as cc-switch sent it upstream, compressed or not, without
     never sent and never changes.
   - This ties nothing to Headroom's version. It gives up cross-message dedup
     context, for Responses only.
-  - The builder must check against the real Headroom 0.44 how to shape
+  - The builder must check against the real Headroom 0.45 how to shape
     the pseudo-messages (e.g. role `tool` vs `user`) so the content router
     actually compresses them. This is the first task of the plan, before the
     Rust code is written.
@@ -356,7 +361,7 @@ that row if three compact items don't fit at the expanded width.
 Headroom                                        [ Refresh ]
 ───────────────────────────────────────────────────────────
 Status      ● Running  (pid 41823, port 8787)    [ Stop ]
-Version     0.44.0   (/home/…/.local/bin/headroom)
+Version     0.45.0   (/home/…/.local/bin/headroom)
 Binary      Auto-detect ▾   [ Choose… ]
 Port        8787
 

@@ -54,7 +54,7 @@
 - `wire.rs`: format detection, item access, hash chain, cache-marker strip/reapply, invariant checks.
 - `responses_view.rs`: Responses text-slot extraction and reapplication.
 - `runtime.rs`: `HeadroomRuntime::process`, the per-request algorithm, and stats.
-- `testdata/`: real Headroom 0.44 request/response fixtures from Task 1.
+- `testdata/`: real Headroom 0.45 request/response fixtures from Task 1.
 
 **New (Rust), elsewhere:**
 - `src-tauri/src/commands/headroom.rs`: Tauri commands.
@@ -85,14 +85,14 @@
 
 ---
 
-### Task 1: Verify Headroom 0.44 `/v1/compress` contract and record fixtures
+### Task 1: Verify Headroom 0.45 `/v1/compress` contract and record fixtures
 
 This is an investigation with committed outputs. Later tasks' tests run against these fixtures, so record real responses, not guesses.
 
 **Files:**
 - Create: `scripts/headroom/probe_compress.py` (stdlib only: `urllib`, `json`)
 - Create: `src-tauri/src/headroom/testdata/*.json`
-- Create: `docs/superpowers/notes/2026-11-27-headroom-044-contract.md`
+- Create: `docs/superpowers/notes/2026-11-27-headroom-045-contract.md`
 
 **Interfaces:**
 - Produces: fixture files named below, plus two decisions recorded in the notes and consumed by Task 5:
@@ -106,7 +106,7 @@ Expected: `git log --oneline | wc -l` > 1.
 
 - [ ] **Step 2: Start a throwaway Headroom on a probe port**
 
-Run: `headroom --version`. Expected: `headroom, version 0.44.0`.
+Run: `headroom --version`. Expected: `headroom, version 0.45.0`.
 Run in background: `headroom proxy --host 127.0.0.1 --port 18787`. Use 18787 so a user instance on 8787 is untouched.
 Wait for `curl -s 127.0.0.1:18787/health` to return JSON with `"status": "healthy"`, and save that body to `testdata/health_ok.json`.
 
@@ -147,7 +147,7 @@ If case 3's frozen prefix is **not** identical, stop and report to the controlle
 Kill the background process.
 ```bash
 git add scripts/headroom src-tauri/src/headroom/testdata docs/superpowers/notes
-git commit -m "chore(headroom): record /v1/compress 0.44 contract fixtures"
+git commit -m "chore(headroom): record /v1/compress 0.45 contract fixtures"
 ```
 
 ---
@@ -397,7 +397,7 @@ Expected: PASS.
   - `#[derive(Deserialize)] pub struct CompressResponse { pub messages: Vec<Value>, #[serde(default)] pub tokens_before: u64, #[serde(default)] pub tokens_after: u64, #[serde(default)] pub compression_skipped: bool, #[serde(default)] pub skip_reason: Option<String> }`
   - `pub enum CompressError { Timeout, Http(u16), Transport(String), Decode(String) }`, with `fn reason(&self) -> &'static str` returning `"timeout"`, `"http"`, `"transport"` or `"decode"`.
 - Produces (`process.rs`):
-  - `pub fn parse_version(output: &str) -> Option<String>`: `"headroom, version 0.44.0\n"` gives `"0.44.0"`.
+  - `pub fn parse_version(output: &str) -> Option<String>`: `"headroom, version 0.45.0\n"` gives `"0.45.0"`.
   - `pub fn candidate_paths(custom: Option<&Path>, home: &Path, path_env: Option<&OsStr>) -> Vec<PathBuf>`. Order:
     1. custom;
     2. each `PATH` dir + exe name;
@@ -678,7 +678,7 @@ i18n: add keys `nav.headroom` and `headroom.*` for every string above in `en.jso
 
 Mock `invoke` the way neighbouring tests do (see `tests/components/AppsPage.test.tsx`).
 - `shows install hint when not installed`: info `{status:{state:"notInstalled"}, binary:null}` shows the text `uv tool install "headroom-ai[proxy]"`, and the Start button is disabled.
-- `shows version and starts on click`: info `{status:{state:"stopped",crashed:false,lastStderr:[]}, binary:{path:"/h/.local/bin/headroom",version:"0.44.0"}}` shows "0.44.0". Clicking Start calls `invoke("headroom_start")`.
+- `shows version and starts on click`: info `{status:{state:"stopped",crashed:false,lastStderr:[]}, binary:{path:"/h/.local/bin/headroom",version:"0.45.0"}}` shows "0.45.0". Clicking Start calls `invoke("headroom_start")`.
 - `external instance disables stop`: running with external true shows "Running (external)", and the Stop button is disabled.
 - `lists only the four supported tools and the Gemini note`: Claude Code, Claude Desktop, Codex and Grok Build rows plus the note text are present, and there is no Gemini row.
 - `port input disabled while running`.
@@ -709,7 +709,7 @@ Run: `cd src-tauri && cargo fmt --check && cargo clippy --all-targets -- -D warn
 
 - [ ] **Step 2: Build the app once**
 
-Run: `pnpm tauri build --debug` (or `pnpm tauri dev` for a smoke run). Expected: the app opens titled "CC Switch Enhanced" with data in `~/.cc-switch-enhanced`. The Headroom page shows version 0.44.0, Start/Stop works on 8787, and the status returns to Stopped after Stop.
+Run: `pnpm tauri build --debug` (or `pnpm tauri dev` for a smoke run). Expected: the app opens titled "CC Switch Enhanced" with data in `~/.cc-switch-enhanced`. The Headroom page shows version 0.45.0, Start/Stop works on 8787, and the status returns to Stopped after Stop.
 
 - [ ] **Step 3: Smoke-test compression end to end with a mock upstream**
 
