@@ -711,9 +711,18 @@ Run: `cd src-tauri && cargo fmt --check && cargo clippy --all-targets -- -D warn
 
 Run: `pnpm tauri build --debug` (or `pnpm tauri dev` for a smoke run). Expected: the app opens titled "CC Switch Enhanced" with data in `~/.cc-switch-enhanced`. The Headroom page shows version 0.45.0, Start/Stop works on 8787, and the status returns to Stopped after Stop.
 
-- [ ] **Step 3: Smoke-test compression end to end with a mock upstream**
+- [ ] **Step 3: Smoke-test compression end to end with a mock upstream (Codex and Grok Build first)**
 
-With Headroom started from the page, send one Anthropic request through the proxy at `127.0.0.1:15731/v1/messages` to a local mock provider. Use a big tool_result tail. Check that the proxy log line `[Headroom] … tokens X->Y` appears with Y < X.
+Start Headroom from the page. Set Codex and Grok Build to Routing mode, each with a provider pointing at a local mock upstream that records the bodies it receives. Each turn is sent as Responses requests: two turns, the second resending the first plus a new `function_call` and a big `function_call_output`.
+
+1. **Codex:** send two turns through `127.0.0.1:15731/v1/responses`, using the `testdata/responses_body_sample.json` shape. Check that:
+   - the proxy log shows `[Headroom] … tokens X->Y` with Y < X;
+   - the mock upstream saw `reasoning.encrypted_content`, every `call_id` and `instructions` byte-identical to what was sent;
+   - turn 2's `input[0..k]` is byte-identical to turn 1's upstream `input[0..k]`;
+   - only `function_call_output` text changed.
+2. **Grok Build:** repeat the same two turns through `127.0.0.1:15731/grokbuild/v1/responses`, with the same checks.
+3. **Codex Stop/Start:** press Stop on the Headroom page, send turn 3, and check that its upstream prefix is still byte-identical to turn 2's.
+4. **Claude:** one extra check with a single Anthropic request through `/v1/messages` with a big tool_result tail; the log line shows Y < X.
 
 - [ ] **Step 4: Request the whole-branch review**
 
