@@ -5621,8 +5621,6 @@
     "choose": "Choose…",
     "port": "Port",
     "appliesTo": "Araçlar ve modları",
-    "routing": "routing",
-    "stack": "stack",
     "unsupportedNote": "Gemini CLI and other tools are not supported by Headroom.",
     "stats": "This run: {{requests}} requests · {{saved}} tokens saved ({{percent}}%) · {{failOpens}} fail-opens",
     "openDashboard": "Panoyu aç",
@@ -5631,6 +5629,8 @@
     "externalSettingsNote": "Bu Headroom, CC Switch Enhanced dışında başlatıldı. Bu ayarlar yalnızca CC Switch Enhanced'in kendi başlattığı Headroom için geçerlidir.",
     "compressedMode": "{{mode}} · Headroom çalışırken sıkıştırılır",
     "directNotCompressed": "Doğrudan — sıkıştırılmaz",
-    "switchToRouting": "Yönlendirmeye geç"
+    "switchToRouting": "Yönlendirmeye geç",
+    "modeUnavailable": "Mod kullanılamıyor",
+    "cannotRoute": "Bu sağlayıcı yönlendirilemez. Aracın sayfasında Yönlendirme modunda başka bir sağlayıcı seçin."
   }
 }

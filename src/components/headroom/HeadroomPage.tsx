@@ -16,6 +16,8 @@ import {
 } from "@/hooks/useHeadroom";
 import { useModeActions } from "@/hooks/useModeActions";
 import { useAppMode } from "@/lib/query/proxy";
+import { useProvidersQuery } from "@/lib/query";
+import { blockedFromRouting } from "@/components/providers/presentation";
 import { settingsApi } from "@/lib/api/settings";
 import type { AppId } from "@/lib/api";
 import { copyText } from "@/lib/clipboard";
@@ -51,34 +53,47 @@ function statusDot(status: HeadroomStatus): string {
 /** One tool's mode: compressed in Routing/Aggregation, with a one-click switch out of Direct. */
 function AppModeRow({ app }: { app: AppId }) {
   const { t } = useTranslation();
-  const { data: modeView } = useAppMode(app);
+  const { data: modeView, isError } = useAppMode(app);
+  const { data: providersData } = useProvidersQuery(app);
   const { enter, pending } = useModeActions(app);
   const mode = modeView?.mode;
   const direct = mode === "direct";
+  const directProvider = modeView?.directProviderId
+    ? providersData?.providers[modeView.directProviderId]
+    : undefined;
+  const blocked = directProvider
+    ? blockedFromRouting(app, directProvider)
+    : false;
 
   const switchToRouting = async () => {
     try {
-      await enter("route", modeView?.directProviderId ?? null);
+      await enter(
+        "route",
+        modeView?.directProviderId ?? null,
+        directProvider?.name,
+      );
     } catch (e) {
       toast.error(errorText(e));
     }
   };
 
   return (
-    <li className="flex items-center gap-2">
+    <li className="flex flex-wrap items-center gap-x-2 gap-y-1">
       <span className="w-32">{APP_DISPLAY_NAME[app]}</span>
-      {mode && (
+      {mode ? (
         <span className={direct ? "text-fg-3" : "text-success"}>
           {direct
             ? `– ${t("headroom.directNotCompressed")}`
             : `✓ ${t("headroom.compressedMode", {
-                mode: t(
-                  mode === "route" ? "headroom.routing" : "headroom.stack",
-                ),
+                mode: t(mode === "route" ? "nav.mode.route" : "nav.mode.stack"),
               })}`}
         </span>
+      ) : (
+        <span className="text-fg-3">
+          {isError ? t("headroom.modeUnavailable") : "…"}
+        </span>
       )}
-      {direct && (
+      {direct && !blocked && (
         <Button
           variant="outline"
           size="sm"
@@ -87,6 +102,11 @@ function AppModeRow({ app }: { app: AppId }) {
         >
           {t("headroom.switchToRouting")}
         </Button>
+      )}
+      {direct && blocked && (
+        <span className="basis-full text-caption text-fg-3">
+          {t("headroom.cannotRoute")}
+        </span>
       )}
     </li>
   );
@@ -163,7 +183,11 @@ export function HeadroomPage() {
   };
 
   const external = status?.state === "running" && status.external;
-  const settingsLocked = !info || running || status?.state === "starting";
+  const settingsLocked =
+    !info ||
+    running ||
+    status?.state === "starting" ||
+    configMutation.isPending;
   const dashboardUrl =
     status?.state === "running"
       ? `http://127.0.0.1:${status.port}/dashboard`

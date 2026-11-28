@@ -5621,8 +5621,6 @@
     "choose": "Choose…",
     "port": "Port",
     "appliesTo": "工具及其模式",
-    "routing": "routing",
-    "stack": "stack",
     "unsupportedNote": "Gemini CLI and other tools are not supported by Headroom.",
     "stats": "This run: {{requests}} requests · {{saved}} tokens saved ({{percent}}%) · {{failOpens}} fail-opens",
     "openDashboard": "開啟儀表板",
@@ -5631,6 +5629,8 @@
     "externalSettingsNote": "此 Headroom 並非由 CC Switch Enhanced 啟動。這些設定只對由 CC Switch Enhanced 自己啟動的 Headroom 生效。",
     "compressedMode": "{{mode}} · Headroom 執行時會被壓縮",
     "directNotCompressed": "直連 — 不壓縮",
-    "switchToRouting": "切換到路由"
+    "switchToRouting": "切換到路由",
+    "modeUnavailable": "無法取得模式",
+    "cannotRoute": "此供應商無法走路由。請在該工具頁面的路由模式中選擇其他供應商。"
   }
 }

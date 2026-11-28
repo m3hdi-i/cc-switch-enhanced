@@ -12,6 +12,17 @@ const mocks = vi.hoisted(() => ({
   info: null as unknown,
   openExternal: vi.fn(),
   modes: {} as Record<string, unknown>,
+  providers: {} as Record<string, unknown>,
+  toastSuccess: vi.fn(),
+}));
+
+vi.mock("@/lib/toast", () => ({
+  toast: {
+    success: mocks.toastSuccess,
+    error: vi.fn(),
+    info: vi.fn(),
+    warning: vi.fn(),
+  },
 }));
 
 vi.mock("@tauri-apps/api/core", () => ({
@@ -53,6 +64,15 @@ describe("HeadroomPage", () => {
   beforeEach(() => {
     mocks.invoke.mockReset();
     mocks.openExternal.mockReset();
+    mocks.toastSuccess.mockReset();
+    mocks.providers = {
+      "p-grok": { id: "p-grok", name: "Grok Prov", category: "custom" },
+      "p-desktop": {
+        id: "p-desktop",
+        name: "Desktop Official",
+        category: "official",
+      },
+    };
     mocks.modes = {
       claude: { mode: "route", directProviderId: "p-claude" },
       codex: { mode: "stack", directProviderId: "p-codex" },
@@ -63,6 +83,8 @@ describe("HeadroomPage", () => {
       if (command === "headroom_info") return mocks.info;
       if (command === "headroom_stats") return STATS;
       if (command === "headroom_start") return { state: "starting" };
+      if (command === "get_providers") return mocks.providers;
+      if (command === "get_current_provider") return "";
       if (command === "get_app_mode") {
         const { appType } = args as { appType: string };
         return {
@@ -181,18 +203,21 @@ describe("HeadroomPage", () => {
     ).toBeDisabled();
   });
 
-  it("offers a Routing switch only for tools in direct mode", async () => {
+  it("offers a Routing switch only for routable tools in direct mode", async () => {
     setInfo({ state: "stopped", crashed: false, lastStderr: [] });
     renderPage();
-    const buttons = await screen.findAllByRole("button", {
+    const button = await screen.findByRole("button", {
       name: "Switch to Routing",
     });
-    expect(buttons).toHaveLength(2);
-    expect(screen.getAllByText(/Direct — not compressed/)).toHaveLength(2);
+    // claude-desktop's direct provider is an official account: no button, a note instead.
+    expect(
+      screen.getAllByRole("button", { name: "Switch to Routing" }),
+    ).toHaveLength(1);
+    expect(await screen.findByText(/can't be routed/)).toBeInTheDocument();
     expect(screen.getAllByText(/compressed while Headroom runs/)).toHaveLength(
       2,
     );
-    await userEvent.click(buttons[1]);
+    await userEvent.click(button);
     await waitFor(() =>
       expect(mocks.invoke).toHaveBeenCalledWith("set_proxy_takeover_for_app", {
         appType: "grokbuild",
@@ -200,6 +225,12 @@ describe("HeadroomPage", () => {
         stack: false,
         route: "p-grok",
       }),
+    );
+    await waitFor(() =>
+      expect(mocks.toastSuccess).toHaveBeenCalledWith(
+        expect.stringContaining("Grok Prov"),
+        expect.anything(),
+      ),
     );
   });
 });

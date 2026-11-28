@@ -5621,8 +5621,6 @@
     "choose": "Choose…",
     "port": "Port",
     "appliesTo": "Tools und ihr Modus",
-    "routing": "routing",
-    "stack": "stack",
     "unsupportedNote": "Gemini CLI and other tools are not supported by Headroom.",
     "stats": "This run: {{requests}} requests · {{saved}} tokens saved ({{percent}}%) · {{failOpens}} fail-opens",
     "openDashboard": "Dashboard öffnen",
@@ -5631,6 +5629,8 @@
     "externalSettingsNote": "Dieses Headroom wurde außerhalb von CC Switch Enhanced gestartet. Diese Einstellungen gelten nur für ein Headroom, das CC Switch Enhanced selbst startet.",
     "compressedMode": "{{mode}} · komprimiert, solange Headroom läuft",
     "directNotCompressed": "Direkt — nicht komprimiert",
-    "switchToRouting": "Zu Routing wechseln"
+    "switchToRouting": "Zu Routing wechseln",
+    "modeUnavailable": "Modus nicht verfügbar",
+    "cannotRoute": "Dieser Anbieter kann nicht geroutet werden. Wähle auf der Seite des Tools im Routing-Modus einen anderen Anbieter."
   }
 }
