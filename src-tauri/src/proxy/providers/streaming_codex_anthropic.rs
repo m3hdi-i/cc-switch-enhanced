@@ -1058,7 +1058,6 @@ mod tests {
                     serde_json::from_str(b.lines().find_map(|l| l.strip_prefix("data: "))?).ok()
                 })
                 .collect();
-            assert!(events.len() >= 1);
             assert_sequenced_and_usage(&events);
             assert_eq!(
                 events.last().unwrap()["type"],
