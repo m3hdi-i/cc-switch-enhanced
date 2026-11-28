@@ -224,11 +224,11 @@ describe("HeadroomPage", () => {
     });
   });
 
-  it("shows elapsed seconds and a load-time hint while starting", async () => {
+  it("shows a load-time hint while starting", async () => {
     setInfo({ state: "starting" });
     renderPage();
-    expect(await screen.findByText(/Starting… 0 s/)).toBeInTheDocument();
-    expect(screen.getByText(/usually takes 5–15 seconds/)).toBeInTheDocument();
+    expect(await screen.findByText("Starting…")).toBeInTheDocument();
+    expect(screen.getByText(/usually takes a few seconds/)).toBeInTheDocument();
   });
 
   it("locks the telemetry switch while running and notes external instances", async () => {

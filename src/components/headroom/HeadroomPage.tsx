@@ -127,17 +127,6 @@ export function HeadroomPage() {
   }, [info?.config.port]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const starting = status?.state === "starting";
-  const [startingSeconds, setStartingSeconds] = useState(0);
-  useEffect(() => {
-    if (!starting) return;
-    setStartingSeconds(0);
-    const t0 = Date.now();
-    const id = setInterval(
-      () => setStartingSeconds(Math.floor((Date.now() - t0) / 1000)),
-      1000,
-    );
-    return () => clearInterval(id);
-  }, [starting]);
 
   const refresh = () =>
     queryClient.invalidateQueries({ queryKey: HEADROOM_INFO_KEY });
@@ -232,9 +221,7 @@ export function HeadroomPage() {
           ? t("headroom.status.crashed")
           : t("headroom.status.stopped");
       case "starting":
-        return t("headroom.status.startingElapsed", {
-          seconds: startingSeconds,
-        });
+        return t("headroom.status.starting");
       case "running": {
         const base = status.external
           ? t("headroom.status.runningExternal")
