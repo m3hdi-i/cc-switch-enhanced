@@ -375,6 +375,10 @@ async fn pseudo_resize_logical(window: &WebviewWindow) {
                 // inner_size 含 CSD 阴影/标题栏而 set_size 设的是内容尺寸：
                 // 按读回偏移反向补偿，而不是重复设置同一尺寸。
                 let _ = window.set_size(compensated_size(logical, after_logical));
+                tokio::time::sleep(RECONCILE_WAIT).await;
+                if !is_window_alive(window) {
+                    return;
+                }
 
                 if let (Ok(final_physical), Ok(final_scale)) =
                     (window.inner_size(), window.scale_factor())
@@ -387,6 +391,8 @@ async fn pseudo_resize_logical(window: &WebviewWindow) {
                             logical,
                             final_logical
                         );
+                    } else {
+                        log::info!("Linux nudge 尺寸补偿后一致: {:?}", final_logical);
                     }
                 }
             }

@@ -4,6 +4,7 @@
 //! `last_activity_at` is null counts as expired, so nulling it makes the dashboard start empty.
 
 use serde_json::Value;
+use std::io::Write;
 use std::path::{Path, PathBuf};
 
 fn expand(raw: &str) -> Option<PathBuf> {
@@ -59,20 +60,21 @@ pub fn reset_session_at(path: &Path) -> std::io::Result<bool> {
     }
     .map_err(std::io::Error::other)?;
 
+    // Note: a second Headroom instance saving between our read and the rename would have its
+    // last save overwritten until its next save (acceptable; the file is never corrupted).
     let dir = path.parent().unwrap_or_else(|| Path::new("."));
-    let tmp = dir.join(format!(
-        ".proxy_savings.json.ccswitch-{}.tmp",
-        std::process::id()
-    ));
-    let result = (|| {
-        std::fs::write(&tmp, out)?;
-        std::fs::set_permissions(&tmp, std::fs::metadata(path)?.permissions())?;
-        std::fs::rename(&tmp, path)
-    })();
-    if result.is_err() {
-        let _ = std::fs::remove_file(&tmp);
+    // NamedTempFile is created 0600 on Unix, so the data is never world-readable.
+    let mut tmp = tempfile::NamedTempFile::new_in(dir)?;
+    tmp.as_file()
+        .set_permissions(std::fs::metadata(path)?.permissions())?;
+    tmp.write_all(out.as_bytes())?;
+    tmp.as_file().sync_all()?;
+    tmp.persist(path).map_err(|e| e.error)?;
+    #[cfg(unix)]
+    if let Ok(d) = std::fs::File::open(dir) {
+        let _ = d.sync_all();
     }
-    result.map(|()| true)
+    Ok(true)
 }
 
 /// Fail-open reset of the real savings file, called right before spawning Headroom.
