@@ -168,6 +168,7 @@ pub(crate) fn build_responses_usage_from_anthropic(usage: Option<&Value>) -> Val
             return json!({
                 "input_tokens": 0,
                 "output_tokens": 0,
+                "input_tokens_details": { "cached_tokens": 0 },
                 "total_tokens": 0,
                 "output_tokens_details": { "reasoning_tokens": 0 }
             })
@@ -205,6 +206,9 @@ pub(crate) fn build_responses_usage_from_anthropic(usage: Option<&Value>) -> Val
             "cached_tokens": cache_read,
             "cache_write_tokens": cache_creation
         });
+    } else {
+        // Strict Responses clients require this object on every usage.
+        result["input_tokens_details"] = json!({ "cached_tokens": 0 });
     }
     // Keep the legacy top-level alias for one compatibility window. New code reads
     // the official nested cache_write_tokens field first.
@@ -2601,6 +2605,28 @@ mod tests {
     }
 
     // ==================== Response: Anthropic → Responses ====================
+
+    #[test]
+    fn test_response_usage_always_has_details_objects() {
+        for usage in [
+            json!({ "input_tokens": 10, "output_tokens": 5 }),
+            Value::Null,
+        ] {
+            let input = json!({
+                "id": "msg_d", "type": "message", "role": "assistant", "model": "claude",
+                "content": [{ "type": "text", "text": "x" }],
+                "stop_reason": "end_turn", "usage": usage
+            });
+            let result =
+                anthropic_response_to_responses_with_context(input, &CodexToolContext::default())
+                    .unwrap();
+            assert_eq!(result["usage"]["input_tokens_details"]["cached_tokens"], 0);
+            assert_eq!(
+                result["usage"]["output_tokens_details"]["reasoning_tokens"],
+                0
+            );
+        }
+    }
 
     #[test]
     fn test_response_text_end_turn() {

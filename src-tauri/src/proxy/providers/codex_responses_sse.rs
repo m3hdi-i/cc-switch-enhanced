@@ -25,6 +25,106 @@ pub(crate) fn sse_event(event: &str, data: Value) -> Bytes {
 }
 
 // ---------------------------------------------------------------------------
+// sequence_number assignment
+// ---------------------------------------------------------------------------
+
+/// Assigns the spec-mandated `sequence_number` (0, 1, 2, ... per response stream) to
+/// every JSON `data:` payload passing through. Frames may be split across input chunks;
+/// an incomplete trailing frame is held back until its blank-line terminator arrives
+/// (or released untouched by [`SequenceNumberer::finish`]). Non-JSON payloads such as
+/// `[DONE]`, comments and non-object JSON are passed through unchanged and not counted.
+/// An existing `sequence_number` is overwritten so the stream stays consistent.
+#[derive(Default)]
+pub(crate) struct SequenceNumberer {
+    pending: Vec<u8>,
+    next: u64,
+}
+
+impl SequenceNumberer {
+    pub(crate) fn new() -> Self {
+        Self::default()
+    }
+
+    fn number_frame(&mut self, frame: &[u8]) -> Vec<u8> {
+        let Ok(text) = std::str::from_utf8(frame) else {
+            return frame.to_vec();
+        };
+        let mut out: Vec<String> = Vec::new();
+        let mut numbered = false;
+        for line in text.split('\n') {
+            if !numbered {
+                if let Some(payload) = line.strip_prefix("data:") {
+                    if let Ok(Value::Object(mut obj)) =
+                        serde_json::from_str::<Value>(payload.trim())
+                    {
+                        obj.insert("sequence_number".to_string(), json!(self.next));
+                        self.next += 1;
+                        numbered = true;
+                        out.push(format!(
+                            "data: {}",
+                            serde_json::to_string(&Value::Object(obj)).unwrap_or_default()
+                        ));
+                        continue;
+                    }
+                }
+            }
+            out.push(line.to_string());
+        }
+        out.join("\n").into_bytes()
+    }
+
+    /// Feed one chunk; returns the bytes of all frames completed so far (if any).
+    pub(crate) fn push(&mut self, chunk: &[u8]) -> Option<Bytes> {
+        self.pending.extend_from_slice(chunk);
+        let mut out = Vec::new();
+        while let Some(pos) = self.pending.windows(2).position(|w| w == b"\n\n") {
+            let frame: Vec<u8> = self.pending.drain(..pos).collect();
+            self.pending.drain(..2);
+            out.extend(self.number_frame(&frame));
+            out.extend_from_slice(b"\n\n");
+        }
+        (!out.is_empty()).then(|| Bytes::from(out))
+    }
+
+    /// Release any unterminated trailing bytes unchanged.
+    pub(crate) fn finish(&mut self) -> Option<Bytes> {
+        (!self.pending.is_empty()).then(|| Bytes::from(std::mem::take(&mut self.pending)))
+    }
+}
+
+/// Number a complete list of events (non-streamed conversion path).
+pub(crate) fn number_events(events: Vec<Bytes>) -> Vec<Bytes> {
+    let mut numberer = SequenceNumberer::new();
+    let mut out: Vec<Bytes> = events.iter().filter_map(|e| numberer.push(e)).collect();
+    out.extend(numberer.finish());
+    out
+}
+
+/// Wrap a converter's output stream so every event carries a `sequence_number`.
+pub(crate) fn with_sequence_numbers<E: Send + 'static>(
+    stream: impl futures::Stream<Item = Result<Bytes, E>> + Send + 'static,
+) -> impl futures::Stream<Item = Result<Bytes, E>> + Send {
+    use futures::StreamExt;
+    async_stream::stream! {
+        let mut numberer = SequenceNumberer::new();
+        tokio::pin!(stream);
+        while let Some(item) = stream.next().await {
+            match item {
+                Ok(chunk) => {
+                    if let Some(out) = numberer.push(&chunk) {
+                        yield Ok(out);
+                    }
+                }
+                Err(e) => yield Err(e),
+            }
+        }
+        if let Some(rest) = numberer.finish() {
+            yield Ok(rest);
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
 // Response lifecycle (created / in_progress / completed / failed)
 // ---------------------------------------------------------------------------
 
@@ -404,5 +504,20 @@ mod tests {
             .contains("\"type\":\"response.function_call_arguments.delta\""));
         assert!(body(&function_call_arguments_done(1, "fc_x", "{\"a\":1}"))
             .contains("\"arguments\":\"{\\\"a\\\":1}\""));
+    }
+
+    #[test]
+    fn sequence_numberer_handles_split_frames_and_passthrough() {
+        let mut n = SequenceNumberer::new();
+        assert!(n.push(b"event: a\ndata: {\"type\":\"a\"").is_none());
+        let out = n.push(b"}\n\n: comment\n\ndata: [DONE]\n\nevent: b\ndata: {\"type\":\"b\"}\n\n");
+        let text = String::from_utf8(out.unwrap().to_vec()).unwrap();
+        assert!(text.starts_with("event: a\ndata: "));
+        assert!(text.contains("\"sequence_number\":0"));
+        assert!(text.contains(": comment\n\ndata: [DONE]\n\n"));
+        assert!(text.contains("event: b\ndata: "));
+        assert!(text.contains("\"sequence_number\":1"));
+        assert!(!text.contains("\"sequence_number\":2"));
+        assert!(n.finish().is_none());
     }
 }

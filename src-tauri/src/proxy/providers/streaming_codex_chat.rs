@@ -771,6 +771,16 @@ pub fn create_responses_sse_stream_from_chat_with_context<E: std::error::Error +
     stream: impl Stream<Item = Result<Bytes, E>> + Send + 'static,
     tool_context: CodexToolContext,
 ) -> impl Stream<Item = Result<Bytes, std::io::Error>> + Send {
+    super::codex_responses_sse::with_sequence_numbers(create_unnumbered_chat_stream(
+        stream,
+        tool_context,
+    ))
+}
+
+fn create_unnumbered_chat_stream<E: std::error::Error + Send + 'static>(
+    stream: impl Stream<Item = Result<Bytes, E>> + Send + 'static,
+    tool_context: CodexToolContext,
+) -> impl Stream<Item = Result<Bytes, std::io::Error>> + Send {
     async_stream::stream! {
         let mut sse = SseBuffer::new();
         let mut state = ChatToResponsesState::with_tool_context(tool_context);
@@ -895,6 +905,34 @@ mod tests {
                 serde_json::from_str(data).ok()
             })
             .collect()
+    }
+
+    #[tokio::test]
+    async fn chat_stream_events_carry_sequential_sequence_numbers() {
+        let output = collect(vec![
+            "data: {\"id\":\"c1\",\"created\":1,\"model\":\"m\",\"choices\":[{\"delta\":{\"content\":\"Hi\"}}]}\n\n",
+            "data: {\"id\":\"c1\",\"created\":1,\"model\":\"m\",\"choices\":[{\"delta\":{},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":4,\"completion_tokens\":2}}\n\n",
+            "data: [DONE]\n\n",
+        ])
+        .await;
+        let events = parse_sse_events(&output);
+        let created = &events[0];
+        assert_eq!(created["type"], "response.created");
+        assert_sequenced_and_usage(&events);
+    }
+
+    fn assert_sequenced_and_usage(events: &[serde_json::Value]) {
+        assert!(!events.is_empty());
+        for (i, e) in events.iter().enumerate() {
+            assert_eq!(e["sequence_number"], i as u64, "event {i}: {e}");
+            if let Some(u) = e.pointer("/response/usage").filter(|u| u.is_object()) {
+                assert!(u["input_tokens_details"]["cached_tokens"].is_u64(), "{u}");
+                assert!(
+                    u["output_tokens_details"]["reasoning_tokens"].is_u64(),
+                    "{u}"
+                );
+            }
+        }
     }
 
     #[tokio::test]

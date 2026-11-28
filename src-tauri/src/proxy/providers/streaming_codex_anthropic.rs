@@ -103,6 +103,7 @@ impl AnthropicToResponsesState {
             return json!({
                 "input_tokens": 0,
                 "output_tokens": 0,
+                "input_tokens_details": { "cached_tokens": 0 },
                 "total_tokens": 0,
                 "output_tokens_details": { "reasoning_tokens": 0 }
             });
@@ -630,6 +631,10 @@ pub(crate) fn responses_sse_events_from_anthropic_message(
     body: &Value,
     tool_context: CodexToolContext,
 ) -> Vec<Bytes> {
+    super::codex_responses_sse::number_events(responses_sse_events_unnumbered(body, tool_context))
+}
+
+fn responses_sse_events_unnumbered(body: &Value, tool_context: CodexToolContext) -> Vec<Bytes> {
     let mut state = AnthropicToResponsesState::with_tool_context(tool_context);
 
     // The whole conversion below assumes `body` is an Anthropic message object.
@@ -719,6 +724,16 @@ pub(crate) fn create_responses_sse_stream_from_anthropic_with_context<
     stream: impl Stream<Item = Result<Bytes, E>> + Send + 'static,
     tool_context: CodexToolContext,
 ) -> impl Stream<Item = Result<Bytes, std::io::Error>> + Send {
+    super::codex_responses_sse::with_sequence_numbers(create_unnumbered_anthropic_stream(
+        stream,
+        tool_context,
+    ))
+}
+
+fn create_unnumbered_anthropic_stream<E: std::error::Error + Send + 'static>(
+    stream: impl Stream<Item = Result<Bytes, E>> + Send + 'static,
+    tool_context: CodexToolContext,
+) -> impl Stream<Item = Result<Bytes, std::io::Error>> + Send {
     async_stream::stream! {
         let mut sse = SseBuffer::new();
         let mut state = AnthropicToResponsesState::with_tool_context(tool_context);
@@ -783,7 +798,7 @@ pub(crate) fn create_responses_sse_stream_from_anthropic_with_context<
             if !state.response_started {
                 if let Some(candidate) = json_document_candidate(sse.pending()) {
                     if let Ok(body) = serde_json::from_str::<Value>(candidate) {
-                        for event in responses_sse_events_from_anthropic_message(
+                        for event in responses_sse_events_unnumbered(
                             &body,
                             state.tool_context.clone(),
                         ) {
@@ -963,6 +978,62 @@ mod tests {
         assert!(merged.contains("\"status\":\"completed\""));
         assert!(merged.contains("\"input_tokens\":12"));
         assert!(merged.contains("\"output_tokens\":3"));
+    }
+
+    #[tokio::test]
+    async fn anthropic_stream_events_are_sequenced_with_usage_details() {
+        let input = concat!(
+            "event: message_start\n",
+            "data: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_s\",\"model\":\"claude\",\"usage\":{\"input_tokens\":12}}}\n\n",
+            "event: content_block_start\n",
+            "data: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}\n\n",
+            "event: content_block_delta\n",
+            "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"Hello\"}}\n\n",
+            "event: content_block_stop\n",
+            "data: {\"type\":\"content_block_stop\",\"index\":0}\n\n",
+            "event: message_delta\n",
+            "data: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\"},\"usage\":{\"output_tokens\":3}}\n\n",
+            "event: message_stop\n",
+            "data: {\"type\":\"message_stop\"}\n\n"
+        );
+        let merged = run(input).await;
+        let events: Vec<Value> = merged
+            .split("\n\n")
+            .filter_map(|b| {
+                serde_json::from_str(b.lines().find_map(|l| l.strip_prefix("data: "))?).ok()
+            })
+            .collect();
+        assert_eq!(events[0]["type"], "response.created");
+        assert_sequenced_and_usage(&events);
+
+        // Non-streamed message path is numbered too.
+        let rendered = render_message_events(&json!({
+            "id":"msg_n","type":"message","role":"assistant","model":"claude",
+            "content":[{"type":"text","text":"Hi"}],"stop_reason":"end_turn",
+            "usage":{"input_tokens":4,"output_tokens":2}
+        }));
+        let events: Vec<Value> = rendered
+            .split("\n\n")
+            .filter_map(|b| {
+                serde_json::from_str(b.lines().find_map(|l| l.strip_prefix("data: "))?).ok()
+            })
+            .collect();
+        assert_sequenced_and_usage(&events);
+        assert!(events.iter().any(|e| e["type"] == "response.completed"));
+    }
+
+    fn assert_sequenced_and_usage(events: &[serde_json::Value]) {
+        assert!(!events.is_empty());
+        for (i, e) in events.iter().enumerate() {
+            assert_eq!(e["sequence_number"], i as u64, "event {i}: {e}");
+            if let Some(u) = e.pointer("/response/usage").filter(|u| u.is_object()) {
+                assert!(u["input_tokens_details"]["cached_tokens"].is_u64(), "{u}");
+                assert!(
+                    u["output_tokens_details"]["reasoning_tokens"].is_u64(),
+                    "{u}"
+                );
+            }
+        }
     }
 
     #[tokio::test]
