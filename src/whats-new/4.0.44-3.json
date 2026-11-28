@@ -1,0 +1,12 @@
+{
+  "version": "4.0.44-3",
+  "items": [
+    {
+      "type": "improve",
+      "zh": "Headroom 统计区分「无可压缩」与真正的错误",
+      "zh-TW": "Headroom 統計區分「無可壓縮」與真正的錯誤",
+      "en": "Headroom stats now separate “nothing to compress” from real errors",
+      "ja": "Headroom の統計で「圧縮対象なし」と実際のエラーを区別"
+    }
+  ]
+}
