@@ -5594,7 +5594,7 @@
     "activationHint": "ZCode 的供应商是叠加式的：保存后写入 ZCode 的供应商列表，但需要在 ZCode 应用的供应商选择器中手动切换到该供应商才会实际生效。"
   },
   "headroom": {
-    "description": "Headroom 是可选的本地压缩边车。运行时，下列工具中经 CC Switch Enhanced 本地路由的请求会先压缩再发往上游。它不会自动启动。",
+    "description": "Headroom 是可选的本地压缩边车。运行时，下列工具中经 CC Switch Enhanced 本地代理（路由或聚合模式）的请求会先压缩再发往上游。直连模式的工具不会被压缩。它不会自动启动。",
     "refresh": "刷新",
     "statusLabel": "状态",
     "start": "启动",
@@ -5620,11 +5620,17 @@
     "autoDetect": "自动检测",
     "choose": "选择…",
     "port": "端口",
-    "appliesTo": "适用于（仅路由或聚合模式）",
+    "appliesTo": "工具及其模式",
     "routing": "路由",
     "stack": "聚合",
-    "direct": "直连模式（不压缩）",
     "unsupportedNote": "Headroom 不支持 Gemini CLI 及其他工具。",
-    "stats": "本次运行：{{requests}} 次请求 · 节省 {{saved}} 个 Token（{{percent}}%）· {{failOpens}} 次放行"
+    "stats": "本次运行：{{requests}} 次请求 · 节省 {{saved}} 个 Token（{{percent}}%）· {{failOpens}} 次放行",
+    "openDashboard": "打开仪表盘",
+    "blockTelemetry": "屏蔽 Headroom 遥测",
+    "blockTelemetryHint": "由 CC Switch Enhanced 启动 Headroom 时设置 HEADROOM_BEACON=off, HEADROOM_TELEMETRY=off, DO_NOT_TRACK=1。仅在 Headroom 停止时可修改。",
+    "externalSettingsNote": "此 Headroom 并非由 CC Switch Enhanced 启动。这些设置只对由 CC Switch Enhanced 自己启动的 Headroom 生效。",
+    "compressedMode": "{{mode}} · Headroom 运行时会被压缩",
+    "directNotCompressed": "直连 — 不压缩",
+    "switchToRouting": "切换到路由"
   }
 }

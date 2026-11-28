@@ -10,6 +10,8 @@ import { createTestQueryClient } from "../utils/testQueryClient";
 const mocks = vi.hoisted(() => ({
   invoke: vi.fn(),
   info: null as unknown,
+  openExternal: vi.fn(),
+  modes: {} as Record<string, unknown>,
 }));
 
 vi.mock("@tauri-apps/api/core", () => ({
@@ -17,13 +19,8 @@ vi.mock("@tauri-apps/api/core", () => ({
   invoke: mocks.invoke,
 }));
 
-vi.mock("@/hooks/useSidebarStatus", () => ({
-  useSidebarStatus: () => ({
-    appStatus: (app: string) => ({
-      mode: app === "claude" ? "route" : app === "codex" ? "stack" : "direct",
-      alert: false,
-    }),
-  }),
+vi.mock("@/lib/api/settings", () => ({
+  settingsApi: { openExternal: mocks.openExternal },
 }));
 
 const STATS = {
@@ -34,7 +31,7 @@ const STATS = {
   failOpens: {},
 };
 
-const config = { binaryPath: null, port: 8787 };
+const config = { binaryPath: null, port: 8787, blockTelemetry: true };
 const binary = { path: "/h/.local/bin/headroom", version: "0.45.0" };
 
 const setInfo = (status: unknown, bin: unknown = binary) => {
@@ -55,10 +52,25 @@ describe("HeadroomPage", () => {
 
   beforeEach(() => {
     mocks.invoke.mockReset();
-    mocks.invoke.mockImplementation(async (command: string) => {
+    mocks.openExternal.mockReset();
+    mocks.modes = {
+      claude: { mode: "route", directProviderId: "p-claude" },
+      codex: { mode: "stack", directProviderId: "p-codex" },
+      "claude-desktop": { mode: "direct", directProviderId: "p-desktop" },
+      grokbuild: { mode: "direct", directProviderId: "p-grok" },
+    };
+    mocks.invoke.mockImplementation(async (command: string, args?: unknown) => {
       if (command === "headroom_info") return mocks.info;
       if (command === "headroom_stats") return STATS;
       if (command === "headroom_start") return { state: "starting" };
+      if (command === "get_app_mode") {
+        const { appType } = args as { appType: string };
+        return {
+          attached: false,
+          routeProviderId: null,
+          ...(mocks.modes[appType] as object),
+        };
+      }
       return undefined;
     });
   });
@@ -108,7 +120,7 @@ describe("HeadroomPage", () => {
       expect(await screen.findByText(name)).toBeInTheDocument();
     }
     expect(
-      screen.getByText(
+      await screen.findByText(
         "Gemini CLI and other tools are not supported by Headroom.",
       ),
     ).toBeInTheDocument();
@@ -120,5 +132,74 @@ describe("HeadroomPage", () => {
     renderPage();
     const input = await screen.findByLabelText("Port");
     expect(input).toBeDisabled();
+  });
+
+  it("opens the dashboard on the running port", async () => {
+    setInfo({ state: "running", pid: 1, port: 9001, external: false });
+    renderPage();
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Open dashboard" }),
+    );
+    expect(mocks.openExternal).toHaveBeenCalledWith(
+      "http://127.0.0.1:9001/dashboard",
+    );
+  });
+
+  it("hides the dashboard button when not running", async () => {
+    setInfo({ state: "stopped", crashed: false, lastStderr: [] });
+    renderPage();
+    await screen.findByText(/0\.45\.0/);
+    expect(
+      screen.queryByRole("button", { name: "Open dashboard" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("saves the telemetry switch while stopped", async () => {
+    setInfo({ state: "stopped", crashed: false, lastStderr: [] });
+    renderPage();
+    const toggle = await screen.findByRole("switch", {
+      name: "Block Headroom telemetry",
+    });
+    await waitFor(() => expect(toggle).toBeEnabled());
+    expect(toggle).toBeChecked();
+    await userEvent.click(toggle);
+    expect(mocks.invoke).toHaveBeenCalledWith("set_headroom_config", {
+      config: { ...config, blockTelemetry: false },
+    });
+  });
+
+  it("locks the telemetry switch while running and notes external instances", async () => {
+    setInfo({ state: "running", pid: null, port: 8787, external: true });
+    renderPage();
+    expect(
+      await screen.findByText(
+        /only apply to a Headroom that CC Switch Enhanced starts/,
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("switch", { name: "Block Headroom telemetry" }),
+    ).toBeDisabled();
+  });
+
+  it("offers a Routing switch only for tools in direct mode", async () => {
+    setInfo({ state: "stopped", crashed: false, lastStderr: [] });
+    renderPage();
+    const buttons = await screen.findAllByRole("button", {
+      name: "Switch to Routing",
+    });
+    expect(buttons).toHaveLength(2);
+    expect(screen.getAllByText(/Direct — not compressed/)).toHaveLength(2);
+    expect(screen.getAllByText(/compressed while Headroom runs/)).toHaveLength(
+      2,
+    );
+    await userEvent.click(buttons[1]);
+    await waitFor(() =>
+      expect(mocks.invoke).toHaveBeenCalledWith("set_proxy_takeover_for_app", {
+        appType: "grokbuild",
+        enabled: true,
+        stack: false,
+        route: "p-grok",
+      }),
+    );
   });
 });

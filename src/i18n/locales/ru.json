@@ -5592,7 +5592,7 @@
     "activationHint": "В ZCode все провайдеры подключены одновременно: при сохранении этот провайдер добавляется в список ZCode, а чтобы он начал работать, переключитесь на него в выборе провайдера в самом ZCode."
   },
   "headroom": {
-    "description": "Headroom is an optional local compression sidecar. When it is running, requests from the tools below that go through CC Switch Enhanced's local routing are compressed before they are sent upstream. It never starts automatically.",
+    "description": "Headroom — необязательный локальный сайдкар сжатия. Пока он запущен, запросы перечисленных ниже инструментов, идущие через локальный прокси CC Switch Enhanced (режим маршрутизации или агрегации), сжимаются перед отправкой в upstream. Инструменты в прямом режиме не сжимаются. Он никогда не запускается автоматически.",
     "refresh": "Refresh",
     "statusLabel": "Status",
     "start": "Start",
@@ -5618,11 +5618,17 @@
     "autoDetect": "Auto-detect",
     "choose": "Choose…",
     "port": "Port",
-    "appliesTo": "Applies to (Routing or Stack mode only)",
+    "appliesTo": "Инструменты и их режим",
     "routing": "routing",
     "stack": "stack",
-    "direct": "direct mode (not compressed)",
     "unsupportedNote": "Gemini CLI and other tools are not supported by Headroom.",
-    "stats": "This run: {{requests}} requests · {{saved}} tokens saved ({{percent}}%) · {{failOpens}} fail-opens"
+    "stats": "This run: {{requests}} requests · {{saved}} tokens saved ({{percent}}%) · {{failOpens}} fail-opens",
+    "openDashboard": "Открыть панель",
+    "blockTelemetry": "Блокировать телеметрию Headroom",
+    "blockTelemetryHint": "Когда CC Switch Enhanced запускает Headroom, устанавливаются HEADROOM_BEACON=off, HEADROOM_TELEMETRY=off, DO_NOT_TRACK=1. Можно менять только при остановленном Headroom.",
+    "externalSettingsNote": "Этот Headroom запущен вне CC Switch Enhanced. Эти настройки действуют только для Headroom, который запускает сам CC Switch Enhanced.",
+    "compressedMode": "{{mode}} · сжимается, пока работает Headroom",
+    "directNotCompressed": "Прямой — не сжимается",
+    "switchToRouting": "Перейти на маршрутизацию"
   }
 }

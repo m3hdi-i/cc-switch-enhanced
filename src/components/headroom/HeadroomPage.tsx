@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { open } from "@tauri-apps/plugin-dialog";
-import { Check, Copy, Minimize2, RefreshCw } from "lucide-react";
+import { Check, Copy, ExternalLink, Minimize2, RefreshCw } from "lucide-react";
 import {
   HEADROOM_APPS,
   headroomApi,
@@ -14,12 +14,16 @@ import {
   useHeadroomInfo,
   useHeadroomStats,
 } from "@/hooks/useHeadroom";
-import { useSidebarStatus } from "@/hooks/useSidebarStatus";
+import { useModeActions } from "@/hooks/useModeActions";
+import { useAppMode } from "@/lib/query/proxy";
+import { settingsApi } from "@/lib/api/settings";
+import type { AppId } from "@/lib/api";
 import { copyText } from "@/lib/clipboard";
 import { toast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Switch } from "@/components/ui/switch";
 import { HoverTip } from "@/components/ui/hover-tip";
 import { AppPageHeader } from "@/components/shell/AppPageHeader";
 import { APP_DISPLAY_NAME } from "@/components/shell/AppGlyph";
@@ -44,11 +48,54 @@ function statusDot(status: HeadroomStatus): string {
   }
 }
 
+/** One tool's mode: compressed in Routing/Aggregation, with a one-click switch out of Direct. */
+function AppModeRow({ app }: { app: AppId }) {
+  const { t } = useTranslation();
+  const { data: modeView } = useAppMode(app);
+  const { enter, pending } = useModeActions(app);
+  const mode = modeView?.mode;
+  const direct = mode === "direct";
+
+  const switchToRouting = async () => {
+    try {
+      await enter("route", modeView?.directProviderId ?? null);
+    } catch (e) {
+      toast.error(errorText(e));
+    }
+  };
+
+  return (
+    <li className="flex items-center gap-2">
+      <span className="w-32">{APP_DISPLAY_NAME[app]}</span>
+      {mode && (
+        <span className={direct ? "text-fg-3" : "text-success"}>
+          {direct
+            ? `– ${t("headroom.directNotCompressed")}`
+            : `✓ ${t("headroom.compressedMode", {
+                mode: t(
+                  mode === "route" ? "headroom.routing" : "headroom.stack",
+                ),
+              })}`}
+        </span>
+      )}
+      {direct && (
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={pending}
+          onClick={() => void switchToRouting()}
+        >
+          {t("headroom.switchToRouting")}
+        </Button>
+      )}
+    </li>
+  );
+}
+
 export function HeadroomPage() {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const { data: info, refetch, isFetching } = useHeadroomInfo();
-  const { appStatus } = useSidebarStatus();
   const status = info?.status;
   const running = status?.state === "running";
   const { data: stats } = useHeadroomStats(running);
@@ -116,6 +163,20 @@ export function HeadroomPage() {
   };
 
   const external = status?.state === "running" && status.external;
+  const settingsLocked = !info || running || status?.state === "starting";
+  const dashboardUrl =
+    status?.state === "running"
+      ? `http://127.0.0.1:${status.port}/dashboard`
+      : null;
+
+  const openDashboard = async () => {
+    if (!dashboardUrl) return;
+    try {
+      await settingsApi.openExternal(dashboardUrl);
+    } catch (e) {
+      toast.error(errorText(e));
+    }
+  };
   const canStart = status?.state === "stopped" || status?.state === "error";
   // External instances can be disconnected (nothing is killed); a hung start can be cancelled.
   const canStop = status?.state === "running" || status?.state === "starting";
@@ -217,6 +278,16 @@ export function HeadroomPage() {
             >
               {t("headroom.start")}
             </Button>
+            {dashboardUrl && (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => void openDashboard()}
+              >
+                <ExternalLink className="h-3.5 w-3.5" />
+                {t("headroom.openDashboard")}
+              </Button>
+            )}
             {external ? (
               <HoverTip content={t("headroom.externalHint")}>
                 <span tabIndex={0}>{stopButton}</span>
@@ -286,7 +357,7 @@ export function HeadroomPage() {
             <Button
               variant="outline"
               size="sm"
-              disabled={!info || running || status?.state === "starting"}
+              disabled={settingsLocked}
               onClick={() => void choosePath()}
             >
               {t("headroom.choose")}
@@ -314,29 +385,44 @@ export function HeadroomPage() {
               max={65535}
               className="w-28"
               value={portText}
-              disabled={!info || running || status?.state === "starting"}
+              disabled={settingsLocked}
               onChange={(e) => setPortText(e.target.value)}
               onBlur={commitPort}
             />
           </div>
 
+          <div className="flex items-start gap-3">
+            <Switch
+              id="headroom-block-telemetry"
+              className="mt-0.5"
+              checked={info?.config.blockTelemetry ?? true}
+              disabled={settingsLocked}
+              onCheckedChange={(blockTelemetry) =>
+                saveConfig({ blockTelemetry })
+              }
+            />
+            <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+              <label htmlFor="headroom-block-telemetry">
+                {t("headroom.blockTelemetry")}
+              </label>
+              <span className="text-caption text-fg-3">
+                {t("headroom.blockTelemetryHint")}
+              </span>
+            </div>
+          </div>
+
+          {external && (
+            <p className="text-caption text-fg-3">
+              {t("headroom.externalSettingsNote")}
+            </p>
+          )}
+
           <div className="flex flex-col gap-1.5">
             <span className="text-fg-2">{t("headroom.appliesTo")}</span>
             <ul className="grid grid-cols-2 gap-x-6 gap-y-1">
-              {HEADROOM_APPS.map((app) => {
-                const mode = appStatus(app).mode;
-                const active = mode === "route" || mode === "stack";
-                return (
-                  <li key={app} className="flex items-center gap-2">
-                    <span className="w-32">{APP_DISPLAY_NAME[app]}</span>
-                    <span className={active ? "text-success" : "text-fg-3"}>
-                      {active
-                        ? `✓ ${t(mode === "route" ? "headroom.routing" : "headroom.stack")}`
-                        : `– ${t("headroom.direct")}`}
-                    </span>
-                  </li>
-                );
-              })}
+              {HEADROOM_APPS.map((app) => (
+                <AppModeRow key={app} app={app} />
+              ))}
             </ul>
             <p className="text-caption text-fg-3">
               {t("headroom.unsupportedNote")}

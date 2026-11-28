@@ -10,6 +10,8 @@ export type HeadroomStatus =
 export interface HeadroomConfig {
   binaryPath: string | null;
   port: number;
+  /** Launch Headroom with telemetry env vars switched off. */
+  blockTelemetry: boolean;
 }
 
 export interface HeadroomInfo {

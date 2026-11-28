@@ -5594,7 +5594,7 @@
     "activationHint": "ZCode はすべてのプロバイダーを同時に保持します。保存すると ZCode のプロバイダーリストに追加されますが、実際に使用するには ZCode アプリ内のプロバイダーセレクターで切り替える必要があります。"
   },
   "headroom": {
-    "description": "Headroom is an optional local compression sidecar. When it is running, requests from the tools below that go through CC Switch Enhanced's local routing are compressed before they are sent upstream. It never starts automatically.",
+    "description": "Headroom は任意のローカル圧縮サイドカーです。実行中は、以下のツールのうち CC Switch Enhanced のローカルプロキシ（ルーティングまたは集約モード）を経由するリクエストが、上流へ送られる前に圧縮されます。直接モードのツールは圧縮されません。自動では起動しません。",
     "refresh": "Refresh",
     "statusLabel": "Status",
     "start": "Start",
@@ -5620,11 +5620,17 @@
     "autoDetect": "Auto-detect",
     "choose": "Choose…",
     "port": "Port",
-    "appliesTo": "Applies to (Routing or Stack mode only)",
+    "appliesTo": "ツールとモード",
     "routing": "routing",
     "stack": "stack",
-    "direct": "direct mode (not compressed)",
     "unsupportedNote": "Gemini CLI and other tools are not supported by Headroom.",
-    "stats": "This run: {{requests}} requests · {{saved}} tokens saved ({{percent}}%) · {{failOpens}} fail-opens"
+    "stats": "This run: {{requests}} requests · {{saved}} tokens saved ({{percent}}%) · {{failOpens}} fail-opens",
+    "openDashboard": "ダッシュボードを開く",
+    "blockTelemetry": "Headroom のテレメトリをブロック",
+    "blockTelemetryHint": "CC Switch Enhanced が Headroom を起動するときに HEADROOM_BEACON=off, HEADROOM_TELEMETRY=off, DO_NOT_TRACK=1 を設定します。Headroom の停止中のみ変更できます。",
+    "externalSettingsNote": "この Headroom は CC Switch Enhanced の外で起動されています。これらの設定は、CC Switch Enhanced 自身が起動した Headroom にのみ適用されます。",
+    "compressedMode": "{{mode}} · Headroom 実行中は圧縮されます",
+    "directNotCompressed": "直接 — 圧縮されません",
+    "switchToRouting": "ルーティングに切り替え"
   }
 }

@@ -5594,7 +5594,7 @@
     "activationHint": "In ZCode sind alle Anbieter gleichzeitig eingetragen: Beim Speichern wird dieser Anbieter in die Liste von ZCode aufgenommen. Damit er wirkt, wählen Sie ihn in ZCode in der Anbieterauswahl aus."
   },
   "headroom": {
-    "description": "Headroom is an optional local compression sidecar. When it is running, requests from the tools below that go through CC Switch Enhanced's local routing are compressed before they are sent upstream. It never starts automatically.",
+    "description": "Headroom ist ein optionaler lokaler Kompressions-Sidecar. Solange er läuft, werden Anfragen der folgenden Tools, die über den lokalen Proxy von CC Switch Enhanced laufen (Routing- oder Aggregationsmodus), vor dem Senden an den Upstream komprimiert. Tools im Direktmodus werden nicht komprimiert. Er startet nie automatisch.",
     "refresh": "Refresh",
     "statusLabel": "Status",
     "start": "Start",
@@ -5620,11 +5620,17 @@
     "autoDetect": "Auto-detect",
     "choose": "Choose…",
     "port": "Port",
-    "appliesTo": "Applies to (Routing or Stack mode only)",
+    "appliesTo": "Tools und ihr Modus",
     "routing": "routing",
     "stack": "stack",
-    "direct": "direct mode (not compressed)",
     "unsupportedNote": "Gemini CLI and other tools are not supported by Headroom.",
-    "stats": "This run: {{requests}} requests · {{saved}} tokens saved ({{percent}}%) · {{failOpens}} fail-opens"
+    "stats": "This run: {{requests}} requests · {{saved}} tokens saved ({{percent}}%) · {{failOpens}} fail-opens",
+    "openDashboard": "Dashboard öffnen",
+    "blockTelemetry": "Headroom-Telemetrie blockieren",
+    "blockTelemetryHint": "Wenn CC Switch Enhanced Headroom startet, werden HEADROOM_BEACON=off, HEADROOM_TELEMETRY=off, DO_NOT_TRACK=1 gesetzt. Nur änderbar, solange Headroom gestoppt ist.",
+    "externalSettingsNote": "Dieses Headroom wurde außerhalb von CC Switch Enhanced gestartet. Diese Einstellungen gelten nur für ein Headroom, das CC Switch Enhanced selbst startet.",
+    "compressedMode": "{{mode}} · komprimiert, solange Headroom läuft",
+    "directNotCompressed": "Direkt — nicht komprimiert",
+    "switchToRouting": "Zu Routing wechseln"
   }
 }
