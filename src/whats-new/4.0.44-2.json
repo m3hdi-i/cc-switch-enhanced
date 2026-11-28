@@ -1,0 +1,33 @@
+{
+  "version": "4.0.44-2",
+  "items": [
+    {
+      "type": "fix",
+      "zh": "已有 CC Switch 数据时首次启动不再卡住",
+      "zh-TW": "已有 CC Switch 資料時首次啟動不再卡住",
+      "en": "First launch no longer hangs when CC Switch data is present",
+      "ja": "CC Switch のデータがあっても初回起動で固まらないように"
+    },
+    {
+      "type": "fix",
+      "zh": "Grok Build 可使用 Chat 与 Anthropic 转换格式",
+      "zh-TW": "Grok Build 可使用 Chat 與 Anthropic 轉換格式",
+      "en": "Grok Build now works with the Chat Completions and Anthropic conversion formats",
+      "ja": "Grok Build で Chat・Anthropic 変換形式が使えるように"
+    },
+    {
+      "type": "new",
+      "zh": "Headroom：打开仪表盘、隐私开关、每次启动新会话，启动更快",
+      "zh-TW": "Headroom：開啟儀表板、隱私開關、每次啟動新工作階段，啟動更快",
+      "en": "Headroom: dashboard button, privacy switches, fresh session per start, faster start",
+      "ja": "Headroom：ダッシュボード、プライバシー設定、起動ごとの新セッション、高速起動"
+    },
+    {
+      "type": "improve",
+      "zh": "包含 4.0.44 之后的上游修复，侧栏加宽",
+      "zh-TW": "包含 4.0.44 之後的上游修復，側欄加寬",
+      "en": "Includes upstream fixes made after 4.0.44; wider sidebar",
+      "ja": "4.0.44 以降の上流の修正を含み、サイドバーを拡大"
+    }
+  ]
+}
