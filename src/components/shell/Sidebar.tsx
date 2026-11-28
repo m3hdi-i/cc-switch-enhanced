@@ -297,7 +297,7 @@ function MainDirectory({
       trailing: todayTrailing,
       trailingLabel: todayText,
     },
-    // A full-width row: three compact items do not fit in the 184px bottom row
+    // A full-width row: three compact items do not fit in the 212px bottom row
     {
       page: "headroom",
       label: t("nav.headroom"),
@@ -498,7 +498,7 @@ function AppNavItem({
       onClick={onSelect}
       aria-current={selected ? "page" : undefined}
       className={cn(
-        "mx-2 flex h-nav-row w-[184px] shrink-0 items-center gap-2 rounded-control px-2 text-start transition-colors hover:bg-subtle",
+        "mx-2 flex h-nav-row w-[212px] shrink-0 items-center gap-2 rounded-control px-2 text-start transition-colors hover:bg-subtle",
         selected && "bg-selected font-medium hover:bg-selected",
       )}
     >
@@ -661,7 +661,7 @@ function NavItem({
         className={cn(
           "flex h-nav-row shrink-0 items-center gap-2 rounded-control px-2 text-start transition-colors hover:bg-subtle",
           // 底栏两项按各自文字分宽度：「Apps」这类短词不必占满一半，长词（Optionen、Настройки）才放得下
-          compact ? "min-w-0 flex-auto shrink" : "mx-2 w-[184px]",
+          compact ? "min-w-0 flex-auto shrink" : "mx-2 w-[212px]",
           selected && "bg-selected font-medium hover:bg-selected",
         )}
       >
@@ -747,7 +747,7 @@ function SettingsDirectory({
         <button
           type="button"
           onClick={onExitSettings}
-          className="mx-2 flex h-nav-row w-[184px] shrink-0 items-center gap-2 rounded-control px-2 text-start text-fg-2 transition-colors hover:bg-subtle hover:text-fg-1"
+          className="mx-2 flex h-nav-row w-[212px] shrink-0 items-center gap-2 rounded-control px-2 text-start text-fg-2 transition-colors hover:bg-subtle hover:text-fg-1"
         >
           <ArrowLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
           {t("nav.back")}

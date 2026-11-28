@@ -18,7 +18,7 @@ export const SIDEBAR_AUTO_COLLAPSE_WIDTH = 960;
 
 const STORAGE_KEY = "cc-switch-sidebar-collapsed";
 
-export const SIDEBAR_EXPANDED_WIDTH = 200;
+export const SIDEBAR_EXPANDED_WIDTH = 228;
 
 /**
  * 收起时的图标轨宽度（紧凑 / 舒适）：
