@@ -2482,7 +2482,10 @@ fn codex_context_window_sse_response(
                 (axum::http::header::CONTENT_TYPE, "text/event-stream"),
                 (axum::http::header::CACHE_CONTROL, "no-cache"),
             ],
-            super::providers::codex_responses_sse::response_failed(&response),
+            super::providers::codex_responses_sse::number_events(vec![
+                super::providers::codex_responses_sse::response_failed(&response),
+            ])
+            .concat(),
         )
             .into_response(),
     )
@@ -5681,6 +5684,7 @@ mod stack_tests {
                 .unwrap();
             let event: Value = serde_json::from_str(data).unwrap();
             assert_eq!(event["type"], "response.failed");
+            assert_eq!(event["sequence_number"], 0);
             assert_eq!(event["response"]["status"], "failed");
             assert_eq!(event["response"]["model"], model);
             assert_eq!(

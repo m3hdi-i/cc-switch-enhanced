@@ -1037,6 +1037,37 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn truncated_and_error_terminal_events_are_sequenced() {
+        let truncated = run(concat!(
+            "event: message_start\n",
+            "data: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_q\",\"model\":\"claude\",\"usage\":{\"input_tokens\":4}}}\n\n",
+            "event: content_block_start\n",
+            "data: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}\n\n",
+            "event: content_block_delta\n",
+            "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"partial\"}}\n\n"
+        ))
+        .await;
+        let failed = render_message_events(&json!({
+            "type": "error",
+            "error": { "type": "authentication_error", "message": "bad key" }
+        }));
+        for (out, terminal) in [(truncated, "completed"), (failed, "failed")] {
+            let events: Vec<Value> = out
+                .split("\n\n")
+                .filter_map(|b| {
+                    serde_json::from_str(b.lines().find_map(|l| l.strip_prefix("data: "))?).ok()
+                })
+                .collect();
+            assert!(events.len() >= 1);
+            assert_sequenced_and_usage(&events);
+            assert_eq!(
+                events.last().unwrap()["type"],
+                format!("response.{terminal}")
+            );
+        }
+    }
+
+    #[tokio::test]
     async fn test_truncated_stream_with_output_reports_incomplete() {
         // Upstream closes after partial text but before message_delta/message_stop.
         // The partial output must be reported as incomplete, not a normal completion.

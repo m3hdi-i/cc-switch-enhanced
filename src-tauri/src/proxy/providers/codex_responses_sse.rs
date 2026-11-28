@@ -34,6 +34,9 @@ pub(crate) fn sse_event(event: &str, data: Value) -> Bytes {
 /// (or released untouched by [`SequenceNumberer::finish`]). Non-JSON payloads such as
 /// `[DONE]`, comments and non-object JSON are passed through unchanged and not counted.
 /// An existing `sequence_number` is overwritten so the stream stays consistent.
+///
+/// Only LF-framed output of the converters (built by [`sse_event`]) is supported; raw
+/// upstream streams using CRLF framing are not handled.
 #[derive(Default)]
 pub(crate) struct SequenceNumberer {
     pending: Vec<u8>,
