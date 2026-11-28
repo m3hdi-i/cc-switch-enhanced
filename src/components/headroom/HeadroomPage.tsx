@@ -32,6 +32,8 @@ import { APP_DISPLAY_NAME } from "@/components/shell/AppGlyph";
 
 const INSTALL_COMMAND = 'uv tool install "headroom-ai[proxy]"';
 const DOCS_URL = "https://github.com/headroomlabs-ai/headroom";
+/** Fail-open reasons that mean "nothing worth shrinking", not an error. */
+const NOTHING_TO_COMPRESS_REASONS = new Set(["no_gain", "skipped"]);
 
 const errorText = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
@@ -258,10 +260,14 @@ export function HeadroomPage() {
     stats && stats.tokensBefore > 0
       ? Math.round((saved / stats.tokensBefore) * 100)
       : 0;
-  const failOpens = Object.values(stats?.failOpens ?? {}).reduce(
-    (a, b) => a + b,
-    0,
-  );
+  // Fail-open reasons where Headroom simply found nothing worth shrinking;
+  // every other reason is a real error (timeout, unreachable, bad reply…).
+  let nothingToCompress = 0;
+  let errors = 0;
+  for (const [reason, count] of Object.entries(stats?.failOpens ?? {})) {
+    if (NOTHING_TO_COMPRESS_REASONS.has(reason)) nothingToCompress += count;
+    else errors += count;
+  }
 
   return (
     <>
@@ -507,7 +513,8 @@ export function HeadroomPage() {
                 requests: stats.requestsCompressed,
                 saved: saved.toLocaleString(),
                 percent,
-                failOpens,
+                nothingToCompress,
+                errors,
               })}
             </p>
           )}

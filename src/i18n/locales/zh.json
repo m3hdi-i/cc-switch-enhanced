@@ -5628,7 +5628,7 @@
     "port": "端口",
     "appliesTo": "工具及其模式",
     "unsupportedNote": "Headroom 不支持 Gemini CLI 及其他工具。",
-    "stats": "本次运行：{{requests}} 次请求 · 节省 {{saved}} 个 Token（{{percent}}%）· {{failOpens}} 次放行",
+    "stats": "本次运行：已压缩 {{requests}} 次，节省 {{saved}} 个 Token（−{{percent}}%）· {{nothingToCompress}} 次无可压缩 · {{errors}} 次错误",
     "openDashboard": "打开仪表盘",
     "blockTelemetry": "屏蔽 Headroom 遥测",
     "blockTelemetryHint": "由 CC Switch Enhanced 启动 Headroom 时设置 HEADROOM_BEACON=off, HEADROOM_TELEMETRY=off, DO_NOT_TRACK=1。仅在 Headroom 停止时可修改。",

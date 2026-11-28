@@ -5626,7 +5626,7 @@
     "port": "Port",
     "appliesTo": "Инструменты и их режим",
     "unsupportedNote": "Gemini CLI and other tools are not supported by Headroom.",
-    "stats": "This run: {{requests}} requests · {{saved}} tokens saved ({{percent}}%) · {{failOpens}} fail-opens",
+    "stats": "Этот запуск: сжато {{requests}}, сэкономлено {{saved}} токенов (−{{percent}}%) · нечего сжимать: {{nothingToCompress}} · ошибок: {{errors}}",
     "openDashboard": "Открыть панель",
     "blockTelemetry": "Блокировать телеметрию Headroom",
     "blockTelemetryHint": "Когда CC Switch Enhanced запускает Headroom, устанавливаются HEADROOM_BEACON=off, HEADROOM_TELEMETRY=off, DO_NOT_TRACK=1. Можно менять только при остановленном Headroom.",

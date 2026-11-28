@@ -5628,7 +5628,7 @@
     "port": "Port",
     "appliesTo": "Tools and their mode",
     "unsupportedNote": "Gemini CLI and other tools are not supported by Headroom.",
-    "stats": "This run: {{requests}} requests · {{saved}} tokens saved ({{percent}}%) · {{failOpens}} fail-opens",
+    "stats": "This run: {{requests}} compressed, saving {{saved}} tokens (−{{percent}}%) · {{nothingToCompress}} had nothing to compress · {{errors}} errors",
     "openDashboard": "Open dashboard",
     "blockTelemetry": "Block Headroom telemetry",
     "blockTelemetryHint": "When CC Switch Enhanced starts Headroom, set HEADROOM_BEACON=off, HEADROOM_TELEMETRY=off, DO_NOT_TRACK=1. Can only be changed while Headroom is stopped.",

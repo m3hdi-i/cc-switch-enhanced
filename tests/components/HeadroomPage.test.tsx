@@ -10,6 +10,7 @@ import { createTestQueryClient } from "../utils/testQueryClient";
 const mocks = vi.hoisted(() => ({
   invoke: vi.fn(),
   info: null as unknown,
+  stats: null as unknown,
   openExternal: vi.fn(),
   modes: {} as Record<string, unknown>,
   providers: {} as Record<string, unknown>,
@@ -68,6 +69,7 @@ describe("HeadroomPage", () => {
   });
 
   beforeEach(() => {
+    mocks.stats = null;
     mocks.invoke.mockReset();
     mocks.openExternal.mockReset();
     mocks.toastSuccess.mockReset();
@@ -87,7 +89,7 @@ describe("HeadroomPage", () => {
     };
     mocks.invoke.mockImplementation(async (command: string, args?: unknown) => {
       if (command === "headroom_info") return mocks.info;
-      if (command === "headroom_stats") return STATS;
+      if (command === "headroom_stats") return mocks.stats ?? STATS;
       if (command === "headroom_start") return { state: "starting" };
       if (command === "get_providers") return mocks.providers;
       if (command === "get_current_provider") return "";
@@ -171,6 +173,21 @@ describe("HeadroomPage", () => {
     expect(mocks.openExternal).toHaveBeenCalledWith(
       "http://127.0.0.1:9001/dashboard",
     );
+  });
+
+  it("splits fail-opens into nothing-to-compress and errors", async () => {
+    setInfo({ state: "running", pid: 1, port: 8787, external: false });
+    mocks.stats = {
+      ...STATS,
+      requestsCompressed: 7,
+      failOpens: { no_gain: 9, skipped: 1, timeout: 1, http: 1 },
+    };
+    renderPage();
+    expect(
+      await screen.findByText(
+        "This run: 7 compressed, saving 310 tokens (−31%) · 10 had nothing to compress · 2 errors",
+      ),
+    ).toBeInTheDocument();
   });
 
   it("hides the dashboard button when not running", async () => {
