@@ -20,6 +20,7 @@ pub const FORK_DIR_NAME: &str = ".cc-switch-enhanced";
 
 const DB_FILE: &str = "cc-switch.db";
 const DB_STAGING_FILE: &str = "cc-switch.db.importing";
+const IMPORT_MARKER_FILE: &str = ".imported-from-cc-switch";
 const UPSTREAM_DEFAULT_PORT: i64 = 15721;
 const FORK_DEFAULT_PORT: i64 = 15731;
 
@@ -32,6 +33,19 @@ pub struct ImportReport {
 /// True iff the fork has no database yet and the official app has one.
 pub fn should_offer_import(new_dir: &Path, old_dir: &Path) -> bool {
     !new_dir.join(DB_FILE).exists() && old_dir.join(DB_FILE).exists()
+}
+
+/// Marks that `new_dir` was just filled by an import. The import is followed by a restart,
+/// so the follow-up work (route resync) happens on the next launch, which reads the marker.
+pub fn mark_imported(new_dir: &Path) -> Result<(), AppError> {
+    let marker = new_dir.join(IMPORT_MARKER_FILE);
+    fs::write(&marker, b"").map_err(|e| AppError::io(&marker, e))
+}
+
+/// True iff an import left its marker in `new_dir`; the marker is removed, so this returns
+/// true for one launch only.
+pub fn take_import_marker(new_dir: &Path) -> bool {
+    fs::remove_file(new_dir.join(IMPORT_MARKER_FILE)).is_ok()
 }
 
 /// Copy the official app's data into `new_dir`. `old_dir` is never modified.
@@ -335,5 +349,14 @@ mod tests {
         let _env = crate::test_support::EnvVars::new().set("CC_SWITCH_TEST_HOME", home.path());
         let dir = crate::config::get_app_config_dir();
         assert!(dir.ends_with(".cc-switch-enhanced"), "{}", dir.display());
+    }
+
+    #[test]
+    fn import_marker_is_taken_exactly_once() {
+        let dir = tempfile::tempdir().unwrap();
+        assert!(!take_import_marker(dir.path()));
+        mark_imported(dir.path()).unwrap();
+        assert!(take_import_marker(dir.path()));
+        assert!(!take_import_marker(dir.path()));
     }
 }

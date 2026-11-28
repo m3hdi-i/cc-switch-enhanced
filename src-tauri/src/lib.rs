@@ -658,30 +658,24 @@ pub fn run() {
 
             // First launch of the fork: offer to copy the official CC Switch data. This has to
             // run before the `has_db` check below, because a successful import creates the DB.
+            //
+            // `setup` runs on the main thread, and the dialog needs the main thread's event
+            // loop, so a blocking dialog here would wait forever. Instead the question is asked
+            // from a worker thread, setup stops here (the window stays hidden), and once the
+            // user has answered the app restarts on the imported data or on a fresh database.
+            // The launch after an import finds the marker and resyncs routes.
             let imported_from_upstream = {
                 let new_dir = crate::config::get_app_config_dir();
                 let old_dir =
                     crate::config::get_home_dir().join(crate::upstream_import::UPSTREAM_DIR_NAME);
-                if crate::upstream_import::should_offer_import(&new_dir, &old_dir)
-                    && show_import_from_upstream_dialog(app.handle())
-                {
-                    match crate::upstream_import::import_from_upstream(&old_dir, &new_dir) {
-                        Ok(report) => {
-                            log::info!(
-                                "Imported CC Switch data: {} file(s) copied, {} port(s) rewritten",
-                                report.files_copied,
-                                report.ports_rewritten
-                            );
-                            true
-                        }
-                        Err(e) => {
-                            log::error!("Import from CC Switch failed, starting fresh: {e}");
-                            false
-                        }
-                    }
-                } else {
-                    false
+                if crate::upstream_import::should_offer_import(&new_dir, &old_dir) {
+                    let handle = app.handle().clone();
+                    std::thread::spawn(move || {
+                        offer_import_from_upstream_then_restart(&handle, &old_dir, &new_dir)
+                    });
+                    return Ok(());
                 }
+                crate::upstream_import::take_import_marker(&new_dir)
             };
 
             // 初始化数据库
@@ -2363,6 +2357,39 @@ fn show_migration_error_dialog(app: &tauri::AppHandle, error: &str) -> bool {
 
 /// Ask whether to copy the official CC Switch data into this fork's data dir.
 /// Returns true when the user chose to import.
+/// Runs on a worker thread during the first launch (see `setup`): asks whether to import the
+/// official CC Switch data, imports it or creates an empty database, then restarts. Either way
+/// a database exists afterwards, so the next launch starts normally instead of asking again.
+fn offer_import_from_upstream_then_restart(
+    app: &tauri::AppHandle,
+    old_dir: &std::path::Path,
+    new_dir: &std::path::Path,
+) {
+    if show_import_from_upstream_dialog(app) {
+        match crate::upstream_import::import_from_upstream(old_dir, new_dir) {
+            Ok(report) => {
+                log::info!(
+                    "Imported CC Switch data: {} file(s) copied, {} port(s) rewritten",
+                    report.files_copied,
+                    report.ports_rewritten
+                );
+                if let Err(e) = crate::upstream_import::mark_imported(new_dir) {
+                    log::warn!("Could not mark the import for the next launch: {e}");
+                }
+            }
+            Err(e) => log::error!("Import from CC Switch failed, starting fresh: {e}"),
+        }
+    }
+    if !crate::upstream_import::should_offer_import(new_dir, old_dir) {
+        log::info!("Restarting after the CC Switch import choice");
+    } else if let Err(e) = crate::database::Database::init() {
+        // The next launch shows the database error dialog for this.
+        log::error!("Failed to create a fresh database: {e}");
+    }
+    restart_process(app);
+}
+
+/// Blocks until answered: call it off the main thread only.
 fn show_import_from_upstream_dialog(app: &tauri::AppHandle) -> bool {
     app.dialog()
         .message(
