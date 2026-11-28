@@ -6109,7 +6109,7 @@ mod headroom_real_smoke {
         };
         assert_ne!(port, 8787);
         let process = HeadroomProcess::new();
-        let st = process.start(&bin, port, |_| {}).await;
+        let st = process.start(&bin, port, &[], |_| {}).await;
         assert!(matches!(st, HeadroomStatus::Running { .. }), "{st:?}");
         Some(Sidecar { process, port })
     }

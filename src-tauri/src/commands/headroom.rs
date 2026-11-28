@@ -56,7 +56,7 @@ pub async fn headroom_start(
     crate::headroom::global().reset_stats();
     let status = crate::headroom::global()
         .process()
-        .start(&bin, config.port, move |s| {
+        .start(&bin, config.port, config.spawn_env(), move |s| {
             let _ = handle.emit(STATUS_EVENT, s);
         })
         .await;

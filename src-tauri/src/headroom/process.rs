@@ -249,6 +249,7 @@ impl HeadroomProcess {
         &self,
         bin: &HeadroomBinary,
         port: u16,
+        env: &[(&str, &str)],
         on_change: impl Fn(HeadroomStatus) + Send + Sync + 'static,
     ) -> HeadroomStatus {
         let inner = self.inner.clone();
@@ -306,6 +307,7 @@ impl HeadroomProcess {
             .stdout(std::process::Stdio::null())
             .stderr(std::process::Stdio::piped())
             .kill_on_drop(true);
+        cmd.envs(env.iter().copied());
         // Spawn section: under the lifecycle lock (so it cannot interleave with a stop's
         // teardown) and re-checking liveness, so a stop during the probe means no spawn.
         {
@@ -644,7 +646,7 @@ mod tests {
         let seen = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
         let s2 = seen.clone();
         let st = p
-            .start(&bogus("/nonexistent/headroom"), port, move |s| {
+            .start(&bogus("/nonexistent/headroom"), port, &[], move |s| {
                 s2.lock().unwrap().push(s)
             })
             .await;
@@ -679,7 +681,7 @@ mod tests {
         let p = HeadroomProcess::new();
         let seen = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
         let s2 = seen.clone();
-        p.start(&bogus("/nonexistent/headroom"), port, move |s| {
+        p.start(&bogus("/nonexistent/headroom"), port, &[], move |s| {
             s2.lock().unwrap().push(s)
         })
         .await;
@@ -709,7 +711,9 @@ mod tests {
         let port = l.local_addr().unwrap().port();
         drop(l);
         let p = HeadroomProcess::new();
-        let st = p.start(&bogus("/nonexistent/headroom"), port, |_| {}).await;
+        let st = p
+            .start(&bogus("/nonexistent/headroom"), port, &[], |_| {})
+            .await;
         assert!(matches!(st, HeadroomStatus::Error { .. }), "{st:?}");
         assert_eq!(p.running_port(), None);
     }
@@ -822,6 +826,47 @@ mod lifecycle_tests {
         panic!("stderr never reached {n} lines");
     }
 
+    const ENV_PROBE: &str = "echo \"${HEADROOM_BEACON-unset}|${HEADROOM_TELEMETRY-unset}|${DO_NOT_TRACK-unset}\" > \"$(dirname \"$0\")/env\"\n";
+
+    async fn spawned_env(env: &[(&str, &str)]) -> String {
+        let dir = tempfile::tempdir().unwrap();
+        let bin = script(dir.path(), &format!("{ENV_PROBE}{LONG_RUN}"));
+        let port = mock(false, 200).await;
+        let p = HeadroomProcess::new();
+        let st = p.start(&bin, port, env, |_| {}).await;
+        assert!(matches!(st, HeadroomStatus::Running { .. }), "{st:?}");
+        // The script writes the file right after exec; the health probe may beat it.
+        let mut seen = String::new();
+        for _ in 0..100 {
+            seen = std::fs::read_to_string(dir.path().join("env")).unwrap_or_default();
+            if !seen.is_empty() {
+                break;
+            }
+            tokio::time::sleep(Duration::from_millis(50)).await;
+        }
+        p.stop().await;
+        seen.trim().to_string()
+    }
+
+    #[tokio::test]
+    async fn spawn_applies_given_env() {
+        use crate::headroom::config::TELEMETRY_OFF_ENV;
+        assert_eq!(spawned_env(&TELEMETRY_OFF_ENV).await, "off|off|1");
+    }
+
+    #[tokio::test]
+    async fn spawn_without_env_leaves_inherited_values() {
+        // Whatever the runner's own env holds must pass through untouched (we add nothing).
+        let inherited = |k: &str| std::env::var(k).unwrap_or_else(|_| "unset".into());
+        let expected = format!(
+            "{}|{}|{}",
+            inherited("HEADROOM_BEACON"),
+            inherited("HEADROOM_TELEMETRY"),
+            inherited("DO_NOT_TRACK")
+        );
+        assert_eq!(spawned_env(&[]).await, expected);
+    }
+
     #[tokio::test]
     async fn spawns_with_args_runs_and_sigterm_stops() {
         let dir = tempfile::tempdir().unwrap();
@@ -831,7 +876,7 @@ mod lifecycle_tests {
         let seen = Arc::new(Mutex::new(Vec::new()));
         let s2 = seen.clone();
         let st = p
-            .start(&bin, port, move |s| s2.lock().unwrap().push(s))
+            .start(&bin, port, &[], move |s| s2.lock().unwrap().push(s))
             .await;
         let pid = match st {
             HeadroomStatus::Running {
@@ -874,7 +919,7 @@ mod lifecycle_tests {
         let bin = script(dir.path(), "echo boom >&2\nexec sleep 60");
         let port = mock(false, 200).await;
         let p = HeadroomProcess::new();
-        let st = p.start(&bin, port, |_| {}).await;
+        let st = p.start(&bin, port, &[], |_| {}).await;
         let HeadroomStatus::Running { pid: Some(pid), .. } = st else {
             panic!("{st:?}")
         };
@@ -902,7 +947,7 @@ mod lifecycle_tests {
         let bin = script(dir.path(), LONG_RUN);
         let port = mock(false, 500).await;
         let p = HeadroomProcess::new();
-        let st = p.start(&bin, port, |_| {}).await;
+        let st = p.start(&bin, port, &[], |_| {}).await;
         assert!(matches!(st, HeadroomStatus::Error { .. }), "{st:?}");
         let pid = std::fs::read_to_string(dir.path().join("args"))
             .map(|_| ())
@@ -926,7 +971,7 @@ mod lifecycle_tests {
         let bin = script(dir.path(), "echo oops >&2\nexit 3");
         let port = mock(true, 200).await;
         let p = HeadroomProcess::new();
-        let st = p.start(&bin, port, |_| {}).await;
+        let st = p.start(&bin, port, &[], |_| {}).await;
         match st {
             HeadroomStatus::Error { last_stderr, .. } => {
                 assert_eq!(last_stderr, vec!["oops".to_string()])
@@ -944,7 +989,7 @@ mod lifecycle_tests {
         );
         let port = mock(false, 200).await;
         let p = HeadroomProcess::new();
-        p.start(&bin, port, |_| {}).await;
+        p.start(&bin, port, &[], |_| {}).await;
         wait_lines(&p, 50).await;
         tokio::time::sleep(Duration::from_millis(300)).await;
         match p.stop().await {
@@ -985,7 +1030,7 @@ mod lifecycle_tests {
         let bin = script(dir.path(), SLOW_TERM);
         let port = mock(false, 200).await;
         let p = Arc::new(HeadroomProcess::new());
-        let st = p.start(&bin, port, |_| {}).await;
+        let st = p.start(&bin, port, &[], |_| {}).await;
         assert!(
             matches!(
                 st,
@@ -1001,7 +1046,7 @@ mod lifecycle_tests {
         let stopper = tokio::spawn(async move { p2.stop().await });
         tokio::time::sleep(Duration::from_millis(300)).await;
         // Mid-teardown: still reads as Running, so a second start is a no-op.
-        let again = p.start(&bin, port, |_| {}).await;
+        let again = p.start(&bin, port, &[], |_| {}).await;
         assert!(
             matches!(
                 again,
@@ -1030,7 +1075,7 @@ mod lifecycle_tests {
         let bin = script(dir.path(), SLOW_TERM);
         let port = mock(false, 200).await;
         let p = Arc::new(HeadroomProcess::new());
-        let st = p.start(&bin, port, |_| {}).await;
+        let st = p.start(&bin, port, &[], |_| {}).await;
         let HeadroomStatus::Running { pid: Some(pid), .. } = st else {
             panic!("{st:?}")
         };
@@ -1067,7 +1112,7 @@ mod lifecycle_tests {
         let p = Arc::new(HeadroomProcess::new());
         *p.inner.probe_delay.lock().unwrap() = Duration::from_millis(600);
         let p2 = p.clone();
-        let task = tokio::spawn(async move { p2.start(&bin, port, |_| {}).await });
+        let task = tokio::spawn(async move { p2.start(&bin, port, &[], |_| {}).await });
         tokio::time::sleep(Duration::from_millis(200)).await;
         assert_eq!(p.status(), HeadroomStatus::Starting);
         let st = p.stop().await;
@@ -1126,7 +1171,7 @@ mod real_tests {
         let port = free_port();
         assert_ne!(port, 8787);
         let p = HeadroomProcess::new();
-        let st = p.start(&bin, port, |_| {}).await;
+        let st = p.start(&bin, port, &[], |_| {}).await;
         assert!(
             matches!(
                 st,
@@ -1165,7 +1210,7 @@ mod real_tests {
         let Some(bin) = real_bin().await else { return };
         let port = free_port();
         let p = HeadroomProcess::new();
-        let st = p.start(&bin, port, |_| {}).await;
+        let st = p.start(&bin, port, &[], |_| {}).await;
         let HeadroomStatus::Running { pid: Some(pid), .. } = st else {
             panic!("{st:?}")
         };
