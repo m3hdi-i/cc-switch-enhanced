@@ -38,6 +38,13 @@ pub fn savings_path() -> PathBuf {
 /// Null `display_session.last_activity_at` in the savings file at `path`.
 /// Returns whether the file was rewritten; missing/unparsable/other shapes are left alone.
 pub fn reset_session_at(path: &Path) -> std::io::Result<bool> {
+    // Resolve symlinks so the rename replaces the real file, not the link.
+    let path = match std::fs::canonicalize(path) {
+        Ok(p) => p,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(false),
+        Err(e) => return Err(e),
+    };
+    let path = path.as_path();
     let text = match std::fs::read_to_string(path) {
         Ok(t) => t,
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(false),
@@ -65,6 +72,9 @@ pub fn reset_session_at(path: &Path) -> std::io::Result<bool> {
     let dir = path.parent().unwrap_or_else(|| Path::new("."));
     // NamedTempFile is created 0600 on Unix, so the data is never world-readable.
     let mut tmp = tempfile::NamedTempFile::new_in(dir)?;
+    // Unix only: on Windows the only permission bit is read-only, and copying it would make
+    // the replace (and the temp file's cleanup) fail.
+    #[cfg(unix)]
     tmp.as_file()
         .set_permissions(std::fs::metadata(path)?.permissions())?;
     tmp.write_all(out.as_bytes())?;
@@ -140,12 +150,29 @@ mod tests {
         use std::os::unix::fs::PermissionsExt;
         let d = tempfile::tempdir().unwrap();
         let p = write(d.path(), r#"{"display_session":{"last_activity_at":"x"}}"#);
-        std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o600)).unwrap();
+        // 0640 differs from the temp file's own 0600, so this proves the copy happens.
+        std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o640)).unwrap();
         assert!(reset_session_at(&p).unwrap());
         assert_eq!(
             std::fs::metadata(&p).unwrap().permissions().mode() & 0o777,
-            0o600
+            0o640
         );
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn rewrites_symlink_target_and_keeps_link() {
+        let d = tempfile::tempdir().unwrap();
+        let real = write(d.path(), r#"{"display_session":{"last_activity_at":"x"}}"#);
+        let link = d.path().join("link.json");
+        std::os::unix::fs::symlink(&real, &link).unwrap();
+        assert!(reset_session_at(&link).unwrap());
+        assert!(std::fs::symlink_metadata(&link)
+            .unwrap()
+            .file_type()
+            .is_symlink());
+        let v: Value = serde_json::from_str(&std::fs::read_to_string(&real).unwrap()).unwrap();
+        assert!(v["display_session"]["last_activity_at"].is_null());
     }
 
     #[test]
