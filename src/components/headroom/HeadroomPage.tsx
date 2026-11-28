@@ -93,7 +93,7 @@ function AppModeRow({ app }: { app: AppId }) {
           {isError ? t("headroom.modeUnavailable") : "…"}
         </span>
       )}
-      {direct && !blocked && (
+      {direct && providersData && !blocked && (
         <Button
           variant="outline"
           size="sm"
@@ -390,7 +390,7 @@ export function HeadroomPage() {
               <Button
                 variant="outline"
                 size="sm"
-                disabled={running || status?.state === "starting"}
+                disabled={settingsLocked}
                 onClick={() => saveConfig({ binaryPath: null })}
               >
                 {t("headroom.autoDetect")}
