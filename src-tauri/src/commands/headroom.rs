@@ -1,7 +1,7 @@
 //! Tauri commands for the Headroom sidecar.
 
 use crate::headroom::config::HeadroomConfig;
-use crate::headroom::process::{detect, HeadroomBinary, HeadroomStatus};
+use crate::headroom::process::{detect, HeadroomBinary, HeadroomStatus, SpawnOptions};
 use serde::Serialize;
 use tauri::Emitter;
 
@@ -54,9 +54,18 @@ pub async fn headroom_start(
     };
     let handle = app.clone();
     crate::headroom::global().reset_stats();
+    let opts = SpawnOptions {
+        env: config
+            .spawn_env()
+            .into_iter()
+            .map(|(k, v)| (k.to_string(), v.to_string()))
+            .collect(),
+        extra_args: config.spawn_args().into_iter().map(String::from).collect(),
+        fresh_session: config.fresh_dashboard_session,
+    };
     let status = crate::headroom::global()
         .process()
-        .start(&bin, config.port, config.spawn_env(), move |s| {
+        .start_with(&bin, config.port, opts, move |s| {
             let _ = handle.emit(STATUS_EVENT, s);
         })
         .await;

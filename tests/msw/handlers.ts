@@ -443,7 +443,13 @@ export const handlers = [
     success({
       status: { state: "notInstalled" },
       binary: null,
-      config: { binaryPath: null, port: 8787, blockTelemetry: true },
+      config: {
+        binaryPath: null,
+        port: 8787,
+        blockTelemetry: true,
+        freshDashboardSession: true,
+        anthropicSubscriptionTracking: false,
+      },
     }),
   ),
   http.post(`${TAURI_ENDPOINT}/get_failover_queue`, () => success([])),

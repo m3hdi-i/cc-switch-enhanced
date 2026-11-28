@@ -24,6 +24,15 @@ const WARMUP_TIMEOUT: Duration = Duration::from_secs(120);
 const VERSION_TIMEOUT: Duration = Duration::from_secs(5);
 const STOP_GRACE: Duration = Duration::from_secs(5);
 
+/// How CC Switch launches the Headroom child beyond binary and port.
+#[derive(Debug, Default, Clone)]
+pub struct SpawnOptions {
+    pub env: Vec<(String, String)>,
+    pub extra_args: Vec<String>,
+    /// Reset Headroom's dashboard session right before spawning (not when attaching).
+    pub fresh_session: bool,
+}
+
 /// `"headroom, version 0.45.0"` -> `"0.45.0"`; scans every line.
 pub fn parse_version(output: &str) -> Option<String> {
     output.lines().find_map(|l| {
@@ -252,6 +261,23 @@ impl HeadroomProcess {
         env: &[(&str, &str)],
         on_change: impl Fn(HeadroomStatus) + Send + Sync + 'static,
     ) -> HeadroomStatus {
+        let opts = SpawnOptions {
+            env: env
+                .iter()
+                .map(|(k, v)| (k.to_string(), v.to_string()))
+                .collect(),
+            ..SpawnOptions::default()
+        };
+        self.start_with(bin, port, opts, on_change).await
+    }
+
+    pub async fn start_with(
+        &self,
+        bin: &HeadroomBinary,
+        port: u16,
+        opts: SpawnOptions,
+        on_change: impl Fn(HeadroomStatus) + Send + Sync + 'static,
+    ) -> HeadroomStatus {
         let inner = self.inner.clone();
         // Claim the Starting slot atomically so concurrent starts are no-ops.
         let gen = {
@@ -301,13 +327,17 @@ impl HeadroomProcess {
             return self.status();
         }
 
+        if opts.fresh_session {
+            super::session::reset_dashboard_session();
+        }
         let mut cmd = tokio::process::Command::new(&bin.path);
         cmd.args(["proxy", "--host", "127.0.0.1", "--port", &port.to_string()])
+            .args(&opts.extra_args)
             .stdin(std::process::Stdio::null())
             .stdout(std::process::Stdio::null())
             .stderr(std::process::Stdio::piped())
             .kill_on_drop(true);
-        cmd.envs(env.iter().copied());
+        cmd.envs(opts.env.iter().map(|(k, v)| (k.as_str(), v.as_str())));
         // Spawn section: under the lifecycle lock (so it cannot interleave with a stop's
         // teardown) and re-checking liveness, so a stop during the probe means no spawn.
         {
@@ -826,7 +856,7 @@ mod lifecycle_tests {
         panic!("stderr never reached {n} lines");
     }
 
-    const ENV_PROBE: &str = "echo \"${HEADROOM_BEACON-unset}|${HEADROOM_TELEMETRY-unset}|${DO_NOT_TRACK-unset}\" > \"$(dirname \"$0\")/env\"\n";
+    const ENV_PROBE: &str = "echo \"${HEADROOM_BEACON-unset}|${HEADROOM_TELEMETRY-unset}|${DO_NOT_TRACK-unset}|${LITELLM_LOCAL_MODEL_COST_MAP-unset}\" > \"$(dirname \"$0\")/env\"\n";
 
     async fn spawned_env(env: &[(&str, &str)]) -> String {
         let dir = tempfile::tempdir().unwrap();
@@ -851,7 +881,44 @@ mod lifecycle_tests {
     #[tokio::test]
     async fn spawn_applies_given_env() {
         use crate::headroom::config::TELEMETRY_OFF_ENV;
-        assert_eq!(spawned_env(&TELEMETRY_OFF_ENV).await, "off|off|1");
+        assert_eq!(spawned_env(&TELEMETRY_OFF_ENV).await, "off|off|1|unset");
+        let all = HeadroomConfig::default().spawn_env();
+        assert_eq!(spawned_env(&all).await, "off|off|1|True");
+    }
+
+    async fn spawned_args(config: &HeadroomConfig) -> String {
+        let dir = tempfile::tempdir().unwrap();
+        let bin = script(dir.path(), LONG_RUN);
+        let port = mock(false, 200).await;
+        let p = HeadroomProcess::new();
+        let opts = SpawnOptions {
+            extra_args: config.spawn_args().into_iter().map(String::from).collect(),
+            ..SpawnOptions::default()
+        };
+        let st = p.start_with(&bin, port, opts, |_| {}).await;
+        assert!(matches!(st, HeadroomStatus::Running { .. }), "{st:?}");
+        let mut seen = String::new();
+        for _ in 0..100 {
+            seen = std::fs::read_to_string(dir.path().join("args")).unwrap_or_default();
+            if !seen.is_empty() {
+                break;
+            }
+            tokio::time::sleep(Duration::from_millis(50)).await;
+        }
+        p.stop().await;
+        seen
+    }
+
+    #[tokio::test]
+    async fn subscription_tracking_arg_follows_config() {
+        let mut c = HeadroomConfig::default();
+        assert!(spawned_args(&c)
+            .await
+            .contains("--no-subscription-tracking"));
+        c.anthropic_subscription_tracking = true;
+        assert!(!spawned_args(&c)
+            .await
+            .contains("--no-subscription-tracking"));
     }
 
     #[tokio::test]
@@ -859,10 +926,11 @@ mod lifecycle_tests {
         // Whatever the runner's own env holds must pass through untouched (we add nothing).
         let inherited = |k: &str| std::env::var(k).unwrap_or_else(|_| "unset".into());
         let expected = format!(
-            "{}|{}|{}",
+            "{}|{}|{}|{}",
             inherited("HEADROOM_BEACON"),
             inherited("HEADROOM_TELEMETRY"),
-            inherited("DO_NOT_TRACK")
+            inherited("DO_NOT_TRACK"),
+            inherited("LITELLM_LOCAL_MODEL_COST_MAP")
         );
         assert_eq!(spawned_env(&[]).await, expected);
     }

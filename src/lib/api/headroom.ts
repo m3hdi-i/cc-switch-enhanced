@@ -12,6 +12,10 @@ export interface HeadroomConfig {
   port: number;
   /** Launch Headroom with telemetry env vars switched off. */
   blockTelemetry: boolean;
+  /** Reset Headroom's dashboard session whenever CC Switch starts it. */
+  freshDashboardSession: boolean;
+  /** Let Headroom poll Anthropic's usage API with Claude Code's login. */
+  anthropicSubscriptionTracking: boolean;
 }
 
 export interface HeadroomInfo {

@@ -12,6 +12,14 @@ fn default_block_telemetry() -> bool {
     true
 }
 
+fn default_fresh_dashboard_session() -> bool {
+    true
+}
+
+/// Always set on the Headroom child: litellm then uses its bundled model cost map instead
+/// of downloading one from GitHub at import time (about 6 s off every start).
+pub const LITELLM_LOCAL_COST_MAP_ENV: (&str, &str) = ("LITELLM_LOCAL_MODEL_COST_MAP", "True");
+
 /// Env vars set on a Headroom process that CC Switch launches when telemetry blocking is on.
 pub const TELEMETRY_OFF_ENV: [(&str, &str); 3] = [
     ("HEADROOM_BEACON", "off"),
@@ -30,15 +38,30 @@ pub struct HeadroomConfig {
     /// Launch Headroom with its telemetry switched off (`TELEMETRY_OFF_ENV`).
     #[serde(default = "default_block_telemetry")]
     pub block_telemetry: bool,
+    /// Reset Headroom's dashboard session whenever CC Switch starts it.
+    #[serde(default = "default_fresh_dashboard_session")]
+    pub fresh_dashboard_session: bool,
+    /// Let Headroom poll Anthropic's usage API with Claude Code's login (off: `--no-subscription-tracking`).
+    #[serde(default)]
+    pub anthropic_subscription_tracking: bool,
 }
 
 impl HeadroomConfig {
     /// Extra environment to apply to a Headroom process CC Switch starts.
-    pub fn spawn_env(&self) -> &'static [(&'static str, &'static str)] {
+    pub fn spawn_env(&self) -> Vec<(&'static str, &'static str)> {
+        let mut env = vec![LITELLM_LOCAL_COST_MAP_ENV];
         if self.block_telemetry {
-            &TELEMETRY_OFF_ENV
+            env.extend(TELEMETRY_OFF_ENV);
+        }
+        env
+    }
+
+    /// Extra `headroom proxy` arguments.
+    pub fn spawn_args(&self) -> Vec<&'static str> {
+        if self.anthropic_subscription_tracking {
+            vec![]
         } else {
-            &[]
+            vec!["--no-subscription-tracking"]
         }
     }
 }
@@ -49,6 +72,8 @@ impl Default for HeadroomConfig {
             binary_path: None,
             port: default_port(),
             block_telemetry: default_block_telemetry(),
+            fresh_dashboard_session: default_fresh_dashboard_session(),
+            anthropic_subscription_tracking: false,
         }
     }
 }
@@ -74,15 +99,36 @@ mod tests {
         assert!(HeadroomConfig::default().block_telemetry);
         let c: HeadroomConfig = serde_json::from_str("{}").unwrap();
         assert!(c.block_telemetry);
-        assert_eq!(c.spawn_env(), &TELEMETRY_OFF_ENV);
+        let env = c.spawn_env();
+        assert!(env.contains(&LITELLM_LOCAL_COST_MAP_ENV));
+        assert!(TELEMETRY_OFF_ENV.iter().all(|e| env.contains(e)));
     }
 
     #[test]
     fn block_telemetry_false_is_respected() {
         let c: HeadroomConfig = serde_json::from_str(r#"{"blockTelemetry":false}"#).unwrap();
         assert!(!c.block_telemetry);
-        assert!(c.spawn_env().is_empty());
+        // The litellm switch does not depend on the telemetry toggle.
+        assert_eq!(c.spawn_env(), vec![LITELLM_LOCAL_COST_MAP_ENV]);
+        assert_eq!(LITELLM_LOCAL_COST_MAP_ENV.1, "True");
         let json = serde_json::to_string(&c).unwrap();
         assert!(json.contains(r#""blockTelemetry":false"#));
+    }
+
+    #[test]
+    fn new_flags_defaults_and_wire() {
+        let c = HeadroomConfig::default();
+        assert!(c.fresh_dashboard_session);
+        assert!(!c.anthropic_subscription_tracking);
+        assert_eq!(c.spawn_args(), vec!["--no-subscription-tracking"]);
+        let c: HeadroomConfig = serde_json::from_str(
+            r#"{"freshDashboardSession":false,"anthropicSubscriptionTracking":true}"#,
+        )
+        .unwrap();
+        assert!(!c.fresh_dashboard_session);
+        assert!(c.spawn_args().is_empty());
+        let json = serde_json::to_string(&c).unwrap();
+        assert!(json.contains(r#""freshDashboardSession":false"#));
+        assert!(json.contains(r#""anthropicSubscriptionTracking":true"#));
     }
 }

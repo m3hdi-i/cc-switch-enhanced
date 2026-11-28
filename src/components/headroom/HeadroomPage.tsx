@@ -126,6 +126,19 @@ export function HeadroomPage() {
     if (info) setPortText(String(info.config.port));
   }, [info?.config.port]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const starting = status?.state === "starting";
+  const [startingSeconds, setStartingSeconds] = useState(0);
+  useEffect(() => {
+    if (!starting) return;
+    setStartingSeconds(0);
+    const t0 = Date.now();
+    const id = setInterval(
+      () => setStartingSeconds(Math.floor((Date.now() - t0) / 1000)),
+      1000,
+    );
+    return () => clearInterval(id);
+  }, [starting]);
+
   const refresh = () =>
     queryClient.invalidateQueries({ queryKey: HEADROOM_INFO_KEY });
 
@@ -219,7 +232,9 @@ export function HeadroomPage() {
           ? t("headroom.status.crashed")
           : t("headroom.status.stopped");
       case "starting":
-        return t("headroom.status.starting");
+        return t("headroom.status.startingElapsed", {
+          seconds: startingSeconds,
+        });
       case "running": {
         const base = status.external
           ? t("headroom.status.runningExternal")
@@ -284,6 +299,12 @@ export function HeadroomPage() {
       >
         <div className="flex max-w-2xl flex-col gap-4 text-body text-fg-1">
           <p className="text-fg-2">{t("headroom.description")}</p>
+
+          {starting && (
+            <p className="text-caption text-fg-3">
+              {t("headroom.startingHint")}
+            </p>
+          )}
 
           <div className="flex items-center gap-3">
             <span className="w-20 text-fg-2">{t("headroom.statusLabel")}</span>
@@ -431,6 +452,46 @@ export function HeadroomPage() {
               </label>
               <span className="text-caption text-fg-3">
                 {t("headroom.blockTelemetryHint")}
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3">
+            <Switch
+              id="headroom-fresh-session"
+              className="mt-0.5"
+              checked={info?.config.freshDashboardSession ?? true}
+              disabled={settingsLocked}
+              onCheckedChange={(freshDashboardSession) =>
+                saveConfig({ freshDashboardSession })
+              }
+            />
+            <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+              <label htmlFor="headroom-fresh-session">
+                {t("headroom.freshDashboardSession")}
+              </label>
+              <span className="text-caption text-fg-3">
+                {t("headroom.freshDashboardSessionHint")}
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3">
+            <Switch
+              id="headroom-subscription-tracking"
+              className="mt-0.5"
+              checked={info?.config.anthropicSubscriptionTracking ?? false}
+              disabled={settingsLocked}
+              onCheckedChange={(anthropicSubscriptionTracking) =>
+                saveConfig({ anthropicSubscriptionTracking })
+              }
+            />
+            <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+              <label htmlFor="headroom-subscription-tracking">
+                {t("headroom.subscriptionTracking")}
+              </label>
+              <span className="text-caption text-fg-3">
+                {t("headroom.subscriptionTrackingHint")}
               </span>
             </div>
           </div>

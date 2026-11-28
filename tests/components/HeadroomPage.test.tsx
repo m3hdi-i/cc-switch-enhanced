@@ -42,7 +42,13 @@ const STATS = {
   failOpens: {},
 };
 
-const config = { binaryPath: null, port: 8787, blockTelemetry: true };
+const config = {
+  binaryPath: null,
+  port: 8787,
+  blockTelemetry: true,
+  freshDashboardSession: true,
+  anthropicSubscriptionTracking: false,
+};
 const binary = { path: "/h/.local/bin/headroom", version: "0.45.0" };
 
 const setInfo = (status: unknown, bin: unknown = binary) => {
@@ -188,6 +194,41 @@ describe("HeadroomPage", () => {
     expect(mocks.invoke).toHaveBeenCalledWith("set_headroom_config", {
       config: { ...config, blockTelemetry: false },
     });
+  });
+
+  it("saves the fresh-session switch while stopped", async () => {
+    setInfo({ state: "stopped", crashed: false, lastStderr: [] });
+    renderPage();
+    const toggle = await screen.findByRole("switch", {
+      name: "Start a new dashboard session each time Headroom starts",
+    });
+    await waitFor(() => expect(toggle).toBeEnabled());
+    expect(toggle).toBeChecked();
+    await userEvent.click(toggle);
+    expect(mocks.invoke).toHaveBeenCalledWith("set_headroom_config", {
+      config: { ...config, freshDashboardSession: false },
+    });
+  });
+
+  it("saves the subscription-window switch while stopped", async () => {
+    setInfo({ state: "stopped", crashed: false, lastStderr: [] });
+    renderPage();
+    const toggle = await screen.findByRole("switch", {
+      name: "Anthropic subscription window on the dashboard",
+    });
+    await waitFor(() => expect(toggle).toBeEnabled());
+    expect(toggle).not.toBeChecked();
+    await userEvent.click(toggle);
+    expect(mocks.invoke).toHaveBeenCalledWith("set_headroom_config", {
+      config: { ...config, anthropicSubscriptionTracking: true },
+    });
+  });
+
+  it("shows elapsed seconds and a load-time hint while starting", async () => {
+    setInfo({ state: "starting" });
+    renderPage();
+    expect(await screen.findByText(/Starting… 0 s/)).toBeInTheDocument();
+    expect(screen.getByText(/usually takes 5–15 seconds/)).toBeInTheDocument();
   });
 
   it("locks the telemetry switch while running and notes external instances", async () => {
