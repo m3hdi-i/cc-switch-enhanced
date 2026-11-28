@@ -134,6 +134,15 @@ fn has_size_drift(current: LogicalSize<f64>, expected: LogicalSize<f64>) -> bool
     (current.width - expected.width).abs() >= 0.5 || (current.height - expected.height).abs() >= 0.5
 }
 
+/// `set_size(requested)` read back as `got`: request `requested - (got - requested)` instead
+/// (per axis, at least 1 logical pixel).
+fn compensated_size(requested: LogicalSize<f64>, got: LogicalSize<f64>) -> LogicalSize<f64> {
+    LogicalSize::new(
+        (requested.width - (got.width - requested.width)).max(1.0),
+        (requested.height - (got.height - requested.height)).max(1.0),
+    )
+}
+
 fn decorations_need_restore(current: bool, desired: bool) -> bool {
     current != desired
 }
@@ -363,7 +372,9 @@ async fn pseudo_resize_logical(window: &WebviewWindow) {
                     logical,
                     after_logical
                 );
-                let _ = window.set_size(logical);
+                // inner_size 含 CSD 阴影/标题栏而 set_size 设的是内容尺寸：
+                // 按读回偏移反向补偿，而不是重复设置同一尺寸。
+                let _ = window.set_size(compensated_size(logical, after_logical));
 
                 if let (Ok(final_physical), Ok(final_scale)) =
                     (window.inner_size(), window.scale_factor())
@@ -420,6 +431,26 @@ mod tests {
         let (logical, bumped) = calculate_nudge_sizes(PhysicalSize::new(800, 600), 0.0);
         assert_eq!(logical.width, 800.0);
         assert_eq!(bumped.width, 801.0);
+    }
+
+    #[test]
+    fn compensated_size_subtracts_the_read_back_offset() {
+        let req = LogicalSize::new(1052.0, 749.0);
+        // positive delta (window grew)
+        let c = compensated_size(req, LogicalSize::new(1104.0, 848.0));
+        assert_eq!((c.width, c.height), (1000.0, 650.0));
+        // zero delta
+        let c = compensated_size(req, req);
+        assert_eq!((c.width, c.height), (1052.0, 749.0));
+        // negative delta (window shrank) grows the request
+        let c = compensated_size(req, LogicalSize::new(1050.0, 745.0));
+        assert_eq!((c.width, c.height), (1054.0, 753.0));
+        // clamped to at least 1 px
+        let c = compensated_size(
+            LogicalSize::new(100.0, 50.0),
+            LogicalSize::new(500.0, 400.0),
+        );
+        assert_eq!((c.width, c.height), (1.0, 1.0));
     }
 
     #[test]

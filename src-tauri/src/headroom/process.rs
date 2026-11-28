@@ -254,6 +254,7 @@ impl HeadroomProcess {
         }
     }
 
+    #[cfg(test)]
     pub async fn start(
         &self,
         bin: &HeadroomBinary,
