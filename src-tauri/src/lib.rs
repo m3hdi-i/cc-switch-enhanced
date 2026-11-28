@@ -2508,27 +2508,7 @@ fn classify_exit_request(code: Option<i32>) -> ExitRequestAction {
 // 在应用主动退出前显式持久化窗口状态
 // ============================================================
 
-/// Wayland session? `GDK_BACKEND=x11...` forces XWayland/X11; otherwise `WAYLAND_DISPLAY` decides.
-#[cfg(any(target_os = "linux", test))]
-fn is_wayland_session(gdk_backend: Option<&str>, wayland_display: Option<&str>) -> bool {
-    if gdk_backend.is_some_and(|b| b.starts_with("x11")) {
-        return false;
-    }
-    wayland_display.is_some_and(|d| !d.is_empty())
-}
-
 fn window_state_flags() -> StateFlags {
-    // On Linux Wayland (tao 0.34 custom CSD) `inner_size()` includes the invisible CSD shadow and
-    // header bar while `set_size()` sets the content size, so the saved size is inflated and the
-    // window grows on every launch; Wayland apps cannot place themselves either. Skip size and
-    // position there. Revisit after Tauri >= 2.12 / tao 0.36.
-    #[cfg(target_os = "linux")]
-    if is_wayland_session(
-        std::env::var("GDK_BACKEND").ok().as_deref(),
-        std::env::var("WAYLAND_DISPLAY").ok().as_deref(),
-    ) {
-        return StateFlags::MAXIMIZED;
-    }
     StateFlags::POSITION | StateFlags::SIZE | StateFlags::MAXIMIZED
 }
 
@@ -2677,21 +2657,10 @@ fn relaunch_macos_bundle(env: &tauri::Env) {
 
 #[cfg(test)]
 mod tests {
-    use super::is_wayland_session;
     use super::{
         classify_exit_request, error_for_log, redact_url_for_log, redact_url_for_log_with_secrets,
         redact_url_origin_for_log, runtime_log_level_allows, ExitRequestAction,
     };
-
-    #[test]
-    fn wayland_detection() {
-        assert!(is_wayland_session(None, Some("wayland-0")));
-        assert!(is_wayland_session(Some("wayland,x11"), Some("wayland-0")));
-        assert!(!is_wayland_session(Some("x11"), Some("wayland-0")));
-        assert!(!is_wayland_session(Some("x11,wayland"), Some("wayland-0")));
-        assert!(!is_wayland_session(None, Some("")));
-        assert!(!is_wayland_session(None, None));
-    }
 
     #[cfg(unix)]
     #[test]
