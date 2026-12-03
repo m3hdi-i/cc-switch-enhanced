@@ -1,0 +1,12 @@
+{
+  "version": "4.0.47-1",
+  "items": [
+    {
+      "type": "improve",
+      "zh": "基于上游 CC Switch 4.0.47，保留 Headroom 压缩",
+      "zh-TW": "基於上游 CC Switch 4.0.47，保留 Headroom 壓縮",
+      "en": "Now based on upstream CC Switch 4.0.47, with Headroom compression kept",
+      "ja": "上流の CC Switch 4.0.47 をベースに、Headroom 圧縮はそのまま"
+    }
+  ]
+}
