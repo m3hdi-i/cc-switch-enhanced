@@ -1,6 +1,10 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "ignoreExportsUsedInFile": true,
-  "ignore": ["src/components/ui/**"],
+  "ignore": [
+    "src/components/ui/**",
+    "scripts/generate-download-manifest.mjs",
+    "scripts/rewrite-updater-manifest.mjs"
+  ],
   "ignoreDependencies": ["@vitest/coverage-v8"]
 }

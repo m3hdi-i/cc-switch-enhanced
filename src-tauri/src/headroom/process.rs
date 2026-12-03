@@ -22,6 +22,7 @@ const HEALTH_POLL: Duration = Duration::from_millis(500);
 const HEALTH_DEADLINE: Duration = Duration::from_secs(120);
 const WARMUP_TIMEOUT: Duration = Duration::from_secs(120);
 const VERSION_TIMEOUT: Duration = Duration::from_secs(5);
+#[cfg(unix)]
 const STOP_GRACE: Duration = Duration::from_secs(5);
 
 /// How CC Switch launches the Headroom child beyond binary and port.

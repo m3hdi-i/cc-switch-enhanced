@@ -251,8 +251,9 @@ fn parse_mcp_deeplink_and_apps_stay_in_sync_for_all_mcp_clients() {
     let mut checked = 0;
     for app in AppType::all().filter(|app| McpApps::only(app).is_enabled_for(app)) {
         let name = app.as_str();
-        let url =
-            format!("ccswitch-enhanced://v1/import?resource=mcp&apps={name}&config={config}&enabled=true");
+        let url = format!(
+            "ccswitch-enhanced://v1/import?resource=mcp&apps={name}&config={config}&enabled=true"
+        );
         let request = parse_deeplink_url(&url)
             .unwrap_or_else(|err| panic!("parser must accept MCP app '{name}': {err}"));
         assert_eq!(request.resource, "mcp");
@@ -1283,7 +1284,8 @@ fn test_omp_link_rejects_keys_that_resolve_through_the_environment() {
 #[serial_test::serial]
 fn test_import_prompt_allows_space_in_base64_content() {
     let _test_home = TempUserHome::new();
-    let url = "ccswitch-enhanced://v1/import?resource=prompt&app=codex&name=PromptPlus&content=Pj4+";
+    let url =
+        "ccswitch-enhanced://v1/import?resource=prompt&app=codex&name=PromptPlus&content=Pj4+";
     let request = parse_deeplink_url(url).unwrap();
 
     // URL decoded content may have "+" become space
