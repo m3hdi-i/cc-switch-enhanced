@@ -1,0 +1,12 @@
+{
+  "version": "4.0.64-1",
+  "items": [
+    {
+      "type": "improve",
+      "zh": "基于上游 CC Switch 4.0.64，保留 Headroom 压缩",
+      "zh-TW": "基於上游 CC Switch 4.0.64，保留 Headroom 壓縮",
+      "en": "Updated to CC Switch 4.0.64 with optional Headroom compression",
+      "ja": "上流の CC Switch 4.0.64 をベースに、Headroom 圧縮はそのまま"
+    }
+  ]
+}

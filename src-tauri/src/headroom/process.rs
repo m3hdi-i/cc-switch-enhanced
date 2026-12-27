@@ -775,20 +775,33 @@ mod lifecycle_tests {
         hits: AtomicUsize,
         always_degraded: bool,
         compress_status: u16,
+        ready_marker: Option<PathBuf>,
     }
 
     async fn mock(always_degraded: bool, compress_status: u16) -> u16 {
+        mock_with_marker(always_degraded, compress_status, None).await
+    }
+
+    async fn mock_with_marker(
+        always_degraded: bool,
+        compress_status: u16,
+        ready_marker: Option<PathBuf>,
+    ) -> u16 {
         let st = Arc::new(MockState {
             hits: AtomicUsize::new(0),
             always_degraded,
             compress_status,
+            ready_marker,
         });
         let app = Router::new()
             .route(
                 "/health",
                 get(|State(s): State<Arc<MockState>>| async move {
                     let n = s.hits.fetch_add(1, Ordering::SeqCst);
-                    if s.always_degraded || n == 0 {
+                    if s.always_degraded
+                        || n == 0
+                        || s.ready_marker.as_ref().is_some_and(|path| !path.exists())
+                    {
                         r#"{"status":"degraded"}"#
                     } else {
                         r#"{"status":"healthy"}"#
@@ -1015,14 +1028,12 @@ mod lifecycle_tests {
     async fn warmup_http_500_errors_and_kills_child() {
         let dir = tempfile::tempdir().unwrap();
         let bin = script(dir.path(), LONG_RUN);
-        let port = mock(false, 500).await;
+        // A fast mock must not fail warm-up before the spawned script has run.
+        let port = mock_with_marker(false, 500, Some(dir.path().join("marker"))).await;
         let p = HeadroomProcess::new();
         let st = p.start(&bin, port, &[], |_| {}).await;
         assert!(matches!(st, HeadroomStatus::Error { .. }), "{st:?}");
-        let pid = std::fs::read_to_string(dir.path().join("args"))
-            .map(|_| ())
-            .ok();
-        assert!(pid.is_some());
+        assert!(dir.path().join("args").is_file());
         assert_eq!(*p.inner.pid.lock().unwrap(), None);
         // The fake script is the only process with this path; make sure it is gone.
         let out = std::process::Command::new("pgrep")

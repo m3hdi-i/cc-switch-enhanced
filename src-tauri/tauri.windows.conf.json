@@ -4,7 +4,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "CC Switch",
+        "title": "CC Switch Enhanced",
         "titleBarStyle": "Visible",
         "decorations": false,
         "shadow": true,
@@ -12,7 +12,7 @@
         "width": 1100,
         "height": 650,
         "minWidth": 1000,
-        "minHeight": 640,
+        "minHeight": 560,
         "resizable": true,
         "fullscreen": false,
         "center": true

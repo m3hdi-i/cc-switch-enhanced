@@ -14,7 +14,9 @@ import {
   type DirectoryAppId,
   sanitizeDir,
 } from "@/config/directoryApps";
+import { isAppManaged } from "@/config/appConfig";
 import { qoderEdition } from "@/config/qoder";
+import { workbuddyEdition } from "@/config/workbuddy";
 import { CodexAuthSettings } from "@/components/settings/CodexAuthSettings";
 import { CopilotVscodeSettings } from "@/components/settings/CopilotVscodeSettings";
 import { APP_DISPLAY_NAME, AppGlyph } from "@/components/shell/AppGlyph";
@@ -29,6 +31,8 @@ interface AppConfigSectionProps {
   settings: SettingsFormState;
   savedSettings?: Settings;
   resolvedDirs: ResolvedDirectories;
+  dirtyApps?: ReadonlySet<DirectoryAppId>;
+  orderedApps?: readonly DirectoryAppId[];
   isSaving: boolean;
   onAutoSave: (updates: Partial<SettingsFormState>) => Promise<boolean>;
   onDirectoryChange: (app: DirectoryAppId, value?: string) => void;
@@ -37,14 +41,33 @@ interface AppConfigSectionProps {
   onSaveDirectories: () => Promise<void>;
 }
 
+/** 计算当前存在未保存目录修改的应用集合。 */
+export function getDirtyDirectoryApps(
+  settings: SettingsFormState,
+  savedSettings?: Settings,
+  language?: string,
+): Set<DirectoryAppId> {
+  const dirty = new Set<DirectoryAppId>();
+  for (const { app } of DIRECTORY_APPS) {
+    const field = directoryFieldForApp(app, settings, language);
+    if (sanitizeDir(settings[field]) !== sanitizeDir(savedSettings?.[field])) {
+      dirty.add(app);
+    }
+  }
+  return dirty;
+}
+
 /**
  * 设置 → 应用配置：每个应用一节，放只属于它的开关和配置目录。
+ * 停用的应用只留配置目录：它的开关要改客户端文件才生效，停用着时不会写。
  * 目录改动要点「保存」才写入（各节自己的保存按钮，保存时一并写入所有改过的目录）。
  */
 export function AppConfigSection({
   settings,
   savedSettings,
   resolvedDirs,
+  dirtyApps,
+  orderedApps,
   isSaving,
   onAutoSave,
   onDirectoryChange,
@@ -54,18 +77,28 @@ export function AppConfigSection({
 }: AppConfigSectionProps) {
   const { t, i18n } = useTranslation();
 
+  const appList = orderedApps ?? DIRECTORY_APPS.map(({ app }) => app);
+
   const fieldForApp = (app: DirectoryAppId) =>
     directoryFieldForApp(app, settings, i18n?.language);
 
-  const isDirty = (app: DirectoryAppId) => {
-    const field = fieldForApp(app);
-    return sanitizeDir(settings[field]) !== sanitizeDir(savedSettings?.[field]);
-  };
+  const resolvedDirtyApps =
+    dirtyApps ?? getDirtyDirectoryApps(settings, savedSettings, i18n?.language);
+
+  const isManaged = (app: DirectoryAppId) => isAppManaged(savedSettings, app);
+
+  const isDirty = (app: DirectoryAppId) => resolvedDirtyApps.has(app);
 
   const placeholderForApp = (app: DirectoryAppId) => {
     const text = t(DIRECTORY_APP[app].placeholderKey);
     if (app === "qoder" && qoderEdition(settings, i18n?.language) === "cn") {
       return text.replace(/\.qoder\b/, ".qoder-cn");
+    }
+    if (
+      app === "workbuddy" &&
+      workbuddyEdition(settings, i18n?.language) === "global"
+    ) {
+      return text.replace(/\.workbuddy\b/, ".workbuddy-ai");
     }
     return text;
   };
@@ -112,16 +145,16 @@ export function AppConfigSection({
 
   return (
     <>
-      {DIRECTORY_APPS.map(({ app }) => (
+      {appList.map((app) => (
         <SettingsBlock
           key={app}
           id={`app-config-${app}`}
-          className="rounded-panel"
+          className="scroll-mt-6 rounded-panel"
           title={blockTitle(app)}
           actions={saveButton(app)}
         >
           <SettingsCard>
-            {app === "claude" && (
+            {app === "claude" && isManaged(app) && (
               <>
                 <SettingsSwitchRow
                   label={t("settings.enableClaudePluginIntegration")}
@@ -149,14 +182,14 @@ export function AppConfigSection({
                 />
               </>
             )}
-            {app === "codex" && (
+            {app === "codex" && isManaged(app) && (
               <CodexAuthSettings
                 settings={settings}
                 onChange={onAutoSave}
                 codexConfigDir={savedSettings?.codexConfigDir}
               />
             )}
-            {app === "copilot" && (
+            {app === "copilot" && isManaged(app) && (
               <CopilotVscodeSettings
                 settings={settings}
                 isSaving={isSaving}

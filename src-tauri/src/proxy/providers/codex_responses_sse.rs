@@ -1,11 +1,12 @@
 //! Shared builders for the OpenAI Responses SSE envelope.
 //!
-//! The two Codex streaming converters — `streaming_codex_chat` (Chat Completions SSE →
-//! Responses SSE) and `streaming_codex_anthropic` (Anthropic Messages SSE → Responses
-//! SSE) — have completely different *input* state machines but must emit the identical
-//! Responses event stream the Codex client understands. This module owns that output
-//! envelope so the two converters cannot drift when an event's shape changes: a wire fix
-//! lands here once instead of being mirrored in both files.
+//! The three Codex streaming converters — `streaming_codex_chat` (Chat Completions SSE →
+//! Responses SSE), `streaming_codex_anthropic` (Anthropic Messages SSE → Responses SSE),
+//! and `streaming_codex_gemini` (Gemini Native SSE → Responses SSE) — have completely
+//! different *input* state machines but must emit the identical Responses event stream the
+//! Codex client understands. This module owns that output envelope so the converters cannot
+//! drift when an event's shape changes: a wire fix lands here once instead of being mirrored
+//! across all converter files.
 //!
 //! Each function is pure — it takes primitives or a caller-built `item` `Value` and
 //! returns the exact bytes the converters previously constructed inline. Item shapes that
@@ -14,6 +15,7 @@
 //! `output_item_added` / `output_item_done` helpers.
 
 use bytes::Bytes;
+use futures::stream::{Stream, StreamExt};
 use serde_json::{json, Value};
 
 /// Serialize one Responses SSE event with the standard `event:`/`data:` framing.
@@ -24,107 +26,73 @@ pub(crate) fn sse_event(event: &str, data: Value) -> Bytes {
     ))
 }
 
-// ---------------------------------------------------------------------------
-// sequence_number assignment
-// ---------------------------------------------------------------------------
-
-/// Assigns the spec-mandated `sequence_number` (0, 1, 2, ... per response stream) to
-/// every JSON `data:` payload passing through. Frames may be split across input chunks;
-/// an incomplete trailing frame is held back until its blank-line terminator arrives
-/// (or released untouched by [`SequenceNumberer::finish`]). Non-JSON payloads such as
-/// `[DONE]`, comments and non-object JSON are passed through unchanged and not counted.
-/// An existing `sequence_number` is overwritten so the stream stays consistent.
+/// 用单调递增的 `sequence_number` 给转换器产出的每个 SSE 事件盖章的通用流适配器。
 ///
-/// Only LF-framed output of the converters (built by [`sse_event`]) is supported; raw
-/// upstream streams using CRLF framing are not handled.
-#[derive(Default)]
-pub(crate) struct SequenceNumberer {
-    pending: Vec<u8>,
-    next: u64,
-}
-
-impl SequenceNumberer {
-    pub(crate) fn new() -> Self {
-        Self::default()
-    }
-
-    fn number_frame(&mut self, frame: &[u8]) -> Vec<u8> {
-        let Ok(text) = std::str::from_utf8(frame) else {
-            return frame.to_vec();
-        };
-        let mut out: Vec<String> = Vec::new();
-        let mut numbered = false;
-        for line in text.split('\n') {
-            if !numbered {
-                if let Some(payload) = line.strip_prefix("data:") {
-                    if let Ok(Value::Object(mut obj)) =
-                        serde_json::from_str::<Value>(payload.trim())
-                    {
-                        obj.insert("sequence_number".to_string(), json!(self.next));
-                        self.next += 1;
-                        numbered = true;
-                        out.push(format!(
-                            "data: {}",
-                            serde_json::to_string(&Value::Object(obj)).unwrap_or_default()
-                        ));
-                        continue;
-                    }
-                }
-            }
-            out.push(line.to_string());
-        }
-        out.join("\n").into_bytes()
-    }
-
-    /// Feed one chunk; returns the bytes of all frames completed so far (if any).
-    pub(crate) fn push(&mut self, chunk: &[u8]) -> Option<Bytes> {
-        self.pending.extend_from_slice(chunk);
-        let mut out = Vec::new();
-        while let Some(pos) = self.pending.windows(2).position(|w| w == b"\n\n") {
-            let frame: Vec<u8> = self.pending.drain(..pos).collect();
-            self.pending.drain(..2);
-            out.extend(self.number_frame(&frame));
-            out.extend_from_slice(b"\n\n");
-        }
-        (!out.is_empty()).then(|| Bytes::from(out))
-    }
-
-    /// Release any unterminated trailing bytes unchanged.
-    pub(crate) fn finish(&mut self) -> Option<Bytes> {
-        (!self.pending.is_empty()).then(|| Bytes::from(std::mem::take(&mut self.pending)))
-    }
-}
-
-/// Number a complete list of events (non-streamed conversion path).
-pub(crate) fn number_events(events: Vec<Bytes>) -> Vec<Bytes> {
-    let mut numberer = SequenceNumberer::new();
-    let mut out: Vec<Bytes> = events.iter().filter_map(|e| numberer.push(e)).collect();
-    out.extend(numberer.finish());
-    out
-}
-
-/// Wrap a converter's output stream so every event carries a `sequence_number`.
-pub(crate) fn with_sequence_numbers<E: Send + 'static>(
-    stream: impl futures::Stream<Item = Result<Bytes, E>> + Send + 'static,
-) -> impl futures::Stream<Item = Result<Bytes, E>> + Send {
-    use futures::StreamExt;
+/// 盖在 handlers 的 Responses SSE 出口上（Chat / Anthropic / Gemini 三条转换路径共用），
+/// 以后新增转换路径同样套一层即可，不会漏盖序号。
+pub(crate) fn stamp_sequence_numbers<S, E>(
+    stream: S,
+) -> impl Stream<Item = Result<Bytes, E>> + Send + 'static
+where
+    S: Stream<Item = Result<Bytes, E>> + Send + 'static,
+    E: Send + 'static,
+{
     async_stream::stream! {
-        let mut numberer = SequenceNumberer::new();
-        tokio::pin!(stream);
+        let mut stream = std::pin::pin!(stream);
+        let mut sequence_number: u64 = 0;
         while let Some(item) = stream.next().await {
             match item {
-                Ok(chunk) => {
-                    if let Some(out) = numberer.push(&chunk) {
-                        yield Ok(out);
-                    }
+                Ok(event) => {
+                    let stamped = inject_sequence_number(&event, sequence_number);
+                    sequence_number += 1;
+                    yield Ok(stamped);
                 }
-                Err(e) => yield Err(e),
+                Err(error) => yield Err(error),
             }
         }
-        if let Some(rest) = numberer.finish() {
-            yield Ok(rest);
-        }
     }
+}
+
+/// Grok Build / Codex 的 Responses 错误解析器要求 error 对象带 `code` 字段，
+/// 缺失会报 "missing field `code`"。上游自带 code 时原样保留（与非流式
+/// 转换一致），只在上游缺失时按 type 映射补全。
+pub(crate) fn error_code_for(error_type: Option<&str>, upstream_code: Option<&str>) -> String {
+    if let Some(code) = upstream_code.filter(|code| !code.is_empty()) {
+        return code.to_string();
+    }
+    match error_type {
+        Some("rate_limit_error") => "rate_limit_exceeded".to_string(),
+        Some(other) => other.to_string(),
+        None => "proxy_error".to_string(),
+    }
+}
+
+/// 给已序列化的 SSE 事件注入顶层 `sequence_number`。
+///
+/// Grok Build / Codex 的新版 Responses 解析器要求每个事件都带一个单调递增的
+/// `sequence_number`（与 `type` 平级）。序号由 [`stamp_sequence_numbers`]
+/// 统一分配，解析失败（如 `[DONE]`）时原样返回。
+pub(crate) fn inject_sequence_number(event: &Bytes, sequence_number: u64) -> Bytes {
+    let text = String::from_utf8_lossy(event);
+    let mut lines = text.splitn(3, '\n');
+    let Some(event_line) = lines.next() else {
+        return event.clone();
+    };
+    let Some(data_line) = lines.next() else {
+        return event.clone();
+    };
+    let Some(payload) = data_line.strip_prefix("data: ") else {
+        return event.clone();
+    };
+    let Ok(mut value) = serde_json::from_str::<Value>(payload) else {
+        return event.clone();
+    };
+    let Some(object) = value.as_object_mut() else {
+        return event.clone();
+    };
+    object.insert("sequence_number".to_string(), json!(sequence_number));
+    let new_payload = serde_json::to_string(&value).unwrap_or_default();
+    Bytes::from(format!("{event_line}\ndata: {new_payload}\n\n"))
 }
 
 // ---------------------------------------------------------------------------
@@ -266,7 +234,21 @@ pub(crate) fn message_item(item_id: &str, text: &str) -> Value {
 /// Close an assistant message: emits `output_text.done` → `content_part.done` →
 /// `output_item.done`, and returns the completed item so the caller can record it.
 pub(crate) fn message_close(output_index: u32, item_id: &str, text: &str) -> (Vec<Bytes>, Value) {
-    let item = message_item(item_id, text);
+    message_close_with_phase(output_index, item_id, text, None)
+}
+
+/// Close an assistant message and optionally copy a Responses message `phase`
+/// (`commentary` / `final_answer`) onto the completed item.
+pub(crate) fn message_close_with_phase(
+    output_index: u32,
+    item_id: &str,
+    text: &str,
+    phase: Option<&str>,
+) -> (Vec<Bytes>, Value) {
+    let mut item = message_item(item_id, text);
+    if let Some(phase) = phase {
+        item["phase"] = Value::String(phase.to_string());
+    }
     let events = vec![
         sse_event(
             "response.output_text.done",
@@ -483,6 +465,16 @@ mod tests {
         assert_eq!(item["type"], "message");
         assert_eq!(item["status"], "completed");
         assert_eq!(item["content"][0]["text"], "hi");
+        assert!(item.get("phase").is_none());
+    }
+
+    #[test]
+    fn optional_phase_is_copied_onto_done_item() {
+        let (events, item) =
+            message_close_with_phase(1, "msg_phase", "listing", Some("commentary"));
+        assert_eq!(item["content"][0]["text"], "listing");
+        assert_eq!(item["phase"], "commentary");
+        assert!(body(&events[2]).contains("\"phase\":\"commentary\""));
     }
 
     #[test]
@@ -511,20 +503,5 @@ mod tests {
             .contains("\"type\":\"response.function_call_arguments.delta\""));
         assert!(body(&function_call_arguments_done(1, "fc_x", "{\"a\":1}"))
             .contains("\"arguments\":\"{\\\"a\\\":1}\""));
-    }
-
-    #[test]
-    fn sequence_numberer_handles_split_frames_and_passthrough() {
-        let mut n = SequenceNumberer::new();
-        assert!(n.push(b"event: a\ndata: {\"type\":\"a\"").is_none());
-        let out = n.push(b"}\n\n: comment\n\ndata: [DONE]\n\nevent: b\ndata: {\"type\":\"b\"}\n\n");
-        let text = String::from_utf8(out.unwrap().to_vec()).unwrap();
-        assert!(text.starts_with("event: a\ndata: "));
-        assert!(text.contains("\"sequence_number\":0"));
-        assert!(text.contains(": comment\n\ndata: [DONE]\n\n"));
-        assert!(text.contains("event: b\ndata: "));
-        assert!(text.contains("\"sequence_number\":1"));
-        assert!(!text.contains("\"sequence_number\":2"));
-        assert!(n.finish().is_none());
     }
 }
